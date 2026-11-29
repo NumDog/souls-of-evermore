@@ -402,6 +402,15 @@
     html { scroll-behavior: auto; }
     .rein { opacity: 1; transform: none; }
   }
+  .mackarte { max-width: 880px; margin: 0 auto; padding: 26px 28px; }
+  .mackarte ul.punkte { margin: 0 0 18px; }
+  .mackarte .knoepfe { margin: 0 0 14px; }
+  .mac-sha { margin: 0 0 14px; padding: 10px 14px; background: #050506; border: 1px solid var(--line2); border-radius: 10px; }
+  .mac-sha span { display: block; font: 600 .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+  .mac-sha code { background: none; border: 0; padding: 0; color: var(--mut); font-size: .8rem; overflow-wrap: anywhere; }
+  html[data-design="hell"] .mac-sha { background: #1d1913; } html[data-design="hell"] .mac-sha code { color: #e8dcc4; }
+  .mackarte .leise { color: var(--mut); margin: 0 0 8px; font-size: .95rem; }
+  .mackarte .leise.klein { color: var(--dim); font-size: .82rem; margin: 0; }
   .storyneu { margin-top: 16px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 230px; gap: 22px; align-items: center; }
   .klickbild { margin: 0; cursor: zoom-in; }
   .klickbild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; transition: transform .2s var(--ease), border-color .2s; }
@@ -445,6 +454,7 @@
       <a href="#story" class="weg">Story</a>
       <a href="#soulscave" class="weg">Souls Cave</a>
       <a href="#anleitung">So spielst du</a>
+      <a href="#mac">Mac</a>
       <a href="#roadmap" class="weg">Roadmap</a>
       <a href="#versionen" class="weg">Versionen</a>
       <a href="#faq">FAQ</a>
@@ -468,6 +478,7 @@
       <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v1019 Beta)
       </a>
+      <a class="knopf geist" href="#mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>OpenEmu SoE-Edition für Mac</a>
       <a class="knopf geist" href="#anleitung">So spielst du</a>
     </div>
     <p class="hinweis rein" style="--v:.28s">Nur der Patch – du brauchst deine eigene, legal erworbene deutsche ROM. Fan-Projekt, alle Bitcoins im Spiel sind Spielgeld. · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
@@ -843,6 +854,28 @@
     <li class="rein">Starte die neue ROM in deinem Emulator (z. B. OpenEmu, snes9x, Mesen, RetroArch). Im Titelbild steht dann <b>SOULS of EVERMORE</b>.</li>
     <li class="rein">Bei „Neues Spiel“ erscheint das Einstellungsmenü: Gegner, Schwierigkeit, Fundsachen und Händler wählen – mit <b>Start</b> geht’s los.</li>
   </ol>
+</section>
+
+<section id="mac">
+  <div class="kopfzeile rein">
+    <p class="oben">Am Mac spielen</p>
+    <h2><span class="g">OpenEmu</span> <span class="r">SoE-Edition.</span></h2>
+  </div>
+  <div class="karte leucht rein mackarte">
+    <ul class="punkte">
+      <li><b>Native Fassung für Apple Silicon</b> – OpenEmu, auf Souls of Evermore abgestimmt. <b>Kostenlos, nicht kommerziell.</b></li>
+      <li><b>Übertaktung je Spiel</b> oben in der Leiste (Aus / Mittel / Max) – gegen Verlangsamung in vollen Szenen.</li>
+      <li>Reiter <b>„Patcher“</b>: deine eigene deutsche Original-ROM hineinziehen, Souls of Evermore wird eingerichtet.</li>
+      <li>Holt immer das <b>neueste Release</b> von GitHub und meldet Updates.</li>
+      <li><b>Keine ROM enthalten.</b> Ersetzt eine vorhandene OpenEmu-App – deine Bibliothek und Spielstände bleiben.</li>
+    </ul>
+    <div class="knoepfe">
+      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/OpenEmu-SoE-Edition-arm64-2026-11-30.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>OpenEmu SoE-Edition laden (Mac, 39 MB)</a>
+    </div>
+    <p class="mac-sha"><span>SHA-256 · OpenEmu-SoE-Edition-arm64-2026-11-30.dmg · 39 061 034 Byte</span><code>33fb822e03955dea717e639a0845bca6cd989f09f9002e1c6aa6bed94f336ab9</code></p>
+    <p class="leise">Souls of Evermore läuft auch ohne Übertaktung. Unter Windows: <b>Mesen</b> oder <b>RetroArch</b> mit Snes9x und „Reduce Slowdown“.</p>
+    <p class="leise klein">Inoffizielle, veränderte Ausgabe von OpenEmu – nicht vom OpenEmu-Team und von ihm weder unterstützt noch empfohlen. Signiert und von Apple notarisiert, nur für Apple Silicon. Enthalten: OpenEmu (BSD-Lizenz), ein veränderter Snes9x-Kern (Snes9x-Lizenz: nur nicht-kommerziell, kostenlos weitergegeben), Bibliotheken unter LGPL 2.1, MIT, Apache 2.0 und GPL 2. Alle Einzelheiten in den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/HINWEISE.txt">Lizenzhinweisen</a>.</p>
+  </div>
 </section>
 
 <section id="schwierigkeit">
