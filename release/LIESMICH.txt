@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v955)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1019)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -7,7 +7,7 @@ Die ROM ist NICHT enthalten. Du brauchst deine eigene, legal erstellte Kopie.
 Story
 -----
 Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain - Satoshi Nakamotos Erfindung - soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.
-Bald: Stoppe die Inflation, indem du Bosse und Gegner erledigst, und rette die Wirtschaft von Evermore!
+Stoppe die Inflation, indem du Bosse erledigst, und rette die Wirtschaft von Evermore!
 
 Passende ROM
 ------------
@@ -19,7 +19,7 @@ Passende ROM
 Patch anwenden
 --------------
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v955-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1019-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -54,10 +54,16 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
-- Vorschau auf Entwicklungsstand v964: neue Cave-Bosse Gorvul (starker Vulgor) und Rattus (echtes Schachbrett); Doppelgaenger als Spiegel
-  (deine KP, Angriff, Abwehr, Ausweichen); Monsterqualle wird vom Raptor geheilt, solange er lebt; Feuerdrache bis zum
-  Ende; erster Dialog nach dem Boss = Sieg; Cave-EP/Geld = Original x3, +10 % je Untergeschoss, im NG+ mehr; Gotteshand
-  0,5 %; HUD-Zaehler Pfote/Kisten, INFL bei den Kursen; Riesenbogen +N; Landungs- und Kachel-Fehler behoben.
+- Neu in v1019: neuer Story-Kanon (Planet, Familie Nakamoto, Coalinga) mit neuem Abspann; neues Magie-System;
+  Inflation rund 10 % pro Spieljahr, jede neu besiegte Boss-Art (20) bremst sie; die Spielwelt wird beim neuen
+  Spiel mit echtem Zufall aus dem Tasten-Timing gewuerfelt, danach Bestaetigungsfenster; "Bosse: Zufall" jetzt mit
+  16 Bossen aus dem Boss-Pool, nach dem Sieg sofort zurueck, Story wie im Original; Bosse, Gebiete und Asket wachsen
+  mit; Doppelgaenger als Spiegelkampf (deine KP, Angriff, Abwehr, Ausweichen); Monsterqualle wird vom Raptor
+  geheilt, solange er lebt; Cave-Gegner mit Originalwerten bis U10 x3, ab U11 je Untergeschoss +10 % (EP und
+  Geld genauso); Gotteshand 0,5 %; Bazooka wie im Original (nur bei voller Ladung); keine Start-Warps mehr auf "Sehr leicht";
+  nach der Namenseingabe Passwort-Schutz fuer deine Spielwelt (B = Ja, A = Nein, Warnung unter 8 Zeichen),
+  Fenster fuer die Spielwelt vor dem Intro; jede Spielwelt versteckt ihre Geheimnisse an eigenen Orten;
+  HUD-Zaehler Pfote/Kisten, INFL bei den Kursen; Riesenbogen +N; Landungs- und Kachel-Fehler behoben.
 - Neu in v955: sieben neue Bosse im Cave-Pool und im Marathon (Doppelgaenger, Sumpfmonster, Lavarex, Aegis,
   Puppentheater, Gorvul, Rattus auf dem echten Schachbrett); Feuerdrache im Cave bis zum Ende statt 50 % und auch
   nach dem Story-Sieg da; nach dem Boss zaehlt der erste Dialog als Sieg - sofort zurueck, ohne Durchklicken;
@@ -75,7 +81,7 @@ Souls Cave (Eingang am Brunnen, neu in v146):
   Tote bleiben stehen, Sterbekreis auch in der Cave, Teufelsfluegel, ROM jetzt 8 MB, viele Fehler behoben.
 - Neu in v653: Wirtschaft mit Dollar, Bitcoin zum echten Tageskurs (Boersen-Datum ab 01.05.2013, laeuft im NG+ weiter),
   Inflation der Ladenpreise (ca. 2,7 % pro Jahr, je 30 Spieltage, Anzeige INFL), Block-Belohnung fuer jeden Boss nach Halving (25 -> 12,5 -> 6,25 ... BTC),
-  Marathon-Wallets 1000 BTC, Randomia-Welt aus Welt-Seed,
+  Randomia-Welt aus Welt-Wuerfel,
   Welt-Wuerfel; Doerfer/Maerkte/Story-Figuren mischen, Zombie-Apokalypse,
   Boss-Wuerfeln (8 Plaetze), Cybermax im Cave-Pool und Marathon; NG+ nimmt Cave-Fortschritt und Wuerfel mit, kein NG+ auf Sehr leicht/Leicht; Brunnen ->
   tiefstes Untergeschoss; Karte mit Start zeigt Haendler und Schnueffelstellen,
@@ -83,7 +89,7 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Neu in v526: B-Schlag wieder in Blickrichtung, sieben Spielstand-Fehler behoben (Kaeufe in der Cave bleiben beim Tod),
   Warp-Ring aufgeraeumt (Landeplatz Piratendorf, Piratenschiff und Wuestenstadt entfernt), Gegnerfarben nach Tod/Laden,
   Rueckstoss-Animation, Pool-Raum- und Schleusen-Haenger behoben, Uhr im Speichermenue.
-- Neu in v438: neues HUD (Lebenszahl gross, roter Lebens-, goldener EP- und silberner Ladebalken, Level unter dem Foto),
+- Neu in v438: neues HUD (Lebenszahl gross, roter Lebens-, goldener EP- und silberner Ladebalken, Level unter dem Portraet),
   Waffen laden 30 % schneller (bei vollem Balken: tippen = Schlag, halten = weiter aufladen), Sterbekreis gibt genau die
   verlorenen EP zurueck, Nina (Feuerauges Tochter) in Untergeschoss 10 befreien und selbst steuern, Musik aus/an im
   Warp-Ring, Items beim Finden bis 99, viele Fehler behoben, weniger Rechenzeit.

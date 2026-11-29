@@ -27,7 +27,7 @@
     --r: 18px; --ease: cubic-bezier(.2, .8, .2, 1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kopf-h, 68px) + 16px); -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 17px/1.65 var(--sans); overflow-x: hidden;
@@ -65,7 +65,7 @@
     background: rgba(6, 6, 8, .78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
     border-bottom: 1px solid var(--line);
   }
-  .kopf-in { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 20px; }
+  .kopf-in { max-width: 1720px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
   .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
   .marke:hover { color: var(--ink); }
   .marke-zeichen { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
@@ -73,8 +73,8 @@
     font-size: 18px; }
   .marke-text { font-family: var(--fantasy); font-weight: 700; letter-spacing: .06em; line-height: 1.05; font-size: 1.02rem; }
   .marke-text small { display: block; font-family: var(--mono); font-size: .6rem; letter-spacing: .22em; color: var(--gold); font-weight: 500; margin-top: 3px; }
-  .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-  .nav a { color: var(--mut); text-decoration: none; font-size: .9rem; padding: 6px 10px; border-radius: 8px; position: relative; transition: color .2s; }
+  .nav { display: flex; gap: 2px 2px; margin-left: auto; align-items: center; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .nav a { color: var(--mut); text-decoration: none; font-size: .9rem; padding: 5px 6px; white-space: nowrap; border-radius: 8px; position: relative; transition: color .2s; }
   .nav a:hover { color: var(--ink); }
   .nav a.aktiv { color: var(--rot2); }
   .nav a.aktiv::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--rot); border-radius: 2px; box-shadow: 0 0 8px var(--rot-glow); }
@@ -361,9 +361,7 @@
   footer p { max-width: 760px; margin: 0 auto; }
 
   /* ---------- Handy & Tablet ---------- */
-  @media (max-width: 1500px) {
-    .nav a.weg { display: none; }
-  }
+  /* Alle Reiter bleiben sichtbar: notfalls bricht die Leiste in zwei Zeilen um (ab Tablet-Breite Menue-Symbol) */
   @media (max-width: 900px) {
     .menue-knopf { display: grid; place-items: center; }
     .kopf .nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0;
@@ -401,7 +399,12 @@
     html { scroll-behavior: auto; }
     .rein { opacity: 1; transform: none; }
   }
-  .storyneu { margin-top: 16px; padding: 22px 24px; }
+  .storyneu { margin-top: 16px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 230px; gap: 22px; align-items: center; }
+  .klickbild { margin: 0; cursor: zoom-in; }
+  .klickbild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; transition: transform .2s var(--ease), border-color .2s; }
+  .klickbild:hover img, .klickbild:focus-visible img { transform: translateY(-2px); border-color: var(--gold); }
+  .klickbild figcaption { font-size: .8rem; color: var(--dim); margin-top: 8px; text-align: center; }
+  @media (max-width: 700px) { .storyneu { grid-template-columns: 1fr; } .klickbild { max-width: 300px; margin: 0 auto; } }
   .storyneu h4 { font: 650 1.06rem/1.3 var(--display); margin: 0 0 8px; color: #fff; }
   .storyneu p { margin: 0; color: var(--mut); }
   html[data-design="hell"] .storyneu h4 { color: var(--ink); }
@@ -421,7 +424,7 @@
 <div class="bg-glow" aria-hidden="true"></div>
 <canvas id="glut" aria-hidden="true"></canvas>
 
-<div class="leiste"><b>BETA</b> — Download v955 · <a href="audit.html#audit-v1006">Audit zum Warp-Ring v1006</a> · <a href="#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
+<div class="leiste"><b>BETA</b> — Download v1019 · <a href="audit.html#r1019">Release-Audit v1019</a> · <a href="#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
 
 <header class="kopf" id="kopf">
   <div class="kopf-in">
@@ -434,7 +437,6 @@
       <a href="#video" class="weg">Video</a>
       <a href="#bosse">Bosse</a>
       <a href="#boerse">Börse</a>
-      <a href="#quest">Satoshi</a>
       <a href="#warps">Warps</a>
       <a href="#mehr" class="weg">Mehr</a>
       <a href="#story" class="weg">Story</a>
@@ -446,7 +448,7 @@
       <a href="#mithelfen" class="weg">Mithelfen</a>
       <a href="audit.html">Audit</a>
     </nav>
-    <a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>
+    <a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
     </a>
   </div>
@@ -459,8 +461,8 @@
     <h1 class="rein" style="--v:.08s"><span class="g">Finde die Bitcoins</span><br>von <span class="r">Satoshi Nakamoto!</span></h1>
     <p class="lead rein" style="--v:.16s"><b>Souls of Evermore</b> macht aus dem SNES-Klassiker <i>Secret of Evermore</i> ein neues Abenteuer: eine <b>neue Story</b>, die <b>neue spielbare Begleiterin Nina</b>, eine <b>Bitcoin-Börse</b>, Boss-Remakes und die <b>Souls Cave</b> mit 99 Untergeschossen – härter, mit Dark-Souls-Tod und New Game+.</p>
     <div class="knoepfe rein" style="--v:.24s">
-      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v955 Beta)
+      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v1019 Beta)
       </a>
       <a class="knopf geist" href="#anleitung">So spielst du</a>
     </div>
@@ -615,17 +617,6 @@
   </div>
 </section>
 
-<section id="quest">
-  <div class="aufruf rein">
-    <p class="oben"><span class="puls" aria-hidden="true"></span> Quest</p>
-    <h2><span class="g">Satoshis</span> <span class="r">Wallet.</span></h2>
-    <p>Irgendwo in der Welt hat Satoshi Nakamoto Spuren hinterlassen: Papierfetzen, Hinweise, Menschen, die mehr wissen, als sie sagen. Wer alles zusammensetzt, kann Satoshis Wallet an der Börse öffnen – was dann kommt, findest du selbst heraus.</p>
-    <div class="aufruf-schritte" style="grid-template-columns:1fr;margin-bottom:0">
-      <div><i>Souls Cave</i><b>Marathon-Wallets</b><span>Wer einen Boss-Marathon übersteht, findet eine Wallet – sie öffnet sich nur mit den richtigen Wörtern.</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="warps">
   <div class="kopfzeile rein">
     <p class="oben">Warps erspielen</p>
@@ -668,7 +659,7 @@
     <p class="oben">Neue Story</p>
     <h2><span class="g">Nina, Feuerauge</span> <span class="r">und die Souls Cave.</span></h2>
     <p>Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain – Satoshi Nakamotos Erfindung – soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.</p>
-    <p><b>Bald:</b> Stoppe die Inflation, indem du Bosse und Gegner erledigst, und rette die Wirtschaft von Evermore!</p>
+    <p>Stoppe die Inflation, indem du Bosse erledigst, und rette die Wirtschaft von Evermore!</p>
   </div>
   <div class="gross">
     <article class="karte leucht rein">
@@ -725,8 +716,14 @@
     </article>
   </div>
   <div class="karte leucht rein storyneu">
-    <h4>Was ist neu an der Story?</h4>
-    <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto. Der Professor heißt jetzt <b>Nakamoto</b>. Sein Sohn <b>Satoshi</b> hat in Evermore Bitcoin erfunden – und ist danach spurlos verschwunden. Seine Tochter <b>Nina</b> sucht ihn, mit Pfeil und Bogen und mit ihrer Tante <b>Feuerauge</b> (Zora Nakamoto). Gegen sie: die Bänker um Edgar und ihre Roboter-Doppelgänger, die Bitcoin zerstören wollen. Rund 150 neue Texte, ein Vulkan, der immer heißer wird, und ein neuer Abspann. <a href="audit.html#story">Mehr im Audit</a></p>
+    <div>
+      <h4>Was ist neu an der Story?</h4>
+      <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto. Der Professor heißt jetzt <b>Nakamoto</b>. Sein Sohn <b>Satoshi</b> hat in Evermore Bitcoin erfunden – und ist danach spurlos verschwunden. Seine Tochter <b>Nina</b> sucht ihn, mit Pfeil und Bogen und mit ihrer Tante <b>Feuerauge</b> (Zora Nakamoto). Gegen sie: die Bänker um Edgar und ihre Roboter-Doppelgänger, die Bitcoin zerstören wollen. Rund 150 neue Texte, ein Vulkan, der immer heißer wird, und ein neuer Abspann. <a href="audit.html#story">Mehr im Audit</a></p>
+    </div>
+    <figure class="klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Satoshis Spur">
+      <img class="pix" src="img/speicherstick.png" alt="Spielszene: Textfenster „Ein hitzebeständiger Speicherstick!“" width="768" height="672" loading="lazy">
+      <figcaption>Satoshis Spur – ein hitzebeständiger Speicherstick</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -837,7 +834,7 @@
   </div>
   <ol class="schritte">
     <li class="rein">Besorge dir deine eigene <b>deutsche ROM</b> von <i>Secret of Evermore</i> (SNES). Prüfsumme der passenden Datei (ohne Kopfteil): <code>CRC32 27F60E77</code>.</li>
-    <li class="rein">Lade den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>Patch (BPS)</a> herunter.</li>
+    <li class="rein">Lade den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>Patch (BPS)</a> herunter.</li>
     <li class="rein">Öffne den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser (oder Floating IPS / Flips), wähle deine ROM und den Patch und klicke auf „Patch anwenden“.</li>
     <li class="rein">Starte die neue ROM in deinem Emulator (z. B. OpenEmu, snes9x, Mesen, RetroArch). Im Titelbild steht dann <b>SOULS of EVERMORE</b>.</li>
     <li class="rein">Bei „Neues Spiel“ erscheint das Einstellungsmenü: Gegner, Schwierigkeit, Fundsachen und Händler wählen – mit <b>Start</b> geht’s los.</li>
@@ -932,13 +929,13 @@
     <h2><span class="g">Was sich</span> <span class="r">geändert hat.</span></h2>
   </div>
   <div class="zeitleiste">
-    <div class="version rein">
-      <h3>v964 <span class="marker">Entwicklungsstand</span></h3>
-      <ul><li><b>Neue Cave-Bosse</b>: Gorvul (der starke Vulgor) und Rattus auf dem echten Schachbrett – im Pool und im Marathon</li><li><b>Doppelgänger als Spiegel</b>: Er übernimmt deine KP, deinen Angriff, deine Abwehr und dein Ausweichen</li><li><b>Monsterqualle</b>: Solange der Raptor lebt, heilt er sie – erst den Raptor erledigen</li><li><b>Feuerdrache</b>: Im Cave bis zum Ende statt nur bis zur Hälfte</li><li><b>Nach dem Boss</b>: Der erste Dialog zählt als Sieg – sofort zurück</li><li><b>Cave-Belohnung</b>: EP und Geld = Original × 3, +10 % je Untergeschoss, im New Game+ mehr</li><li><b>Gotteshand</b> im Cave: 0,5 % statt 0,1 %</li><li><b>HUD</b>: Zähler für Schnüffelstellen (Pfote) und Kisten, „INFL“ bei den Kursen</li><li><b>Riesenbogen</b> mit +N</li><li>Fehlerbehebungen: Landung bei Aegis und beim Doppelgänger, Kachel-Fehler und weitere</li></ul>
-    </div>
     <div class="version neu rein">
-      <h3>v955 Beta <span class="marker">aktueller Download</span></h3>
-      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>v955 herunterladen</a></p>
+      <h3>v1019 Beta <span class="marker">aktueller Download</span></h3>
+      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>v1019 herunterladen</a> · <a href="audit.html#r1019">Release-Audit</a></p>
+      <ul><li><b>Neue Story</b>: der Planet, die Familie Nakamoto und Coalinga – mit neuem Abspann</li><li><b>Neues Magie-System</b></li><li><b>Inflation</b>: rund 10 % pro Spieljahr; jede neu besiegte Boss-Art (20 insgesamt) bremst sie</li><li><b>Neues Spiel</b>: Die Welt wird mit echtem Zufall aus deinem Tasten-Timing gewürfelt, danach kommt ein Fenster zum Bestätigen</li><li><b>Sehr leicht</b>: keine Start-Warps mehr</li><li><b>Passwort-Schutz</b>: Nach der Namenseingabe kannst du deine Spielwelt mit einem Passwort schützen (B = Ja, A = Nein); zu kurze Passwörter (unter 8 Zeichen) werden angemahnt. Das Fenster für deine Spielwelt kommt vor dem Intro</li><li><b>Eigene Fundorte</b>: Jede Spielwelt versteckt ihre Geheimnisse an eigenen Orten</li><li><b>Bosse: Zufall</b>: jetzt 16 Bosse aus dem Boss-Pool; nach dem Sieg bist du sofort zurück, die Story läuft wie im Original weiter</li><li><b>Mitwachsend</b>: Bosse, Gebiete und der Asket</li><li><b>Doppelgänger als Spiegelkampf</b>: Er übernimmt deine KP, deinen Angriff, deine Abwehr und dein Ausweichen</li><li><b>Monsterqualle</b>: Solange der Raptor lebt, heilt er sie – erst den Raptor erledigen</li><li><b>Cave</b>: Gegner mit Originalwerten, bis U10 dreifach, ab U11 je Untergeschoss +10 % (U99 fast ×30); EP und Geld wachsen genauso</li><li><b>Gotteshand</b>: 0,5 % statt 0,1 %</li><li><b>Bazooka</b> wie im Original (feuert nur bei voller Ladung), <b>Riesenbogen</b> mit +N</li><li><b>HUD</b>: Zähler für Schnüffelstellen (Pfote) und Kisten, „INFL“ bei den Kursen</li><li><b>Fehlerbehebungen</b>: Landung bei Aegis und beim Doppelgänger, Kachel-Fehler und viele weitere</li></ul>
+    </div>
+    <div class="version rein">
+      <h3>v955 Beta</h3>
       <ul><li><b>Sieben neue Cave-Bosse</b> im Pool und im Marathon: Doppelgänger, Sumpfmonster, Lavarex, Aegis, Puppentheater, Gorvul (der starke Vulgor – sein Herz trifft nur Magie) und Rattus auf dem echten Schachbrett</li><li><b>Feuerdrache</b>: Im Cave kämpfst du jetzt bis zum Ende statt nur bis zur Hälfte – und er ist auch nach dem Story-Sieg da</li><li><b>Nach dem Boss</b>: Der erste Dialog zählt als Sieg – du bist sofort zurück, ohne dich durch Szenen zu klicken</li><li><b>Rüstungen</b> beim erneuten Kauf bis +99 aufwerten – der Laden zeigt Name, Plus-Stufe und Verteidigung; über +10 Hinweis „Bonus +11–+20 ab New Game+“</li><li><b>Kleidungs-Ring</b> zeigt Name und gesammeltes +N</li><li><b>Waffenwechsel</b>: Die Ladestufe springt auf die höchste Stufe der Waffe</li><li><b>Gegnerleiste</b>: gestapelte volle Leisten, eine je 32 000 KP</li><li><b>HUD</b>: „INFL“ zeigt die Teuerung seit Spielstart</li><li><b>Gefallene Figuren</b> liegen am Boden und stehen beim Raumwechsel mit 1 KP wieder auf – sind Junge und Nina beide gefallen, ist man tot</li><li><b>Nina mit Bogen</b>: Normalschuss und Fächer frei, Durchschuss kostet einen Pfeil; viele Korrekturen bei Übergängen (Aufzug, Höhleneingang, Seilbahn)</li><li><b>Städte im Cave</b>: 25 Kills statt 50</li><li>Weitere Verbesserungen und Fehlerbehebungen</li></ul>
     </div>
     <div class="version rein">
@@ -948,12 +945,10 @@
     <div class="version rein">
       <h3>v861 Beta</h3>
       <ul><li><b>Cave-Gegner wählbar</b> (Zutaten-Terminal): Level-Kurve ab Level 10 oder Originalwerte, die je Untergeschoss um 10 % wachsen – starke Gegner tauchen oben nur selten auf</li><li><b>50 Kills je Raum</b>: Gegner rücken nach, Anzeige „RAUM x/50“, kurze Schonzeit beim Betreten; Feuerauges Haus im Dschungeldorf mit Musik „Burgverlies“</li><li><b>Randomia „Werte-Tausch“</b>: Jede Gegnerart behält ihr Aussehen, kämpft aber mit den Werten einer anderen</li><li><b>Nina</b>: läuft Treppen, geht durch Türen, fährt Aufzug, Bosse greifen sie an; Pfeile stoßen Gegner von ihr weg; Wiederbeleben ohne Kontrollverlust; Tote bleiben stehen und werden nicht mehr getroffen</li><li><b>Junge</b>: Waffenleiste füllt sich nach jedem Schlag gegen Ausdauer wieder auf; Zielbestimmung zeigt Name und KP</li><li>ROM jetzt 8 MB, Sterbekreis auch in der Cave, Teufelsflügel, viele Fehler behoben (Grafik, Spielstände, Cave-Tür)</li></ul>
-      <p style="margin:16px 0 0"><a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v861-beta/Souls-of-Evermore-v861-beta.bps" download>v861 herunterladen</a></p>
     </div>
     <div class="version rein">
       <h3>v653 Beta</h3>
       <ul><li><b>Wirtschaft</b>: Dollar, Bitcoin zum echten Tageskurs, Börsen-Datum ab 01.05.2013 läuft im New Game+ weiter, Inflation der Ladenpreise (ca. 2,7 % pro Jahr, Anzeige „INFL“)</li><li><b>Halving</b>: jeder Boss zahlt eine Block-Belohnung (25 → 12,5 → 6,25 … BTC nach Spieldatum)</li><li><b>Randomia-Welt</b> aus Welt-Seed, Welt-Würfel</li><li>Dörfer, Märkte und Story-Figuren mischen, Zombie-Apokalypse, Boss-Würfeln auf 8 Plätzen, Cybermax im Cave-Pool und Marathon</li><li>New Game+ nimmt Cave-Fortschritt und Würfel mit, kein New Game+ auf Sehr leicht und Leicht; Brunnen führt ins tiefste Untergeschoss, Karte zeigt Händler und Schnüffelstellen, Schaubild für den Labyrinth-Wald, Cave-Musik aus der Titel-Demo</li></ul>
-      <p style="margin:16px 0 0"><a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v653-beta/Souls-of-Evermore-v653-beta.bps" download>v653 herunterladen</a></p>
     </div>
     <div class="version rein">
       <h3>v526 Beta</h3>
@@ -990,6 +985,13 @@
   const kopf = document.getElementById('kopf'), mk = document.getElementById('menueKnopf');
   mk.addEventListener('click', () => { const auf = kopf.classList.toggle('offen'); mk.setAttribute('aria-expanded', auf); });
   document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => { kopf.classList.remove('offen'); mk.setAttribute('aria-expanded', 'false'); }));
+  const kopfH = () => document.documentElement.style.setProperty('--kopf-h', kopf.offsetHeight + 'px');
+  kopfH(); addEventListener('resize', kopfH);
+  // Alte Sprungziele (Quest-Karte gibt es nicht mehr) landen bei der Story
+  const zurStory = () => { const z = document.getElementById('story'); if (z) z.scrollIntoView({ behavior: 'instant' }); };
+  const umleiten = () => { if (/^#(quest|satoshi)$/i.test(location.hash)) { try { history.replaceState(null, '', '#story'); } catch (e) {} zurStory(); return true; } return false; };
+  if (umleiten()) addEventListener('load', () => setTimeout(zurStory, 60));
+  addEventListener('hashchange', umleiten);
 
   // Einblenden beim Scrollen + Zahlen hochzählen
   const zaehle = el => {
@@ -1036,10 +1038,10 @@
 
   // Galerie groß ansehen
   const lw = document.getElementById('leinwand'), lwImg = lw.querySelector('img'), lwTxt = lw.querySelector('p');
-  document.querySelectorAll('.galerie figure').forEach(f => f.addEventListener('click', () => {
-    const img = f.querySelector('img'); lwImg.src = img.src; lwImg.className = img.className;
-    lwTxt.textContent = f.querySelector('figcaption').textContent; lw.classList.add('auf');
-  }));
+  const gross = f => { const img = f.querySelector('img'); lwImg.src = img.src; lwImg.className = img.className;
+    lwTxt.textContent = f.querySelector('figcaption').textContent; lw.classList.add('auf'); };
+  document.querySelectorAll('.galerie figure, figure.klickbild').forEach(f => f.addEventListener('click', () => gross(f)));
+  document.querySelectorAll('figure.klickbild').forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gross(f); } }));
   const zu = () => lw.classList.remove('auf');
   lw.addEventListener('click', zu); addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
 

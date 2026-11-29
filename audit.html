@@ -630,7 +630,8 @@
 
   /* ---------- Reiter "So funktioniert's": Regeln mit Tabellen ---------- */
   .av-kapitel { padding: 0; scroll-margin-top: calc(var(--kopf-hoehe, 66px) + calc(4.5 * var(--u))); }
-  .av-kapitel + .av-kapitel { margin-top: calc(2.2 * var(--u)); }
+  .av-kapitel { margin-bottom: calc(2.2 * var(--u)); }
+  .av-kapitel[hidden] { display: none; }
   .av-kapitel > h2 { font-size: calc(1.1 * var(--u)); color: var(--av-kopf); margin: 0 0 calc(.9 * var(--u)); transition: color 1.1s ease-out; }
   .av-kapitel > h2.gerade { color: var(--av-wahl); }
   .av-kapitel > h2 .nr { color: var(--av-ink); margin-right: calc(.5 * var(--u)); }
@@ -709,7 +710,7 @@
 
 <header class="av-kopf">
   <h1 class="av-titel">Audit</h1>
-  <p>Die Berichte prüfen den Warp-Ring in v1006 sowie Gegnerwerte und Inflation in v990. Download und Prüfsummen gehören zur veröffentlichten Beta v955.</p>
+  <p>Geprüft ist das <b>Release v1019</b> – Download und Prüfsummen gehören genau zu diesem Bau. Dazu kommen der Release-Audit v1011 und die Vorberichte zum Warp-Ring (v1006) und zu Gegnerwerten und Inflation (v990).</p>
 </header>
 
 <section class="av-warum av-auf" aria-label="Warum ein Audit">
@@ -750,13 +751,111 @@
   </div>
 </div>
 
-<nav class="av-versionen" aria-label="Auditberichte">
-  <a class="av-version" href="#audit-v1006">Warp-Ring · v1006</a>
-  <a class="av-version" href="#version">Gegnerwerte und Inflation · v990</a>
-</nav>
 
-<section class="av-kapitel av-versionsbericht" id="audit-v1006" aria-labelledby="audit-v1006-titel">
-  <h2 id="audit-v1006-titel">Audit v1006 · Warp-Ring beim Spielstart</h2>
+
+<div class="av-versionen" id="av-versionen" role="group" aria-label="Version auswählen">
+  <button class="av-version" type="button" data-v="1019" aria-pressed="true">Version v1019</button>
+  <button class="av-version" type="button" data-v="1011" aria-pressed="false">Version v1011</button>
+  <button class="av-version" type="button" data-v="1006" aria-pressed="false">Version v1006</button>
+  <button class="av-version" type="button" data-v="990" aria-pressed="false">Version v990</button>
+</div>
+
+<dl class="av-meta av-auf" id="av-meta">
+  <div><dt>Version</dt><dd>Souls of Evermore v1019 · Release</dd></div>
+  <div><dt>Stand</dt><dd>29.11.2026</dd></div>
+  <div><dt>Grundlage</dt><dd>Secret of Evermore (dt.)</dd></div>
+  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1019 Beta</a></dd></div>
+  <div><dt>Befunde</dt><dd>20 · 2 behoben · 18 offen</dd></div>
+  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">55c1976a…21cd</a></dd></div>
+</dl>
+
+<div class="av-tabs" role="tablist" aria-label="Bereiche">
+  <button class="av-tab" role="tab" type="button" aria-selected="true" aria-controls="av-panel-bericht" data-ziel="bericht">Auditbericht</button>
+  <button class="av-tab" role="tab" type="button" aria-selected="false" aria-controls="av-panel-naechste" data-ziel="naechste">Nächste Version</button>
+  <button class="av-tab" role="tab" type="button" aria-selected="false" aria-controls="av-panel-dateien" data-ziel="dateien">Dateien &amp; Nachweise</button>
+  <button class="av-tab" role="tab" type="button" aria-selected="false" aria-controls="av-panel-pruefen" data-ziel="pruefen">Datei prüfen</button>
+</div>
+
+<!-- ============ Reiter: Auditbericht ============ -->
+<section class="av-panel" id="av-panel-bericht" role="tabpanel">
+  <div class="av-split">
+    <nav class="av-toc" aria-label="Inhaltsverzeichnis">
+      <details class="av-toc-klapp" open>
+        <summary><span class="av-toc-titel">Inhalt</span><span class="av-toc-jetzt" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#r1019"><span class="nr">1</span>Release-Audit v1019</a></li>
+          <li><a href="#r1011"><span class="nr">2</span>Release-Audit v1011</a></li>
+          <li><a href="#r1006"><span class="nr">3</span>Warp-Ring beim Spielstart</a></li>
+          <li><a href="#version"><span class="nr">4</span>Gegnerwerte und Inflation</a></li>
+          <li><a href="#befunde"><span class="nr">5</span>Befunde</a></li>
+          <li><a href="#story"><span class="nr">6</span>Story: Was ist neu?</a></li>
+          <li><a href="#zeit"><span class="nr">7</span>Zeit &amp; Inflation</a></li>
+          <li><a href="#trading"><span class="nr">8</span>Trading an der Börse</a></li>
+          <li><a href="#geld"><span class="nr">9</span>Geld</a></li>
+          <li><a href="#cave"><span class="nr">10</span>Souls Cave</a></li>
+          <li><a href="#bosse"><span class="nr">11</span>Bosse &amp; Gebiete</a></li>
+          <li><a href="#magie"><span class="nr">12</span>Magie</a></li>
+          <li><a href="#seed"><span class="nr">13</span>Seed würfeln</a></li>
+          <li><a href="#welt"><span class="nr">14</span>Welt-Seed: echter Zufall, unendliche Welten</a></li>
+          <li><a href="#pruefsummen"><span class="nr">15</span>Prüfsummen</a></li>
+          <li><a href="#umfang"><span class="nr">16</span>Umfang des Berichts</a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="av-regeln">
+<section id="r1019" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">1</span>Release-Audit v1019</h2>
+  <div class="av-karte a-karte">
+    <p class="av-klein">Release-Bau · 30.11.2026 · Delta-Prüfung gegen den Release-Audit v1011 · Byte-Vergleich und Prüfliste</p>
+    <p><b>Release-tauglich: ja.</b> v1019 ersetzt die nie veröffentlichten Bauten v1011 und v1017. Es gibt keine neuen Befunde; alle Befunde aus v1011 gelten unverändert (siehe <a href="#befunde">Befunde</a>).</p>
+    <div class="av-btab-wrap"><table class="av-btab">
+      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td>Release-Inhalt</td><td><span class="av-status behoben">bestanden</span> – Prüfliste des Projekts, 15 von 15</td></tr>
+        <tr><td>Speicherbereiche</td><td><span class="av-status behoben">bestanden</span> – gegenüber v1011 ist kein belegter Bereich verloren gegangen</td></tr>
+        <tr><td>Patch → ROM</td><td>Der Patch auf die Original-ROM angewendet ergibt genau den geprüften Bau (ohne 512-Byte-Kopf: SHA-256 <code>ab80902d…0533</code>, CRC32 <code>F1E86CC3</code>)</td></tr>
+        <tr><td>Neu gegenüber v1011</td><td>Passwort-Schutz für die Spielwelt nach der Namenseingabe (B = Ja, A = Nein, Warnung unter 8 Zeichen); das Fenster für die Spielwelt kommt vor dem Intro; jede Spielwelt versteckt ihre Geheimnisse an eigenen Orten</td></tr>
+      </tbody>
+    </table></div>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> das neue Passwort-Fenster und die neuen Fundorte – beides nur statisch geprüft (Byte-Vergleich, Prüfliste).</p>
+  </div>
+</section>
+
+<section id="r1011" class="av-kapitel" data-v="1011">
+  <h2><span class="nr">1</span>Release-Audit v1011</h2>
+  <div class="av-karte a-karte">
+    <p class="av-klein">Release-Bau · 29.11.2026 · Byte-Vergleich, Code gelesen, gemessen in Mesen 2</p>
+    <p><b>Release-tauglich: ja.</b> S-01 und S-02 sind behoben und im Release nachgemessen. Es gibt keinen neuen hohen Befund. Ein alter Fehler ist wieder aufgetaucht (R-01, niedrig), dazu kommt ein Hinweis (R-02).</p>
+    <div class="av-btab-wrap"><table class="av-btab">
+      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td>Release-Inhalt</td><td><span class="av-status behoben">bestanden</span> – unabhängige Byte-Suche und Prüfwerkzeug des Projekts, 15 von 15</td></tr>
+        <tr><td>S-01 Inflation und Asket</td><td><span class="av-status behoben">behoben</span> – eigener Speicherbereich; die Asket-Rückkehr bleibt über 900 Bilder erhalten, alte Spielstände werden einmalig umgezogen</td></tr>
+        <tr><td>S-02 Märkte</td><td><span class="av-status behoben">behoben</span> – Ladenpreis 1000: normaler Laden 1000, Nobilia-Markt 268, Gold-Markt 136, der Stapel stimmt jedes Mal</td></tr>
+        <tr><td>S-03 bis S-09</td><td><span class="av-status offen">offen</span> – unverändert, Proben identisch zu v990</td></tr>
+        <tr><td>Gegnerwerte</td><td>71 von 71 Werten identisch zu v990 und v986</td></tr>
+        <tr><td>Start</td><td>Einschalten ohne Spielstand: Titel, dann Spielstand-Menü, 3 300 Bilder ohne Absturz</td></tr>
+        <tr><td>Inflation</td><td>ohne Bremse Soll-Rate, mit 10 Boss-Arten halbe Rate, kein Senken</td></tr>
+        <tr><td>Magie</td><td>Zauberabzug in allen Proben identisch zu v990</td></tr>
+        <tr><td>Bazooka</td><td>wieder Original-Verhalten: Schuss erst bei voller Ladung</td></tr>
+      </tbody>
+    </table></div>
+    <details class="av-befund">
+      <summary><span class="av-stufe niedrig">Niedrig</span> R-01 · Cursor-Begrenzung im Warp-Ring fehlt wieder <span class="av-status offen">offen</span></summary>
+      <p><b>Was passiert:</b> Ein Kommentar im Quellcode hat die Zeile mit der Cursor-Begrenzung verschluckt – derselbe Fehler war schon einmal behoben. Ist die Auswahl größer als die Liste, kann „Benutzen“ einen alten Ring-Eintrag hinter dem Listenende nehmen. Nicht nachgespielt.</p>
+      <p><b>Seit wann:</b> v722 bis v1012 – kein neuer Fehler dieses Release. <b>Lösung:</b> Kommentar ans Zeilenende, Code wieder auf eine eigene Zeile.</p>
+    </details>
+    <details class="av-befund">
+      <summary><span class="av-stufe info">Hinweis</span> R-02 · Gültigkeitskennung des Preisstands nur 2 Bit <span class="av-status offen">offen</span></summary>
+      <p><b>Was passiert:</b> Zufälliger Speicherinhalt mit einem bestimmten 2-Bit-Muster gilt als gültiger Preisstand. Ein Probelauf mit zufälligem Speicher landete fast am Höchstwert der Teuerung.</p>
+      <p><b>Wen es trifft:</b> Normale Spielstände und frische Emulatoren werden richtig erkannt; ein Risiko besteht nur bei fremden oder beschädigten Speicherdateien. <b>Lösung:</b> eine längere Kennung.</p>
+    </details>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Boss-Würfeln Stufe 1, Warps und der Bazooka-Schuss (Code bzw. Bytes geprüft).</p>
+  </div>
+</section>
+
+<section id="r1006" class="av-kapitel" data-v="1006">
+  <h2><span class="nr">2</span>Warp-Ring beim Spielstart</h2>
   <div class="av-karte a-karte">
     <p class="av-klein">Entwicklungsbau · 29.11.2026</p>
     <p>In v1005 standen auf <b>Sehr leicht</b> schon beim Start sechs Gebiets-Warps im Ring. In v1006 richtet sich die Liste nach dem erspielten Fortschritt. „Musik aus“ und „Ton reparieren“ stehen beim Start zur Verfügung.</p>
@@ -778,47 +877,8 @@
   </div>
 </section>
 
-<dl class="av-meta av-auf">
-  <div><dt>Version</dt><dd>Souls of Evermore v990</dd></div>
-  <div><dt>Stand</dt><dd>29.11.2026</dd></div>
-  <div><dt>Grundlage</dt><dd>Secret of Evermore (dt.)</dd></div>
-  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v955 Beta</a></dd></div>
-  <div><dt>Befunde</dt><dd>18 · 2 behoben (v992) · 16 offen</dd></div>
-</dl>
-
-<div class="av-tabs" role="tablist" aria-label="Bereiche">
-  <button class="av-tab" role="tab" type="button" aria-selected="true" aria-controls="av-panel-bericht" data-ziel="bericht">Auditbericht</button>
-  <button class="av-tab" role="tab" type="button" aria-selected="false" aria-controls="av-panel-roadmap" data-ziel="roadmap">Roadmap</button>
-  <button class="av-tab" role="tab" type="button" aria-selected="false" aria-controls="av-panel-dateien" data-ziel="dateien">Dateien &amp; Prüfsummen</button>
-  <button class="av-tab" role="tab" type="button" aria-selected="false" aria-controls="av-panel-pruefen" data-ziel="pruefen">Datei prüfen</button>
-</div>
-
-<!-- ============ Reiter: Auditbericht ============ -->
-<section class="av-panel" id="av-panel-bericht" role="tabpanel">
-  <div class="av-split">
-    <nav class="av-toc" aria-label="Inhaltsverzeichnis">
-      <details class="av-toc-klapp" open>
-        <summary><span class="av-toc-titel">Inhalt</span><span class="av-toc-jetzt" aria-hidden="true"></span></summary>
-        <ol>
-          <li><a href="#version"><span class="nr">1</span>Geprüfte Version</a></li>
-          <li><a href="#befunde"><span class="nr">2</span>Befunde</a></li>
-          <li><a href="#story"><span class="nr">3</span>Story: Was ist neu?</a></li>
-          <li><a href="#zeit"><span class="nr">4</span>Zeit &amp; Inflation</a></li>
-          <li><a href="#trading"><span class="nr">5</span>Trading an der Börse</a></li>
-          <li><a href="#geld"><span class="nr">6</span>Geld</a></li>
-          <li><a href="#cave"><span class="nr">7</span>Souls Cave</a></li>
-          <li><a href="#bosse"><span class="nr">8</span>Bosse &amp; Gebiete</a></li>
-          <li><a href="#magie"><span class="nr">9</span>Magie</a></li>
-          <li><a href="#seed"><span class="nr">10</span>Seed würfeln</a></li>
-          <li><a href="#welt"><span class="nr">11</span>Welt-Seed &amp; unendliche Welten</a></li>
-          <li><a href="#pruefsummen"><span class="nr">12</span>Prüfsummen</a></li>
-          <li><a href="#umfang"><span class="nr">13</span>Umfang des Berichts</a></li>
-        </ol>
-      </details>
-    </nav>
-    <div class="av-regeln">
-<section id="version" class="av-kapitel">
-  <h2><span class="nr">1</span>Geprüfte Version</h2>
+<section id="version" class="av-kapitel" data-v="990">
+  <h2><span class="nr">3</span>Gegnerwerte und Inflation</h2>
   <div class="av-karte">
     <div class="av-btab-wrap"><table class="av-btab">
         <tbody>
@@ -829,23 +889,23 @@
           <tr><th>Gegenstand</th><td>Teil 1: Gegnerwerte – KP, Angriff, Abwehr, Magie-Abwehr, EP und Geld draußen, in der Cave (beide Modi), bei NG+, in „+N“-Gebieten, bei Raptoren und Seelen-/Asket-Bossen, mit Deckeln und Überläufen. Teil 2: die Inflation.</td></tr>
           <tr><th>Methode</th><td>Code gelesen und im Emulator (Mesen 2) gemessen: Mess-Proben rufen die echten Rechenwege des Spiels direkt auf. 71 von 71 Proben sind auf v990 und dem Vorgänger v986 gleich.</td></tr>
           <tr><th>Prüfer</th><td>KI-gestützt: Claude Opus 5.5 (Anthropic). Geprüft wurde nur – nichts geändert.</td></tr>
-          <tr><th>Datei</th><td>v990 ist ein Entwicklungsbau. Unter „Dateien &amp; Prüfsummen“ steht die öffentliche Beta v955 zum Download.</td></tr>
+          <tr><th>Datei</th><td>v990 ist ein Entwicklungsbau. Das Release v1019 ist eigens geprüft (siehe <a href="#r1019">Release-Audit v1019</a>); seine Prüfsummen stehen unter „Dateien &amp; Prüfsummen“.</td></tr>
         </tbody>
       </table></div>
   </div>
 </section>
 
-<section id="befunde" class="av-kapitel">
-  <h2><span class="nr">2</span>Befunde</h2>
+<section id="befunde" class="av-kapitel" data-v="1019 1011 990">
+  <h2><span class="nr">4</span>Befunde</h2>
   <div class="av-karte">
     <div class="av-zahlen">
-      <div><b>18</b><span>Befunde</span></div>
+      <div><b>20</b><span>Befunde</span></div>
       <div class="z-hoch"><b>2</b><span>hoch</span></div>
       <div class="z-mittel"><b>4</b><span>mittel</span></div>
-      <div class="z-niedrig"><b>3</b><span>niedrig</span></div>
-      <div class="z-info"><b>9</b><span>Hinweise</span></div>
+      <div class="z-niedrig"><b>4</b><span>niedrig</span></div>
+      <div class="z-info"><b>10</b><span>Hinweise</span></div>
     </div>
-    <p class="av-klein">Stand 29.11.2026: S-01 und S-02 sind in <b>v992</b> <span class="av-status behoben">behoben</span>, die übrigen 16 Befunde sind <span class="av-status offen">offen</span>.</p>
+    <p class="av-klein">Befunde aus beiden Berichten: S- und H-Befunde aus dem Bericht zu v990, R-Befunde aus dem Release-Audit v1011 (in v1019 unverändert). S-01 und S-02 sind seit <b>v992</b> <span class="av-status behoben">behoben</span> und im Release nachgemessen, die übrigen 18 sind <span class="av-status offen">offen</span>.</p>
     <div class="av-btab-wrap"><table class="av-btab av-befunde">
       <thead><tr><th>Nr.</th><th>Befund</th><th>Schwere</th><th>Status</th></tr></thead>
       <tbody>
@@ -858,6 +918,8 @@
         <tr><td>S-07</td><td>New Game+ zählt bei Raptoren, goldenem Vulgor und Rache-Raptoren doppelt (in der Stufe und als Faktor).</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
         <tr><td>S-08</td><td>Cave-Geld folgt nicht der Formel: Es wird aus max(Geld, EP/2) × 2 berechnet statt aus dem Originalwert.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
         <tr><td>S-09</td><td>Die Inflation zählt auch Seelen- und Asket-Kämpfe in der Cave als besiegte Boss-Art.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>R-01</td><td>Release-Audit: Die Cursor-Begrenzung im Warp-Ring fehlt wieder – „Benutzen“ kann einen alten Eintrag hinter dem Listenende nehmen (seit v722).</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>R-02</td><td>Release-Audit: Die Gültigkeitskennung des Preisstands ist nur 2 Bit lang – nur bei fremden oder beschädigten Speicherdateien ein Risiko.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
         <tr><td>H-01</td><td>Die Schwierigkeit wirkt nur auf KP und Angriff, nicht auf die Abwehr.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
         <tr><td>H-02</td><td>„Leicht“ kann sehr kleine Werte (2–3) auf 0 runden – betrifft nur Hilfsobjekte.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
         <tr><td>H-03</td><td>Deckel und Überläufe: Einige Werte werden vor NG+ gedeckelt; sehr hohe Raptor-KP werden abgeschnitten; das Raptor-Endgeld liegt über dem beschriebenen Höchstwert; das Vulgor-Endgeld kann den Kontostand ab 16,7 Mio. überlaufen lassen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
@@ -902,8 +964,8 @@
   </div>
 </section>
 
-<section id="story" class="av-kapitel">
-  <h2><span class="nr">3</span>Story: Was ist neu?</h2>
+<section id="story" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">5</span>Story: Was ist neu?</h2>
   <div class="av-karte a-karte">
     <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto.</p>
   </div>
@@ -931,8 +993,8 @@
   </div>
 </section>
 
-<section id="zeit" class="av-kapitel">
-  <h2><span class="nr">4</span>Zeit &amp; Inflation</h2>
+<section id="zeit" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">6</span>Zeit &amp; Inflation</h2>
   <div class="av-karte a-karte">
     <h3>Die Spieluhr</h3>
     <table class="atab">
@@ -973,8 +1035,8 @@
 </section>
 
 <!-- 2. Trading -->
-<section id="trading" class="av-kapitel">
-  <h2><span class="nr">5</span>Trading an der Börse</h2>
+<section id="trading" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">7</span>Trading an der Börse</h2>
   <div class="av-karte a-karte">
     <h3>Die Kurse</h3>
     <table class="atab">
@@ -1052,8 +1114,8 @@
 </section>
 
 <!-- 3. Geld -->
-<section id="geld" class="av-kapitel">
-  <h2><span class="nr">6</span>Geld</h2>
+<section id="geld" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">8</span>Geld</h2>
   <div class="a-zwei">
     <div class="av-karte a-karte">
       <h3>Im Geldbeutel</h3>
@@ -1082,8 +1144,8 @@
 </section>
 
 <!-- 4. Souls Cave -->
-<section id="cave" class="av-kapitel">
-  <h2><span class="nr">7</span>Souls Cave</h2>
+<section id="cave" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">9</span>Souls Cave</h2>
   <div class="av-karte a-karte">
     <p>Die Stärke der Cave stellst du im Spiel ein. Es gibt zwei Modi:</p>
     <table class="atab">
@@ -1102,8 +1164,8 @@
 </section>
 
 <!-- 5. Bosse & Gebiete -->
-<section id="bosse" class="av-kapitel">
-  <h2><span class="nr">8</span>Bosse &amp; Gebiete</h2>
+<section id="bosse" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">10</span>Bosse &amp; Gebiete</h2>
   <div class="av-karte a-karte">
     <h3>Alle Bosse in der Souls Cave</h3>
     <ul class="punkte">
@@ -1156,8 +1218,8 @@
 </section>
 
 <!-- 6. Magie -->
-<section id="magie" class="av-kapitel">
-  <h2><span class="nr">9</span>Magie</h2>
+<section id="magie" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">11</span>Magie</h2>
   <div class="av-karte a-karte">
     <table class="atab">
       <tbody>
@@ -1169,8 +1231,8 @@
 </section>
 
 <!-- 7. Seed -->
-<section id="seed" class="av-kapitel">
-  <h2><span class="nr">10</span>Seed würfeln</h2>
+<section id="seed" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">12</span>Seed würfeln</h2>
   <div class="av-karte a-karte">
     <p>Deine Randomia-Welt kann aus einer Welt-Seed entstehen, die du selbst würfelst – mit echtem Zufall aus dem Timing deiner Tastendrücke. Im Spiel steht dabei groß: <b>„NIE ECHTE WALLET-SEED NUTZEN!“</b> So entsteht die Seed, Schritt für Schritt:</p>
     <ol class="av-fluss">
@@ -1204,6 +1266,8 @@ def bip39(e):
 
 # Wörter: [W[n] for n in bip39(wurf_entropie(pool, zev, zlf, gpool))]</code></pre>
 
+    <!-- Quellcode-Downloads: erst sichtbar, wenn die Seed-Sitzung die Dateien freigibt -->
+    <div class="av-quellen-block" hidden>
     <h4>Quellcode zum Herunterladen</h4>
     <p>Der Seed-Code wird Open Source: die Python-Referenz mit Test-Vektoren und Selbsttest und die SNES-Routinen als lesbarer Assembler-Text.</p>
     <div class="av-karten av-quellen">
@@ -1223,6 +1287,7 @@ def bip39(e):
         <span class="av-knopf still">Download folgt</span>
         <div class="av-hash leer" data-art="SHA-256"><div class="av-mono">folgt mit der Datei</div></div>
       </div>
+    </div>
     </div>
 
     <h4>Selbst nachrechnen – Beispiel mit erfundenen Testdaten</h4>
@@ -1367,8 +1432,8 @@ nullen: LDX #0
   </div>
 </section>
 
-<section id="welt" class="av-kapitel">
-  <h2><span class="nr">11</span>Welt-Seed: echter Zufall, unendliche Welten</h2>
+<section id="welt" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">13</span>Welt-Seed: echter Zufall, unendliche Welten</h2>
   <div class="a-zwei">
     <div class="av-karte a-karte">
       <h3>12 Wörter = eine ganze Welt</h3>
@@ -1407,15 +1472,15 @@ nullen: LDX #0
   </div>
 </section>
 
-<section id="pruefsummen" class="av-kapitel">
-  <h2><span class="nr">12</span>Prüfsummen</h2>
+<section id="pruefsummen" class="av-kapitel" data-v="1019">
+  <h2><span class="nr">14</span>Prüfsummen</h2>
   <div class="av-karte a-karte">
-    <p>Die Prüfsummen für die veröffentlichte Beta v955 stehen unter <a href="#dateien">Dateien &amp; Prüfsummen</a>. Unter <a href="#pruefen">Datei prüfen</a> findest du die Anleitung zum Vergleichen.</p>
+    <p>Die Prüfsummen für das Release v1019 stehen unter <a href="#dateien">Dateien &amp; Prüfsummen</a>. Unter <a href="#pruefen">Datei prüfen</a> findest du die Anleitung zum Vergleichen.</p>
   </div>
 </section>
 
-<section id="umfang" class="av-kapitel">
-  <h2><span class="nr">13</span>Umfang des Berichts</h2>
+<section id="umfang" class="av-kapitel" data-v="990">
+  <h2><span class="nr">15</span>Umfang des Berichts</h2>
   <div class="av-karte a-karte">
     <p>Dieser Bericht zu v990 prüft <b>Gegnerwerte</b> und <b>Inflation</b>. Die übrigen Abschnitte beschreiben die Regeln des Spiels mit Beispielen; sie sind nicht Teil dieser Prüfung und kommen in späteren Berichten dran.</p>
     <table class="atab">
@@ -1432,8 +1497,22 @@ nullen: LDX #0
   </div>
 </section>
 
-<!-- ============ Reiter: Roadmap ============ -->
-<section class="av-panel" id="av-panel-roadmap" role="tabpanel" hidden>
+<!-- ============ Reiter: Nächste Version ============ -->
+<section class="av-panel" id="av-panel-naechste" role="tabpanel" hidden>
+  <div class="av-karte" style="margin-bottom:1.5rem">
+    <span class="av-label">Offen</span>
+    <h3>Was die nächste Version angehen soll</h3>
+    <p>Diese Befunde aus den Berichten sind noch offen. Die nächste geprüfte Version bekommt wieder einen eigenen Bericht, der zeigt, was davon behoben ist.</p>
+    <ul class="av-liste">
+      <li><b>R-01</b> · Cursor-Begrenzung im Warp-Ring (niedrig)</li>
+      <li><b>S-03 / S-04</b> · Seelen- und Asket-Bosse in der Cave: Wachstum und doppelte Abwehr (mittel)</li>
+      <li><b>S-05</b> · Cave „Original“ ohne NG+ und Schwierigkeit (mittel)</li>
+      <li><b>S-06</b> · Hohe +N-Stufen praktisch unverwundbar (mittel)</li>
+      <li><b>S-07 bis S-09</b> · NG+ doppelt, Cave-Geld, Inflation zählt Cave-Kämpfe (niedrig)</li>
+      <li><b>R-02, H-01 bis H-09</b> · Hinweise</li>
+    </ul>
+  </div>
+  <h3 class="av-zwischen">Roadmap</h3>
   <div class="av-hinweis" style="margin-bottom:1.5rem"><b>Kein Datum, kein Versprechen.</b> Souls of Evermore ist ein Hobby-Projekt. Hier steht, was fertig ist, woran gerade geschraubt wird – und wovon wir nachts träumen.</div>
   <div class="av-karten av-roadmap">
     <div class="av-karte rm-fertig">
@@ -1479,28 +1558,29 @@ nullen: LDX #0
   </div>
 </section>
 
-<!-- ============ Reiter: Dateien & Prüfsummen ============ -->
+<!-- ============ Reiter: Dateien & Nachweise ============ -->
 <section class="av-panel" id="av-panel-dateien" role="tabpanel" hidden>
   <div class="av-karten">
     <div class="av-karte">
       <span class="av-label">Download</span>
-      <h3>Patch · v955 Beta</h3>
-      <p>Souls-of-Evermore-v955-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
-      <a class="av-knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>v955 Beta herunterladen</a>
-      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">6bbc85f4f3dabb1b51c9496f410f2f285ca8b15053785cfe1d9c6210613023a2</div></div>
-      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">e84e3b4c8fd6a18f8699a30bca8ac6e6</div></div>
+      <h3>Patch · v1019 Beta</h3>
+      <p>Souls-of-Evermore-v1019-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
+      <a class="av-knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>v1019 Beta herunterladen</a>
+      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">55c1976a09435117566131fcfb2f248e7d88a1af2f9442357845d6804dd421cd</div></div>
+      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">4adae98c731eb4b0aa1f31bc53b27f06</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Zum Vergleich</span>
-      <h3>Gepatchte ROM · v955</h3>
-      <p>Nach dem Patchen kannst du auch die fertige ROM prüfen. Stimmt der Wert, ist der Patch richtig angewendet.</p>
-      <div class="av-hash" data-art="SHA-256 · gepatchte ROM"><div class="av-mono">919223d77f2032a92bffb6ecce82d6aff841926017188521f5e757db1184ff5b</div></div>
+      <h3>Gepatchte ROM · v1019</h3>
+      <p>Nach dem Patchen kannst du auch die fertige ROM prüfen. Es ist genau der Bau, den das Release-Audit geprüft hat. Hat deine ROM einen 512-Byte-Kopierkopf, gilt der zweite Wert.</p>
+      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">ab80902dcacf9f33cddb3b372265bb06fc8ef9e6ab5ff453ae6ce47ebdc00533</div></div>
+      <div class="av-hash" data-art="SHA-256 · mit 512-Byte-Kopf"><div class="av-mono">753e4bdfd06cab2764dbf2fc2c9077536d411eaafa199b4d78e663d20714aed7</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Bericht</span>
-      <h3>Auditbericht v990</h3>
-      <p>Der vollständige Bericht mit allen Befunden, ihrer Schwere und ihrem Status.</p>
-      <a class="av-knopf" href="#befunde">Zum Bericht</a>
+      <h3>Release-Audit v1019</h3>
+      <p>Der Prüfbericht zum Release, dazu alle Befunde mit Schwere und Status.</p>
+      <a class="av-knopf" href="#r1019">Zum Bericht</a>
     </div>
     <div class="av-karte">
       <span class="av-label">Aktuell</span>
@@ -1517,15 +1597,15 @@ nullen: LDX #0
     <span class="av-label">Selbst prüfen</span>
     <h3>Patch per SHA-256 prüfen</h3>
     <p>Ein SHA-256 ist der <b>Fingerabdruck</b> einer Datei: Ändert sich auch nur ein Byte, ändert sich der ganze Fingerabdruck. Stimmt er bei deiner heruntergeladenen Datei mit diesem Wert überein, hast du genau den veröffentlichten Patch.</p>
-    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v955</span><code class="av-mono">6bbc85f4f3dabb1b51c9496f410f2f285ca8b15053785cfe1d9c6210613023a2</code></div>
+    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1019</span><code class="av-mono">55c1976a09435117566131fcfb2f248e7d88a1af2f9442357845d6804dd421cd</code></div>
     <h4>So prüfst du selbst</h4>
     <ol class="av-schritte">
       <li>Patch herunterladen – er liegt meist im Ordner „Downloads“.</li>
       <li>Terminal (macOS/Linux) oder PowerShell (Windows) öffnen und eintippen:
         <span class="av-befehl-os">macOS / Linux</span>
-        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v955-beta.bps</code>
+        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1019-beta.bps</code>
         <span class="av-befehl-os">Windows PowerShell</span>
-        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v955-beta.bps -Algorithm SHA256</code>
+        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1019-beta.bps -Algorithm SHA256</code>
       </li>
       <li>Das Ergebnis mit dem Wert oben vergleichen. Stimmen beide Zeichen für Zeichen überein, ist die Datei echt und unverändert.</li>
     </ol>
@@ -1576,6 +1656,51 @@ nullen: LDX #0
     const leiste = document.querySelector('.av-tabs');
     if (leiste.getBoundingClientRect().top <= kopf.offsetHeight + 1) leiste.scrollIntoView({ block: 'start' });
   }));
+  /* Versionen wie bei NameWallet: ein Klick zeigt nur den Bericht dieser Version */
+  const VERS = {
+    '1019': [['Version', 'Souls of Evermore v1019 · Release'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', '<a href="#dateien">v1019 Beta</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['SHA-256', '<a class="av-mono" href="#pruefen">55c1976a…21cd</a>']],
+    '1011': [['Version', 'v1011 · Release-Bau, nie veröffentlicht'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', 'keiner – ersetzt durch <a href="#dateien">v1019</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['SHA-256', '–']],
+    '1006': [['Version', 'v1006 · Entwicklungsbau'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', 'keiner – enthalten in <a href="#dateien">v1019</a>'], ['Befunde', 'Warp-Ring: bestanden'], ['SHA-256', '–']],
+    '990':  [['Version', 'v990 · Entwicklungsbau'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', 'keiner – nachgeprüft in v1011 und <a href="#dateien">v1019</a>'], ['Befunde', '18 · 2 behoben (v992) · 16 offen'], ['SHA-256', '–']]
+  };
+  let VERSION = '1019';
+  const vKnoepfe = [...document.querySelectorAll('#av-versionen .av-version')];
+  const kapitel = [...document.querySelectorAll('#av-panel-bericht .av-kapitel[data-v]')];
+  const tocOl = document.querySelector('#av-panel-bericht .av-toc ol');
+  function bauToc() {
+    tocOl.textContent = '';
+    let n = 0;
+    kapitel.forEach(k => {
+      if (k.hidden) return;
+      n++;
+      const h = k.querySelector('h2'), nr = h.querySelector('.nr');
+      if (nr) nr.textContent = n;
+      const li = document.createElement('li'), a = document.createElement('a'), sp = document.createElement('span');
+      a.href = '#' + k.id; sp.className = 'nr'; sp.textContent = n;
+      a.appendChild(sp); a.appendChild(document.createTextNode(h.textContent.replace(/^\d+/, '')));
+      a.addEventListener('click', () => { if (schmal.matches && klapp) klapp.open = false; });
+      li.appendChild(a); tocOl.appendChild(li);
+    });
+  }
+  function waehle(v) {
+    if (!VERS[v]) return;
+    VERSION = v;
+    vKnoepfe.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    document.getElementById('av-meta').innerHTML = VERS[v].map(([k, w]) => '<div><dt>' + k + '</dt><dd>' + w + '</dd></div>').join('');
+    kapitel.forEach(k => { k.hidden = !k.dataset.v.split(' ').includes(v); });
+    bauToc(); markieren();
+  }
+  vKnoepfe.forEach(b => b.addEventListener('click', () => {
+    waehle(b.dataset.v); zeige('bericht');
+    try { history.replaceState(null, '', '#bericht'); } catch (e) {}
+  }));
+
   /* Sprungziele wie audit.html#inflation oeffnen den passenden Reiter */
   function ausHash() {
     const id = decodeURIComponent(location.hash.slice(1));
@@ -1583,6 +1708,8 @@ nullen: LDX #0
     if (document.getElementById('av-panel-' + id)) { zeige(id); return; }
     const el = document.getElementById(id), panel = el && el.closest('.av-panel');
     if (!panel) return;
+    const kap = el.closest('.av-kapitel[data-v]');
+    if (kap && !kap.dataset.v.split(' ').includes(VERSION)) waehle(kap.dataset.v.split(' ')[0]);
     zeige(panel.id.replace('av-panel-', ''));
     requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
   }
@@ -1623,7 +1750,7 @@ nullen: LDX #0
     auf.forEach(x => io.observe(x));
   } else auf.forEach(x => x.classList.add('da'));
 
-  ausHash(); markieren();
+  waehle('1019'); ausHash(); markieren();
 })();
 </script>
 </body>

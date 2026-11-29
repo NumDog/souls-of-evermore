@@ -3,15 +3,15 @@
 Eine Fan-Mod für die **deutsche SNES-Version von Secret of Evermore**.
 Im Spiel heißt sie noch „Souls of Evermore“. Mehr Herausforderung, mehr Zufall, ein New Game+ – und ein Tod wie in Dark Souls.
 
-> **Beta (Stand v955):** Noch nicht komplett durchgespielt. Fehler gern melden (am besten mit Screenshot und Spielstand).
+> **Beta (Stand v1019):** Noch nicht komplett durchgespielt. Fehler gern melden (am besten mit Screenshot und Spielstand).
 
-[Audit zu Entwicklungsstand v990](https://numdog.github.io/souls-of-evermore/audit.html)
+[Release-Audit v1019 mit Prüfsummen](https://numdog.github.io/souls-of-evermore/audit.html#r1019)
 
 ## Story
 
 Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain – Satoshi Nakamotos Erfindung – soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.
 
-**Bald:** Stoppe die Inflation, indem du Bosse und Gegner erledigst, und rette die Wirtschaft von Evermore!
+Stoppe die Inflation, indem du Bosse erledigst, und rette die Wirtschaft von Evermore!
 
 ## Hauptfunktionen
 
@@ -38,7 +38,7 @@ Die ausführliche Liste steht in [`release/LIESMICH.txt`](release/LIESMICH.txt).
 
 1. ROM: *Secret of Evermore (Deutschland)*, ohne 512-Byte-Header, **CRC32 `27F60E77`**.
 2. Einen BPS-Patcher öffnen, z. B. [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) (im Browser, entfernt einen Header automatisch) oder Floating IPS (Flips).
-3. ROM und [`Souls-of-Evermore-v955-beta.bps`](https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps) (Releases-Seite) auswählen und anwenden.
+3. ROM und [`Souls-of-Evermore-v1019-beta.bps`](https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps) (Releases-Seite) auswählen und anwenden.
 4. Die fertige 8-MB-ROM läuft z. B. in OpenEmu, snes9x, bsnes oder Mesen.
 
 ## Kontakt & Trinkgeld
