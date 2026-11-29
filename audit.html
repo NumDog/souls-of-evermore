@@ -425,6 +425,7 @@
     font-size: var(--u); line-height: 1.6; position: relative; z-index: 1; }
   .av-kopf, .av-warum, .av-info { max-width: 990px; margin-left: auto; margin-right: auto; }
   .av-versionen { margin-right: max(0px, calc((100% - 990px) / 2)); }
+  .av-versionsbericht { max-width: 990px; margin: 0 auto calc(2 * var(--u)); }
   .av-meta, .av-panel { margin-right: max(0px, calc((100% - 990px) / 2)); }
   .av-kopf { padding-top: calc(2 * var(--u)); }
   .av-kopf h1 { font-size: clamp(calc(2 * var(--u)), 4vw, calc(3 * var(--u))); margin: 0 0 calc(.35 * var(--u)); letter-spacing: -.02em; color: var(--av-titel);
@@ -461,7 +462,7 @@
 
   .av-versionen { display: flex; flex-wrap: wrap; gap: calc(.5 * var(--u)); margin-bottom: calc(1 * var(--u)); }
   .av-version { background: var(--av-panel); border: 1px solid var(--av-line); color: var(--av-ink); border-radius: 4px; padding: calc(.55 * var(--u)) calc(.95 * var(--u)); cursor: pointer;
-    font: inherit; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; font-size: calc(.74 * var(--u));
+    font: inherit; font-weight: 600; text-decoration: none; text-transform: uppercase; letter-spacing: .09em; font-size: calc(.74 * var(--u));
     transition: border-color .18s ease-out, background .18s ease-out, color .18s ease-out, transform .12s ease-out; }
   .av-version:hover { border-color: var(--av-akz); background: var(--av-panel2); }
   .av-version:active { transform: scale(.97); }
@@ -708,7 +709,7 @@
 
 <header class="av-kopf">
   <h1 class="av-titel">Audit</h1>
-  <p>Dieser Bericht gilt für den Entwicklungsbau v990. Download und Prüfsummen gehören zur veröffentlichten Beta v955.</p>
+  <p>Die Berichte prüfen den Warp-Ring in v1006 sowie Gegnerwerte und Inflation in v990. Download und Prüfsummen gehören zur veröffentlichten Beta v955.</p>
 </header>
 
 <section class="av-warum av-auf" aria-label="Warum ein Audit">
@@ -749,9 +750,33 @@
   </div>
 </div>
 
-<div class="av-versionen" role="group" aria-label="Version auswählen">
-  <button class="av-version" type="button" aria-pressed="true">Entwicklungsbau v990</button>
-</div>
+<nav class="av-versionen" aria-label="Auditberichte">
+  <a class="av-version" href="#audit-v1006">Warp-Ring · v1006</a>
+  <a class="av-version" href="#version">Gegnerwerte und Inflation · v990</a>
+</nav>
+
+<section class="av-kapitel av-versionsbericht" id="audit-v1006" aria-labelledby="audit-v1006-titel">
+  <h2 id="audit-v1006-titel">Audit v1006 · Warp-Ring beim Spielstart</h2>
+  <div class="av-karte a-karte">
+    <p class="av-klein">Entwicklungsbau · 29.11.2026</p>
+    <p>In v1005 standen auf <b>Sehr leicht</b> schon beim Start sechs Gebiets-Warps im Ring. In v1006 richtet sich die Liste nach dem erspielten Fortschritt. „Musik aus“ und „Ton reparieren“ stehen beim Start zur Verfügung.</p>
+    <div class="av-btab-wrap">
+      <table class="av-btab" aria-label="Ergebnisse der Ringmenü-Tests in Mesen">
+        <thead>
+          <tr><th scope="col">Testfall</th><th scope="col">Gebiets-Warps</th><th scope="col">Musik aus</th><th scope="col">Ton reparieren</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">v1005 · Sehr leicht am Start</th><td>6</td><td>Vorhanden</td><td>Vorhanden</td></tr>
+          <tr><th scope="row">v1006 · Sehr leicht am Start</th><td>0</td><td>Vorhanden</td><td>Vorhanden</td></tr>
+          <tr><th scope="row">v1006 · Sehr leicht mit einem erspielten Warp</th><td>1</td><td>Vorhanden</td><td>Vorhanden</td></tr>
+          <tr><th scope="row">v1006 · Normal am Start</th><td>0</td><td>Vorhanden</td><td>Vorhanden</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Prüfmethode</h3>
+    <p>Mesen hat die Ringroutine beider Builds mit definiertem Spielfortschritt ausgeführt. Beim Test mit Fortschritt war genau ein Gebiets-Warp freigeschaltet. Der v1006-Bau wurde außerdem bis zur Spielstandauswahl gestartet. Die zwei Audiofunktionen wurden auf ihren Eintrag im Ring geprüft.</p>
+  </div>
+</section>
 
 <dl class="av-meta av-auf">
   <div><dt>Version</dt><dd>Souls of Evermore v990</dd></div>
