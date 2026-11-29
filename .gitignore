@@ -4,6 +4,9 @@
 /*
 !/.gitignore
 !/index.html
+!/audit.html
+!/design.css
+!/themes.js
 !/README.md
 !/img/
 !/fonts/

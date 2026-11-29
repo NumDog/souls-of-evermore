@@ -5,6 +5,14 @@ Im Spiel heißt sie noch „Souls of Evermore“. Mehr Herausforderung, mehr Zuf
 
 > **Beta (Stand v955):** Noch nicht komplett durchgespielt. Fehler gern melden (am besten mit Screenshot und Spielstand).
 
+[Audit zu Entwicklungsstand v990](https://numdog.github.io/souls-of-evermore/audit.html)
+
+## Story
+
+Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain – Satoshi Nakamotos Erfindung – soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.
+
+**Bald:** Stoppe die Inflation, indem du Bosse und Gegner erledigst, und rette die Wirtschaft von Evermore!
+
 ## Hauptfunktionen
 
 - **Schwierigkeit von x0,5 bis x10:** Sehr leicht x0,5 (mit Laserschwert, Atomaxt, Laserlanze und Bazooka zum Start) / Leicht x0,75 / Normal (Original) / Schwer x1,5 / Sehr schwer x2 / Extrem x3 / Wahnsinn x5 / Albtraum x10 – Lebenspunkte und Angriff der Gegner, Erfahrung und Geld wachsen mit.
@@ -31,7 +39,7 @@ Die ausführliche Liste steht in [`release/LIESMICH.txt`](release/LIESMICH.txt).
 1. ROM: *Secret of Evermore (Deutschland)*, ohne 512-Byte-Header, **CRC32 `27F60E77`**.
 2. Einen BPS-Patcher öffnen, z. B. [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) (im Browser, entfernt einen Header automatisch) oder Floating IPS (Flips).
 3. ROM und [`Souls-of-Evermore-v955-beta.bps`](https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps) (Releases-Seite) auswählen und anwenden.
-4. Die fertige 4-MB-ROM läuft z. B. in OpenEmu, snes9x, bsnes oder Mesen.
+4. Die fertige 8-MB-ROM läuft z. B. in OpenEmu, snes9x, bsnes oder Mesen.
 
 ## Kontakt & Trinkgeld
 
@@ -47,3 +55,5 @@ Im Spiel: Einstellungsmenue -> letzte Zeile -> A = Info, die Trinkgeld-Seiten ze
 
 Secret of Evermore ist © Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt.
 Der Patch enthält keine Daten des Originalspiels außer den geänderten Stellen.
+
+Story, Figuren-Erweiterungen und Mod © 2026 NumDog. Secret of Evermore ist eine Marke von Square Enix; dies ist ein inoffizielles Fan-Projekt.

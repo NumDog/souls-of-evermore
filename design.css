@@ -1,0 +1,116 @@
+/* Design-Auswahl (wie bei NameWallet): Farbschemata ueber html[data-design].
+   Ohne JS oder ohne Auswahl gilt das Standard-Design "Glut" aus der Seite selbst. */
+
+/* ---------- Neon: wie name-wallet.com/audit.html (Standard der Audit-Seite) ----------
+   Fast schwarz mit Blaustich, Karten #141924, Titel Neongruen, Ueberschriften Cyan,
+   Knoepfe Bernstein. */
+html[data-design="neon"] {
+  --bg: #060912; --bg2: #0b0d12; --panel: #141924; --panel2: #1a2130; --panel-in: #1e2937;
+  --line: #262e3d; --line2: #34405a;
+  --ink: #eceef3; --mut: #9aa3b4; --dim: #6b7386;
+  --rot: #1fcc0a; --rot2: #39ff14; --rot-glow: rgba(57, 255, 20, .35);
+  --gold: #00d9ff; --gold2: #7fe8ff; --gold-glow: rgba(0, 217, 255, .3);
+  --av-titel: #39ff14; --av-kopf: #00d9ff; --av-wahl: #39ff14; --av-knopf: #fca605;
+}
+html[data-design="neon"] .knopf:not(.geist), html[data-design="neon"] .knopf:not(.geist):hover { color: #04140a; }
+html[data-design] a:where(:hover) { color: var(--gold2); }
+html[data-design="neon"] .bg-glow { background:
+  radial-gradient(60rem 32rem at 18% -8%, rgba(252,166,5,.09), transparent 60%),
+  radial-gradient(48rem 28rem at 88% 4%, rgba(53,214,195,.07), transparent 62%); }
+html[data-design="neon"] body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background-image: linear-gradient(rgba(0,217,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,217,255,.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%); }
+/* Hintergrund-Schein passt sich jedem anderen Design an */
+html[data-design]:not([data-design="neon"]) .bg-glow { background:
+  radial-gradient(60vw 50vh at 85% -5%, color-mix(in srgb, var(--rot) 14%, transparent), transparent 70%),
+  radial-gradient(50vw 45vh at 5% 15%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 70%); }
+
+/* ---------- Mitternacht: tiefblau mit Eis-Akzent ---------- */
+html[data-design="mitternacht"] {
+  --bg: #070b14; --bg2: #0b1120; --panel: #101a2c; --panel2: #16223a; --panel-in: #1b2944;
+  --line: #22314d; --line2: #2f4266;
+  --ink: #e8eef8; --mut: #9aa8bf; --dim: #66748c;
+  --rot: #2d7ff9; --rot2: #4f9bff; --rot-glow: rgba(45, 127, 249, .45);
+  --gold: #5ee0ff; --gold2: #a8f0ff; --gold-glow: rgba(94, 224, 255, .3);
+}
+/* ---------- Pixel: SNES-Lila mit Gruen, kantig ---------- */
+html[data-design="pixel"] {
+  --bg: #120b1f; --bg2: #180f2a; --panel: #1f1436; --panel2: #281a45; --panel-in: #30205a;
+  --line: #3a2a60; --line2: #4c3878;
+  --ink: #f2ecff; --mut: #b7a8d8; --dim: #7f6fa3;
+  --rot: #e0409b; --rot2: #ff5cb4; --rot-glow: rgba(255, 92, 180, .4);
+  --gold: #7ee36b; --gold2: #b8f5a8; --gold-glow: rgba(126, 227, 107, .3);
+  --r: 4px;
+}
+html[data-design="pixel"] h1, html[data-design="pixel"] h2, html[data-design="pixel"] h3 { font-family: var(--mono); letter-spacing: -.04em; }
+html[data-design="pixel"] .knopf, html[data-design="pixel"] .chip, html[data-design="pixel"] .inhalt a { border-radius: 4px; }
+html[data-design="pixel"] .bildfeld, html[data-design="pixel"] .schirm-rahmen, html[data-design="pixel"] .schirm-bild, html[data-design="pixel"] .video-gross { border-radius: 4px; }
+/* ---------- Gold: warmes Gold auf Schwarz ---------- */
+html[data-design="gold"] {
+  --bg: #0c0a06; --bg2: #120f09; --panel: #19150d; --panel2: #221c11; --panel-in: #2a2316;
+  --line: #352c1b; --line2: #463a24;
+  --ink: #f6efe0; --mut: #b8a98a; --dim: #7d7056;
+  --rot: #c9862b; --rot2: #f0a640; --rot-glow: rgba(240, 166, 64, .4);
+  --gold: #f2c75c; --gold2: #ffe3a1; --gold-glow: rgba(242, 199, 92, .32);
+}
+/* ---------- Hell: Pergament, fuer Tageslicht ---------- */
+html[data-design="hell"] {
+  --bg: #f6f1e7; --bg2: #efe8da; --panel: #fffaf1; --panel2: #fbf5ea; --panel-in: #f3ecdf;
+  --line: #e2d7c3; --line2: #d3c4a8;
+  --ink: #221b12; --mut: #5c5140; --dim: #8a7c65;
+  --rot: #c2121b; --rot2: #b3111a; --rot-glow: rgba(194, 18, 27, .22);
+  --gold: #9a6a00; --gold2: #7a5300; --gold-glow: rgba(154, 106, 0, .18);
+  color-scheme: light;
+}
+html[data-design="hell"] b, html[data-design="hell"] strong,
+html[data-design="hell"] .mehr-raster h4, html[data-design="hell"] .hudkarte h4,
+html[data-design="hell"] .a-karte h3, html[data-design="hell"] td:first-child,
+html[data-design="hell"] .marke, html[data-design="hell"] .marke:hover { color: var(--ink); }
+html[data-design="hell"] ul.punkte li, html[data-design="hell"] .version ul,
+html[data-design="hell"] ol.schritte li, html[data-design="hell"] .atab td:first-child { color: var(--ink); }
+html[data-design="hell"] .kopf { background: rgba(250, 245, 236, .85); }
+html[data-design="hell"] .leiste { background: var(--bg2); }
+html[data-design="hell"] .kopf .nav { background: var(--panel); }
+html[data-design="hell"] th { background: var(--panel-in); }
+html[data-design="hell"] .g { text-shadow: none; }
+html[data-design="hell"] .r { text-shadow: none; }
+html[data-design="hell"] .gross h3 { text-shadow: none; }
+html[data-design="hell"] .knopf.geist { color: var(--ink); }
+html[data-design="hell"] .protokoll { background: var(--panel); }
+html[data-design="hell"] code { background: var(--panel-in); color: var(--gold2); }
+html[data-design="hell"] #glut { opacity: .35; }
+/* dunkle Kaesten (Code, Pruefsummen, Pixelbilder) bleiben dunkel und lesbar */
+html[data-design="hell"] pre.code, html[data-design="hell"] .hashbox { background: #1d1913; }
+html[data-design="hell"] .hashbox code { color: #e8dcc4; }
+html[data-design="hell"] .hashbox span { color: #b5a687; }
+
+/* ---------- Umschalter ---------- */
+.ds-leiste { position: relative; flex: none; }
+.ds-knopf { display: inline-flex; align-items: center; gap: 8px; font: 600 .8rem/1 var(--sans); color: var(--ink);
+  background: rgba(255,255,255,.03); border: 1px solid var(--line2); border-radius: 999px; padding: 7px 12px 7px 9px; cursor: pointer; }
+.ds-knopf:hover { border-color: var(--mut); }
+.ds-proben { display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--line2); }
+.ds-proben i { display: block; width: 6px; height: 14px; }
+.ds-tafel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 80; width: 280px; padding: 14px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line2); box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); }
+.ds-tafel[hidden] { display: none; }
+.ds-tafel h4 { margin: 0 0 10px; font: 600 .7rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.ds-gitter { display: grid; gap: 6px; }
+.ds-wahl { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; cursor: pointer; padding: 9px 10px; border-radius: 10px;
+  background: transparent; border: 1px solid transparent; color: var(--ink); font: 500 .92rem/1.2 var(--sans); }
+.ds-wahl:hover { background: rgba(127,127,127,.08); }
+.ds-wahl[aria-pressed="true"] { border-color: var(--rot2); background: rgba(127,127,127,.06); }
+.ds-wahl small { display: block; color: var(--dim); font-size: .76rem; margin-top: 2px; }
+.ds-fuss { margin: 10px 0 0; font-size: .74rem; color: var(--dim); }
+@media (max-width: 900px) {
+  .ds-name { display: none; }
+  .ds-knopf { padding: 8px 9px; }
+}
+@media (max-width: 560px) {
+  /* Die Kopfleiste hat backdrop-filter und faengt damit "fixed" ein – deshalb
+     haengt die Tafel unter der ganzen Kopfleiste, ueber die volle Breite. */
+  .ds-leiste { position: static; }
+  .ds-tafel { position: absolute; left: 12px; right: 12px; top: calc(100% + 8px); width: auto; max-height: calc(100vh - 120px); overflow: auto; }
+}

@@ -4,6 +4,11 @@ Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v955)
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
 Die ROM ist NICHT enthalten. Du brauchst deine eigene, legal erstellte Kopie.
 
+Story
+-----
+Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain - Satoshi Nakamotos Erfindung - soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.
+Bald: Stoppe die Inflation, indem du Bosse und Gegner erledigst, und rette die Wirtschaft von Evermore!
+
 Passende ROM
 ------------
 - Secret of Evermore (Deutschland), ohne 512-Byte-Header
@@ -49,6 +54,10 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Vorschau auf Entwicklungsstand v964: neue Cave-Bosse Gorvul (starker Vulgor) und Rattus (echtes Schachbrett); Doppelgaenger als Spiegel
+  (deine KP, Angriff, Abwehr, Ausweichen); Monsterqualle wird vom Raptor geheilt, solange er lebt; Feuerdrache bis zum
+  Ende; erster Dialog nach dem Boss = Sieg; Cave-EP/Geld = Original x3, +10 % je Untergeschoss, im NG+ mehr; Gotteshand
+  0,5 %; HUD-Zaehler Pfote/Kisten, INFL bei den Kursen; Riesenbogen +N; Landungs- und Kachel-Fehler behoben.
 - Neu in v955: sieben neue Bosse im Cave-Pool und im Marathon (Doppelgaenger, Sumpfmonster, Lavarex, Aegis,
   Puppentheater, Gorvul, Rattus auf dem echten Schachbrett); Feuerdrache im Cave bis zum Ende statt 50 % und auch
   nach dem Story-Sieg da; nach dem Boss zaehlt der erste Dialog als Sieg - sofort zurueck, ohne Durchklicken;
@@ -129,3 +138,4 @@ Rechtliches
 -----------
 Secret of Evermore ist (c) Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt.
 Der Patch enthält keine Daten des Originalspiels außer den geänderten Stellen.
+Story, Figuren-Erweiterungen und Mod (c) 2026 NumDog. Secret of Evermore ist eine Marke von Square Enix; dies ist ein inoffizielles Fan-Projekt.

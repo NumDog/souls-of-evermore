@@ -326,6 +326,24 @@
   .bildpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
   .gestapelt > p:last-child { margin: 0; }
   @media (max-width: 600px) { .bildpaar { grid-template-columns: 1fr; } }
+  /* Anzeige im Spiel: HUD in echter Groesse */
+  .hudpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .hudkarte { padding: 24px 26px; }
+  .hudpix { display: inline-block; background: #000; border: 1px solid var(--line2); border-radius: 8px; padding: 10px; margin-bottom: 16px; }
+  .hudpix img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .hudkarte h4 { font: 650 1.1rem/1.3 var(--display); margin: 0 0 10px; color: #fff; }
+  .hudliste { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+  .hudliste dt { font: 700 .85rem/1.5 var(--mono); color: var(--gold); }
+  .hudliste dd { margin: 0; color: var(--mut); font-size: .95rem; }
+  @media (max-width: 900px) { .hudpaar { grid-template-columns: 1fr; } }
+  /* Inflations-Rechnung */
+  .inflrechnung { margin-top: 16px; padding: clamp(22px,3vw,32px); }
+  .inflrechnung h3 { margin-bottom: 16px; }
+  .rechentab { width: 100%; border-collapse: collapse; background: none; }
+  .rechentab th { width: 9.5em; text-align: left; vertical-align: top; font: 700 .8rem/1.6 var(--mono); letter-spacing: .06em; text-transform: none; color: var(--gold); background: none; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+  .rechentab td { color: var(--mut); padding: 10px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: .97rem; }
+  .rechentab tr:last-child th, .rechentab tr:last-child td { border-bottom: 0; }
+  @media (max-width: 600px) { .rechentab th { display: block; width: auto; border: 0; padding: 10px 0 0; } .rechentab td { display: block; padding-top: 2px; } }
   /* HP-Leiste mit Legende */
   .gross .karte.hpkarte { display: block; }
   .hpkarte > p { color: var(--mut); margin: 0 0 18px; }
@@ -383,14 +401,27 @@
     html { scroll-behavior: auto; }
     .rein { opacity: 1; transform: none; }
   }
+  .storyneu { margin-top: 16px; padding: 22px 24px; }
+  .storyneu h4 { font: 650 1.06rem/1.3 var(--display); margin: 0 0 8px; color: #fff; }
+  .storyneu p { margin: 0; color: var(--mut); }
+  html[data-design="hell"] .storyneu h4 { color: var(--ink); }
+  /* Roadmap */
+  .roadmap .karte { border-top: 3px solid var(--rm); }
+  .rm-chip { display: inline-block; font: 700 .68rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--rm);
+    border: 1px solid var(--rm); border-radius: 999px; padding: 5px 10px; margin-bottom: 12px; }
+  .rm-fertig { --rm: #3ddc84; } .rm-arbeit { --rm: #f2b233; } .rm-geplant { --rm: #4fc3f7; } .rm-vision { --rm: #ff5cb4; }
+  html[data-design="hell"] .rm-fertig { --rm: #1c8a0a; } html[data-design="hell"] .rm-arbeit { --rm: #a66a00; }
+  html[data-design="hell"] .rm-geplant { --rm: #00788f; } html[data-design="hell"] .rm-vision { --rm: #b8166e; }
 </style>
 <noscript><style>.rein { opacity: 1 !important; transform: none !important; }</style></noscript>
+<link rel="stylesheet" href="design.css">
+<script src="themes.js"></script>
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
 <canvas id="glut" aria-hidden="true"></canvas>
 
-<div class="leiste"><b>BETA</b> — aktuell v955 · <a href="#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
+<div class="leiste"><b>BETA</b> — Download v955 · <a href="audit.html">Audit zum Entwicklungsstand v990</a> · <a href="#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
 
 <header class="kopf" id="kopf">
   <div class="kopf-in">
@@ -405,13 +436,15 @@
       <a href="#boerse">Börse</a>
       <a href="#quest">Satoshi</a>
       <a href="#warps">Warps</a>
-      <a href="#mehr">Mehr</a>
+      <a href="#mehr" class="weg">Mehr</a>
       <a href="#story" class="weg">Story</a>
       <a href="#soulscave" class="weg">Souls Cave</a>
       <a href="#anleitung">So spielst du</a>
+      <a href="#roadmap" class="weg">Roadmap</a>
       <a href="#versionen" class="weg">Versionen</a>
       <a href="#faq">FAQ</a>
       <a href="#mithelfen" class="weg">Mithelfen</a>
+      <a href="audit.html">Audit</a>
     </nav>
     <a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
@@ -536,14 +569,49 @@
         <div class="bildfeld"><img src="img/boerse_chart.jpg" alt="Bitcoin-Kurs im Spiel" width="842" height="558" loading="lazy"></div>
         <div class="bildfeld"><img src="img/boerse_haendler.jpg" alt="Händler-Menü mit dem Punkt „Börse“" width="846" height="447" loading="lazy"></div>
       </div>
-      <p>Bezahlt wird in <b>Dollar</b>. Beim Händler unter „Börse“ tauschst du Dollar gegen <b>Bitcoin</b> und zurück. Die Zeit läuft mit: <b>1 Minute Spielzeit, jeder Monster-Kill und jeder Boss = 1 Stunde</b> – mit jeder Stunde ändert sich der Kurs.</p>
+      <p>Bezahlt wird in <b>Dollar</b>. Beim Händler unter „Börse“ tauschst du Dollar gegen <b>Bitcoin</b> und zurück. Die Zeit läuft mit: <b>1 Minute Spielzeit = 1 Tag</b>, jeder besiegte Gegner stellt die Uhr 1 Stunde vor, jeder Boss 1 Tag – und mit der Zeit ändert sich der Kurs.</p>
     </article>
   </div>
   <div class="mehr-raster" style="margin-top:16px">
-    <div class="karte leucht rein"><h4>Inflation</h4><p>Die Ladenpreise steigen mit der Zeit, im Schnitt um 2,7 % pro Jahr. Oben zeigt „INFL“, wie teuer es schon geworden ist.</p></div>
+    <div class="karte leucht rein"><h4>Inflation</h4><p>Die Preise steigen um <b>10&nbsp;% vom Startpreis pro Spieljahr</b>, gleichmäßig, und sinken nie. Weil jeder Gegner die Uhr 1&nbsp;Stunde und jeder Boss 1&nbsp;Tag vorstellt, treiben Kämpfe sie mit an. Jede <b>Boss-Art, die du im Durchgang zum ersten Mal besiegst</b>, bremst den Anstieg um 1/20 – mit allen 20 Boss-Arten steht er still. Im New Game+ bleiben die Preise, wo sie sind, und der Anstieg läuft wieder voll, bis du die Bosse erneut besiegst. Oben zeigt „INFL“, wie teuer es schon geworden ist. <a href="audit.html#inflation">Rechnung und Beispiele</a></p></div>
     <div class="karte leucht rein" style="--v:.06s"><h4>Halving</h4><p>Jeder besiegte Boss ist ein gefundener Block – mit der echten Block-Belohnung des Jahres: 25 BTC, später 12,5, dann 6,25 …</p></div>
-    <div class="karte leucht rein"><h4>Waffen kosten Dollar</h4><p>Waffen gibt es beim Händler für 25 000 bis 100 000 Dollar.</p></div>
+    <div class="karte leucht rein"><h4>Waffen kosten Dollar</h4><p>Waffen gibt es beim Händler für 50 000 bis 200 000 Dollar.</p></div>
     <div class="karte leucht rein" style="--v:.06s"><h4>Nur für Bitcoin</h4><p>Besondere Gegenstände bekommst du ausschließlich gegen Bitcoin.</p></div>
+  </div>
+
+  <p class="leise mitte" style="margin-top:18px">Kurse, Tauschregeln, Block-Belohnungen und Strategie-Beispiele: <a href="audit.html#trading">Trading an der Börse im Audit</a></p>
+</section>
+
+<section id="anzeige">
+  <div class="kopfzeile rein">
+    <p class="oben">Die Anzeige im Spiel</p>
+    <h2><span class="g">Oben rechts</span> <span class="r">alles im Blick.</span></h2>
+    <p>Oben rechts im Bild wechseln sich zwei kleine Tabellen ab. Hier in echter SNES-Größe:</p>
+  </div>
+  <div class="hudpaar">
+    <div class="karte leucht rein hudkarte">
+      <div class="hudpix"><img src="img/hud_wirtschaft.png" alt="Anzeige Seite A: 20.09.2013, INFL 0%, BTC 124, GOLD 1332, SILB 21,9" width="132" height="114"></div>
+      <h4>Seite A – Wirtschaft</h4>
+      <dl class="hudliste">
+        <dt>20.09.2013</dt><dd>das Datum im Spiel. <b>1 Minute</b> echte Spielzeit = <b>1 Tag</b> im Spiel: 1 Stunde spielen sind 60 Tage, ein Spieljahr etwa 6 Stunden. Pausen zählen nicht. Jeder besiegte Gegner stellt die Uhr <b>1 Stunde</b> vor, jeder Boss <b>1 Tag</b>.</dd>
+        <dt>INFL</dt><dd>Teuerung seit Spielstart in %. Die Preise steigen um <b>10&nbsp;% vom Startpreis pro Spieljahr</b>, gleichmäßig, und sinken nie. Weil jeder Gegner die Uhr 1&nbsp;Stunde und jeder Boss 1&nbsp;Tag vorstellt, treiben Kämpfe sie mit an. Jede <b>Boss-Art, die du im Durchgang zum ersten Mal besiegst</b>, bremst den Anstieg um 1/20 – mit allen 20 Boss-Arten steht er still. Im New Game+ bleiben die Preise, wo sie sind, und der Anstieg läuft wieder voll, bis du die Bosse erneut besiegst. <a href="audit.html#inflation">So wird gerechnet</a></dd>
+        <dt>BTC</dt><dd>Kurs von Bitcoin</dd>
+        <dt>GOLD</dt><dd>Kurs von Gold</dd>
+        <dt>SILB</dt><dd>Kurs von Silber</dd>
+      </dl>
+    </div>
+    <div class="karte leucht rein hudkarte" style="--v:.08s">
+      <div class="hudpix"><img src="img/hud_funde.png" alt="Anzeige Seite B: RAUM 4/21, KILL 149, Pfote 3/590, Truhe 33/268, BOSS 5" width="126" height="105"></div>
+      <h4>Seite B – Funde</h4>
+      <dl class="hudliste">
+        <dt>RAUM</dt><dd>besiegte von allen Gegnern im aktuellen Raum (in Cave-Räumen mit Gegnerwellen: Kills bis zum Ziel)</dd>
+        <dt>KILL</dt><dd>alle besiegten Gegner</dd>
+        <dt>Pfote</dt><dd>gefundene Schnüffelstellen des Hundes, von 590</dd>
+        <dt>Truhe</dt><dd>geöffnete Truhen und Kürbisse, von 268</dd>
+        <dt>BOSS</dt><dd>besiegte Bosse</dd>
+      </dl>
+      <p class="leise" style="margin:12px 0 0">Pfoten und Truhen zählen in jedem New Game+ neu, Kills, Bosse und Datum laufen weiter.</p>
+    </div>
   </div>
 </section>
 
@@ -599,12 +667,14 @@
   <div class="kopfzeile rein">
     <p class="oben">Neue Story</p>
     <h2><span class="g">Nina, Feuerauge</span> <span class="r">und die Souls Cave.</span></h2>
+    <p>Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain – Satoshi Nakamotos Erfindung – soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.</p>
+    <p><b>Bald:</b> Stoppe die Inflation, indem du Bosse und Gegner erledigst, und rette die Wirtschaft von Evermore!</p>
   </div>
   <div class="gross">
     <article class="karte leucht rein">
       <div class="bildfeld video links"><iframe src="https://www.youtube-nocookie.com/embed/YUGin7G2TJk" title="Souls of Evermore – Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-      <div><p class="marke-klein">Neue Story</p><h3>Spiele mit Feuerauge und ihrer Tochter</h3>
-        <p>Spiele mit <b>Feuerauge und ihrer Tochter</b> und erkunde die Tiefen der mysteriösen <b>Souls Cave</b>. Kämpfe dich durch bis ins <b>99. Untergeschoss</b> – dort wartet ein <b>uraltes Raumschiff</b> mit einer neuen Story auf euch.</p></div>
+      <div><p class="marke-klein">Neue Story</p><h3>Spiele mit Feuerauge und ihrer Nichte Nina</h3>
+        <p>Spiele mit <b>Feuerauge und ihrer Nichte Nina</b> und erkunde die Tiefen der mysteriösen <b>Souls Cave</b>. Kämpfe dich durch bis ins <b>99. Untergeschoss</b> – dort wartet ein <b>uraltes Raumschiff</b> mit einer neuen Story auf euch.</p></div>
     </article>
     <article class="karte leucht rein">
       <div class="bildfeld links"><img src="img/nina_team.jpg" alt="Junge, Hund und Nina mit Bogen, unten das HUD mit allen dreien" width="872" height="662" loading="lazy"></div>
@@ -653,6 +723,10 @@
       <div><p class="marke-klein">Neu gezeichnet</p><h3>Ninas Animationen</h3>
         <p>Nina hat ein komplett <b>neu gezeichnetes Animationsblatt</b>: Laufen, Bogen, Zauber, Liegen – und auch sie läuft <b>schräg</b>.</p></div>
     </article>
+  </div>
+  <div class="karte leucht rein storyneu">
+    <h4>Was ist neu an der Story?</h4>
+    <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto. Der Professor heißt jetzt <b>Nakamoto</b>. Sein Sohn <b>Satoshi</b> hat in Evermore Bitcoin erfunden – und ist danach spurlos verschwunden. Seine Tochter <b>Nina</b> sucht ihn, mit Pfeil und Bogen und mit ihrer Tante <b>Feuerauge</b> (Zora Nakamoto). Gegen sie: die Bänker um Edgar und ihre Roboter-Doppelgänger, die Bitcoin zerstören wollen. Rund 150 neue Texte, ein Vulkan, der immer heißer wird, und ein neuer Abspann. <a href="audit.html#story">Mehr im Audit</a></p>
   </div>
 </section>
 
@@ -838,16 +912,34 @@
   </div>
 </section>
 
+<section id="roadmap">
+  <div class="kopfzeile rein">
+    <p class="oben">Roadmap</p>
+    <h2><span class="g">Was schon läuft</span> <span class="r">– und was noch kommt.</span></h2>
+    <p>Kein Datum, kein Versprechen – ein Hobby-Projekt eben. Aber Pläne haben wir. Große.</p>
+  </div>
+  <div class="mehr-raster roadmap">
+    <div class="karte leucht rein rm-fertig"><span class="rm-chip">Fertig</span><h4>Läuft schon</h4><p>Neue Story „Bitcoin retten“, Börse &amp; Trading, Inflation, Souls Cave U1–U99 mit Zeitalter-Stärke, mitwachsende Bosse &amp; Asket, Magie bis Stufe 99, Seed würfeln mit echter Entropie.</p></div>
+    <div class="karte leucht rein rm-arbeit" style="--v:.06s"><span class="rm-chip">In Arbeit</span><h4>Auf der Werkbank</h4><p>Das nächste Release und später eine englische Fassung. Der <a href="audit.html">Auditbericht</a> zeigt den Entwicklungsstand.</p></div>
+    <div class="karte leucht rein rm-geplant"><span class="rm-chip">Geplant</span><h4>Als Nächstes</h4><p>Die Souls Cave wird eine Reise durch die Zeitalter – jedes Stockwerk-Band eine eigene Epoche. Und ganz unten: ein Raumschiff-Ende.</p></div>
+    <div class="karte leucht rein rm-vision" style="--v:.06s"><span class="rm-chip">Vision</span><h4>Wenn wir groß sind</h4><p>Nach Evermore geht die Reise weiter: <b>Satoshi liegt eingefroren in einer Kapsel.</b> Durch das Stargate geht es auf einen anderen Planeten zu den Außerirdischen, um die Medizin zu finden, die ihn heilt. <b>Neue Welten durch Seeds am Stargate</b> – jede Seed eine eigene Welt. <b>Raumschiffe</b>, um zwischen ihnen zu reisen. Und <b>Außerirdische</b> als neue Gegner und Völker. Ja, wirklich. Vielleicht. 👽</p></div>
+  </div>
+</section>
+
 <section id="versionen">
   <div class="kopfzeile rein">
     <p class="oben">Versionen</p>
     <h2><span class="g">Was sich</span> <span class="r">geändert hat.</span></h2>
   </div>
   <div class="zeitleiste">
+    <div class="version rein">
+      <h3>v964 <span class="marker">Entwicklungsstand</span></h3>
+      <ul><li><b>Neue Cave-Bosse</b>: Gorvul (der starke Vulgor) und Rattus auf dem echten Schachbrett – im Pool und im Marathon</li><li><b>Doppelgänger als Spiegel</b>: Er übernimmt deine KP, deinen Angriff, deine Abwehr und dein Ausweichen</li><li><b>Monsterqualle</b>: Solange der Raptor lebt, heilt er sie – erst den Raptor erledigen</li><li><b>Feuerdrache</b>: Im Cave bis zum Ende statt nur bis zur Hälfte</li><li><b>Nach dem Boss</b>: Der erste Dialog zählt als Sieg – sofort zurück</li><li><b>Cave-Belohnung</b>: EP und Geld = Original × 3, +10 % je Untergeschoss, im New Game+ mehr</li><li><b>Gotteshand</b> im Cave: 0,5 % statt 0,1 %</li><li><b>HUD</b>: Zähler für Schnüffelstellen (Pfote) und Kisten, „INFL“ bei den Kursen</li><li><b>Riesenbogen</b> mit +N</li><li>Fehlerbehebungen: Landung bei Aegis und beim Doppelgänger, Kachel-Fehler und weitere</li></ul>
+    </div>
     <div class="version neu rein">
-      <h3>v955 Beta <span class="marker">aktuell</span></h3>
+      <h3>v955 Beta <span class="marker">aktueller Download</span></h3>
+      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>v955 herunterladen</a></p>
       <ul><li><b>Sieben neue Cave-Bosse</b> im Pool und im Marathon: Doppelgänger, Sumpfmonster, Lavarex, Aegis, Puppentheater, Gorvul (der starke Vulgor – sein Herz trifft nur Magie) und Rattus auf dem echten Schachbrett</li><li><b>Feuerdrache</b>: Im Cave kämpfst du jetzt bis zum Ende statt nur bis zur Hälfte – und er ist auch nach dem Story-Sieg da</li><li><b>Nach dem Boss</b>: Der erste Dialog zählt als Sieg – du bist sofort zurück, ohne dich durch Szenen zu klicken</li><li><b>Rüstungen</b> beim erneuten Kauf bis +99 aufwerten – der Laden zeigt Name, Plus-Stufe und Verteidigung; über +10 Hinweis „Bonus +11–+20 ab New Game+“</li><li><b>Kleidungs-Ring</b> zeigt Name und gesammeltes +N</li><li><b>Waffenwechsel</b>: Die Ladestufe springt auf die höchste Stufe der Waffe</li><li><b>Gegnerleiste</b>: gestapelte volle Leisten, eine je 32 000 KP</li><li><b>HUD</b>: „INFL“ zeigt die Teuerung seit Spielstart</li><li><b>Gefallene Figuren</b> liegen am Boden und stehen beim Raumwechsel mit 1 KP wieder auf – sind Junge und Nina beide gefallen, ist man tot</li><li><b>Nina mit Bogen</b>: Normalschuss und Fächer frei, Durchschuss kostet einen Pfeil; viele Korrekturen bei Übergängen (Aufzug, Höhleneingang, Seilbahn)</li><li><b>Städte im Cave</b>: 25 Kills statt 50</li><li>Weitere Verbesserungen und Fehlerbehebungen</li></ul>
-      <p style="margin:16px 0 0"><a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v955-beta/Souls-of-Evermore-v955-beta.bps" download>v955 herunterladen</a></p>
     </div>
     <div class="version rein">
       <h3>v888 Beta</h3>
@@ -860,7 +952,7 @@
     </div>
     <div class="version rein">
       <h3>v653 Beta</h3>
-      <ul><li><b>Wirtschaft</b>: Dollar, Bitcoin zum echten Tageskurs, Börsen-Datum ab 01.05.2013 läuft im New Game+ weiter, Inflation der Ladenpreise (ca. 2,7 % pro Jahr, Anzeige „INFL“)</li><li><b>Halving</b>: jeder Boss zahlt eine Block-Belohnung (25 → 12,5 → 6,25 … BTC nach Spieldatum), Marathon-Wallets mit 1000 BTC</li><li><b>Randomia-Welt</b> aus Welt-Seed, Welt-Würfel</li><li>Dörfer, Märkte und Story-Figuren mischen, Zombie-Apokalypse, Boss-Würfeln auf 8 Plätzen, Cybermax im Cave-Pool und Marathon</li><li>New Game+ nimmt Cave-Fortschritt und Würfel mit, kein New Game+ auf Sehr leicht und Leicht; Brunnen führt ins tiefste Untergeschoss, Karte zeigt Händler und Schnüffelstellen, Schaubild für den Labyrinth-Wald, Cave-Musik aus der Titel-Demo</li></ul>
+      <ul><li><b>Wirtschaft</b>: Dollar, Bitcoin zum echten Tageskurs, Börsen-Datum ab 01.05.2013 läuft im New Game+ weiter, Inflation der Ladenpreise (ca. 2,7 % pro Jahr, Anzeige „INFL“)</li><li><b>Halving</b>: jeder Boss zahlt eine Block-Belohnung (25 → 12,5 → 6,25 … BTC nach Spieldatum)</li><li><b>Randomia-Welt</b> aus Welt-Seed, Welt-Würfel</li><li>Dörfer, Märkte und Story-Figuren mischen, Zombie-Apokalypse, Boss-Würfeln auf 8 Plätzen, Cybermax im Cave-Pool und Marathon</li><li>New Game+ nimmt Cave-Fortschritt und Würfel mit, kein New Game+ auf Sehr leicht und Leicht; Brunnen führt ins tiefste Untergeschoss, Karte zeigt Händler und Schnüffelstellen, Schaubild für den Labyrinth-Wald, Cave-Musik aus der Titel-Demo</li></ul>
       <p style="margin:16px 0 0"><a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v653-beta/Souls-of-Evermore-v653-beta.bps" download>v653 herunterladen</a></p>
     </div>
     <div class="version rein">
@@ -869,7 +961,7 @@
     </div>
     <div class="version rein">
       <h3>v438 Beta</h3>
-      <ul><li><b>Neues HUD</b>: Lebenszahl groß, roter Lebens-, goldener EP- und silberner Ladebalken, Level unter dem Foto</li><li><b>Waffen laden 30 % schneller</b> – bei vollem Balken: kurz tippen = Schlag, halten = weiter aufladen bis 300 %</li><li><b>Sterbekreis</b>: Beim Tod gehen genau die EP bis zum vorigen Level verloren, beim Aufheben kommen sie vollständig zurück</li><li><b>Nina</b>, Feuerauges Tochter: in Untergeschoss 10 befreien, selbst steuern, Türen/Schalter/Läden benutzen, Nahkampf und Bogen</li><li>Warp-Ring: <b>Musik aus/an</b>, „Ton reparieren“ robuster; Blatt, Nektar, Honig &amp; Co. auch beim Finden bis 99</li><li>Börse mit neuen Münzen, Raptor-Belohnung wächst mit der Gegnerstärke, Jahreszeiten nur noch Sommer und Herbst</li><li>Viele Fehler behoben (Ring-Menü, Börse, Bogen, Farben) und das Spiel braucht spürbar weniger Rechenzeit</li></ul>
+      <ul><li><b>Neues HUD</b>: Lebenszahl groß, roter Lebens-, goldener EP- und silberner Ladebalken, Level unter dem Porträt</li><li><b>Waffen laden 30 % schneller</b> – bei vollem Balken: kurz tippen = Schlag, halten = weiter aufladen bis 300 %</li><li><b>Sterbekreis</b>: Beim Tod gehen genau die EP bis zum vorigen Level verloren, beim Aufheben kommen sie vollständig zurück</li><li><b>Nina</b>, Feuerauges Tochter: in Untergeschoss 10 befreien, selbst steuern, Türen/Schalter/Läden benutzen, Nahkampf und Bogen</li><li>Warp-Ring: <b>Musik aus/an</b>, „Ton reparieren“ robuster; Blatt, Nektar, Honig &amp; Co. auch beim Finden bis 99</li><li>Börse mit neuen Münzen, Raptor-Belohnung wächst mit der Gegnerstärke, Jahreszeiten nur noch Sommer und Herbst</li><li>Viele Fehler behoben (Ring-Menü, Börse, Bogen, Farben) und das Spiel braucht spürbar weniger Rechenzeit</li></ul>
     </div>
     <div class="version rein">
       <h3>v424 Beta</h3>
@@ -883,6 +975,7 @@
 <footer>
   <p><i>Secret of Evermore</i> © 1995 Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt ohne Verbindung zu Square Enix oder Nintendo.<br>
   Es wird keine ROM verteilt – nur ein Patch für deine eigene Kopie.</p>
+  <p style="margin-top:10px">Story, Figuren-Erweiterungen und Mod © 2026 NumDog. Secret of Evermore ist eine Marke von Square Enix; dies ist ein inoffizielles Fan-Projekt.</p>
   <p style="margin-top:14px"><img src="https://hits.sh/numdog.github.io/souls-of-evermore.svg?label=Besucher&amp;color=b8962e&amp;labelColor=2a2a2a" alt="Besucherzähler" height="20" loading="lazy" referrerpolicy="no-referrer"><br>
   <small>Der Zähler wird von hits.sh geladen; dabei sieht der Dienst wie jede Webseite deine IP-Adresse. Es werden keine Cookies gesetzt.</small></p>
 </footer>
