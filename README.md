@@ -41,15 +41,10 @@ Die ausführliche Liste steht in [`release/LIESMICH.txt`](release/LIESMICH.txt).
 3. ROM und [`Souls-of-Evermore-v1019-beta.bps`](https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps) (Releases-Seite) auswählen und anwenden.
 4. Die fertige 8-MB-ROM läuft z. B. in OpenEmu, snes9x, bsnes oder Mesen.
 
-## Kontakt & Trinkgeld
+## Kontakt
 
-Im Spiel: Einstellungsmenue -> letzte Zeile -> A = Info, die Trinkgeld-Seiten zeigen die Adressen.
-
-
+- Fehler melden und Fragen: [Diskussionen auf GitHub](https://github.com/NumDog/souls-of-evermore/discussions) – am besten mit Screenshot und Spielstand
 - E-Mail: numdoks@gmail.com
-- BTC: `bc1pfky3u0htczylv8tdf2jjcclhdc005e294rljvcwutcwjgqak67rswl2nv3`
-- ETH: `0xcDf1355E4365A2ad842F0333E4737372D2128064`
-- SOL: `3paG1KXBdFamy7cBVxvHj1yKQ9XGgm4bWHzYQhDoqNKJ`
 
 ## Rechtliches
 
