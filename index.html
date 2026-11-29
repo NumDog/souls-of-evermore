@@ -121,6 +121,9 @@
   .hinweis { font-size: .86rem; color: var(--dim); margin: 16px 0 0; }
 
   /* Bildschirm mit Titelbild */
+  .snes-band { max-width: 1240px; margin: 0 auto; padding: 26px 16px 0; }
+  .snes-logo { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .55)); }
+  html[data-design="hell"] .snes-logo { background: #141210; border-radius: 16px; padding: 12px 18px; box-sizing: border-box; }
   .schirm { position: relative; perspective: 1200px; }
   .schirm-rahmen {
     position: relative; border-radius: 22px; padding: 14px; background: linear-gradient(160deg, #222225, #111113);
@@ -455,6 +458,7 @@
 </header>
 
 <div id="top"></div>
+<div class="snes-band"><img class="snes-logo" src="img/snes_logo.webp" alt="SNES" width="882" height="198"></div>
 <header class="held">
   <div>
     <p class="oben rein">Fan-Mod · Secret of Evermore (DE)</p>
