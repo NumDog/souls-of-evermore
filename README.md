@@ -9,7 +9,7 @@ Im Spiel heißt sie noch „Souls of Evermore“. Mehr Herausforderung, mehr Zuf
 
 ## Story
 
-Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain – Satoshi Nakamotos Erfindung – soll abgeschaltet werden. Hilf Nina zu finden und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.
+Evermore steckt in der Krise: Die Bänker drucken Geld, die Preise steigen mit der Zeit, und ausgerechnet die Blockchain – Satoshi Nakamotos Erfindung – soll abgeschaltet werden. Hilf Nina, ihren Vater zu finden, und Satoshis Erfindung zu retten. Wer trödelt, zahlt drauf.
 
 Stoppe die Inflation, indem du Bosse erledigst, und rette die Wirtschaft von Evermore!
 
