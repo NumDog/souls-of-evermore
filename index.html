@@ -188,6 +188,14 @@
   /* Video */
   .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-start { position: absolute; inset: 0; display: block; overflow: hidden; background: #000; color: #fff; text-decoration: none; cursor: pointer; }
+  a.video-start img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; filter: brightness(.82); transition: filter .25s, transform .4s var(--ease); }
+  a.video-start:hover img, a.video-start:focus-visible img { filter: brightness(1); transform: scale(1.02); }
+  .video-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--rot); box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 10px 30px rgba(0, 0, 0, .6), 0 0 40px var(--rot-glow); transition: transform .25s var(--ease); }
+  .video-play::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
+  .video-start:hover .video-play, .video-start:focus-visible .video-play { transform: scale(1.08); }
+  .video-titel { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-size: .82rem; color: #e4e4e7; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
+  .video-start.hoch, .bildfeld iframe.hoch { position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border: 0; border-radius: 12px; }
   .video-gross { border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 40px 90px -40px var(--rot-glow), 0 30px 60px -30px #000; }
   .leise { color: var(--dim); font-size: .88rem; }
   .mitte { text-align: center; }
@@ -553,8 +561,7 @@
     <h2><span class="g">Sieh selbst,</span> <span class="r">wie es brennt.</span></h2>
   </div>
   <div class="video video-gross rein">
-    <iframe src="https://www.youtube-nocookie.com/embed/YUGin7G2TJk" title="Souls of Evermore – Video" loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <a class="video-start" href="https://youtu.be/YUGin7G2TJk" data-yt="YUGin7G2TJk" target="_blank" rel="noopener" aria-label="Video abspielen: Souls of Evermore – Video"><img src="img/video_haupt.webp" alt="Standbild: Nina mit Bogen, der Junge und Raptoren im Dschungel" width="700" height="394" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Souls of Evermore – Video</span></a>
   </div>
   <p class="leise mitte" style="margin-top:16px">Direkt auf YouTube: <a href="https://youtu.be/YUGin7G2TJk" target="_blank" rel="noopener">youtu.be/YUGin7G2TJk</a></p>
 </section>
@@ -690,7 +697,7 @@
   </div>
   <div class="gross">
     <article class="karte leucht rein">
-      <div class="bildfeld video links"><iframe src="https://www.youtube-nocookie.com/embed/YUGin7G2TJk" title="Souls of Evermore – Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="bildfeld video links"><a class="video-start" href="https://youtu.be/YUGin7G2TJk" data-yt="YUGin7G2TJk" target="_blank" rel="noopener" aria-label="Video abspielen: Souls of Evermore – Video"><img src="img/video_haupt.webp" alt="Standbild: Nina mit Bogen, der Junge und Raptoren im Dschungel" width="700" height="394" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Souls of Evermore – Video</span></a></div>
       <div><p class="marke-klein">Neue Story</p><h3>Spiele mit Feuerauge und ihrer Nichte Nina</h3>
         <p>Spiele mit <b>Feuerauge und ihrer Nichte Nina</b> und erkunde die Tiefen der mysteriösen <b>Souls Cave</b>. Kämpfe dich durch bis ins <b>99. Untergeschoss</b> – dort wartet ein <b>uraltes Raumschiff</b> mit einer neuen Story auf euch.</p></div>
     </article>
@@ -706,7 +713,7 @@
     </article>
     <article class="karte leucht rein">
       <div class="bildfeld rechts" style="display:flex;justify-content:center">
-        <iframe src="https://www.youtube-nocookie.com/embed/g966Qpjum_Y" title="Goldener Vulgor und Sprungattacken – Souls of Evermore" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:12px" allowfullscreen></iframe>
+        <a class="video-start hoch" href="https://youtu.be/g966Qpjum_Y" data-yt="g966Qpjum_Y" target="_blank" rel="noopener" aria-label="Video abspielen: Goldener Vulgor &amp; Sprungattacken"><img src="img/video_vulgor.webp" alt="Standbild: der goldene Vulgor im Kampf gegen den Jungen und den Hund" width="294" height="522" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Goldener Vulgor &amp; Sprungattacken</span></a>
       </div>
       <div><p class="marke-klein">Video</p><h3>Goldener Vulgor &amp; Sprungattacken</h3>
         <p>So sieht es im Spiel aus: der <b>goldene Vulgor</b> und die neuen <b>Sprungattacken</b> – neu in Souls of Evermore.</p></div>
@@ -1080,6 +1087,16 @@
   }
 
   // Galerie groß ansehen
+  document.querySelectorAll('a.video-start').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = a.querySelector('.video-titel').textContent;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (a.classList.contains('hoch')) f.className = 'hoch';
+    a.replaceWith(f); f.focus();
+  }));
   const lw = document.getElementById('leinwand'), lwImg = lw.querySelector('img'), lwTxt = lw.querySelector('p');
   const gross = f => { const img = f.querySelector('img'); lwImg.src = img.src; lwImg.className = img.className;
     lwTxt.textContent = f.querySelector('figcaption').textContent; lw.classList.add('auf'); };
