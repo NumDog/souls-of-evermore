@@ -134,7 +134,11 @@
     background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55)); }
   .schirm-bild::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .09) 45%, transparent 60%); background-size: 250% 100%; animation: glanz 7s ease-in-out infinite; }
-  .schirm-bild .schirm-snes { position: absolute; right: 3.5%; bottom: 4%; z-index: 2; width: 18%; height: auto; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8)) drop-shadow(0 0 10px rgba(0, 0, 0, .5)); }
+  .schirm-bild { container-type: inline-size; }
+  .schirm-marken { position: absolute; right: 3.5%; bottom: 4%; z-index: 2; display: flex; align-items: center; gap: 2.2cqw; pointer-events: none; }
+  .schirm-flaggen { position: absolute; left: 3.5%; bottom: 4%; z-index: 2; display: flex; gap: 1.2cqw; pointer-events: none; }
+  .schirm-flaggen svg { display: block; height: 4cqw; width: auto; border-radius: 2px; outline: 1px solid rgba(255, 255, 255, .35); outline-offset: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
+  .schirm-bild .schirm-snes { display: block; width: 18cqw; height: auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8)) drop-shadow(0 0 10px rgba(0, 0, 0, .5)); }
   @keyframes glanz { 0%, 60% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
   .schirm-led { position: absolute; right: 26px; bottom: -1px; width: 46px; height: 3px; border-radius: 3px; background: var(--rot2); box-shadow: 0 0 12px var(--rot2); animation: pulsen 2.4s ease-in-out infinite; }
   @keyframes pulsen { 50% { opacity: .35; } }
@@ -492,6 +496,7 @@
     <div class="chips rein" style="--v:.32s">
       <span class="chip"><i>₿</i> Quest: Satoshis Wallet</span>
       <span class="chip"><i>♥</i> Neue Begleiterin Nina</span>
+      <span class="chip"><i>🌐</i> Zweisprachig: Deutsch · English</span>
       <span class="chip"><i>◆</i> Schwierigkeit bis Albtraum x10</span>
       <span class="chip"><i>↻</i> New Game+ bis +99</span>
       <span class="chip"><i>▼</i> Souls Cave · 99 Untergeschosse</span>
@@ -502,7 +507,7 @@
 
   <div class="schirm rein" style="--v:.2s">
     <div class="schirm-rahmen" id="schirm">
-      <div class="schirm-bild"><img src="img/titel_cover.webp" alt="Souls of Evermore: der Junge im roten Umhang, sein Hund und Nina vor einem Schloss mit Wasserfällen" width="944" height="728"><img class="schirm-snes" src="img/snes_logo.webp" alt="läuft auf dem SNES" width="882" height="198"></div>
+      <div class="schirm-bild"><img src="img/titel_cover.webp" alt="Souls of Evermore: der Junge im roten Umhang, sein Hund und Nina vor einem Schloss mit Wasserfällen" width="944" height="728"><div class="schirm-flaggen" role="img" aria-label="Zweisprachig: Deutsch und Englisch"><svg viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg><svg viewBox="0 0 19 10"><rect width="19" height="10" fill="#fff"/><rect y="0.000" width="19" height="0.769" fill="#b22234"/><rect y="1.538" width="19" height="0.769" fill="#b22234"/><rect y="3.077" width="19" height="0.769" fill="#b22234"/><rect y="4.615" width="19" height="0.769" fill="#b22234"/><rect y="6.154" width="19" height="0.769" fill="#b22234"/><rect y="7.692" width="19" height="0.769" fill="#b22234"/><rect y="9.231" width="19" height="0.769" fill="#b22234"/><rect width="7.6" height="5.385" fill="#3c3b6e"/></svg></div><div class="schirm-marken"><img class="schirm-snes" src="img/snes_logo.webp" alt="läuft auf dem SNES" width="882" height="198"></div></div>
       <span class="schirm-led" aria-hidden="true"></span>
     </div>
     <div class="protokoll" aria-hidden="true">
@@ -924,6 +929,7 @@
     <details class="rein"><summary>Das Spiel ruckelt / läuft langsam – was tun?</summary><p>Souls of Evermore macht viel mehr als das Original, deshalb läuft es an manchen Stellen in Zeitlupe. Die Lösung ist die <b>Übertaktung</b> im Emulator: am Mac in der OpenEmu SoE-Edition, unter Windows und Linux in RetroArch mit Snes9x. <a href="ruckeln.html">Zur Anleitung mit Bildern</a></p></details>
     <details class="rein"><summary>Kann ich die Musik ändern?</summary><p>Ja – <b>Musik für jeden Raum</b>: In jedem Raum kannst du mit der Musikbox (L halten + R tippen bzw. R halten + L tippen) die Hintergrundmusik aussuchen. Verlässt du den Raum, wird sie für diesen Raum gespeichert und läuft dort ab jetzt immer, auch nach dem Laden. L und R gleichzeitig = wieder die Originalmusik. Bosskämpfe behalten ihre Musik.</p></details>
     <details class="rein"><summary>Brauche ich am Mac die Patch-Datei?</summary><p>Nein. Am Mac lädst du nur die <a href="download.html#mac">OpenEmu SoE-Edition</a>. Den Patch holt OpenEmu selbst von GitHub – du ziehst nur deine deutsche Original-ROM in den Reiter „Patcher“. Die BPS-Datei brauchst du nur unter Windows, Linux oder mit anderen Emulatoren.</p></details>
+    <details class="rein"><summary>Gibt es das Spiel auf Englisch?</summary><p>Ja, als <b>Beta</b>. Souls of Evermore ist <b>zweisprachig: Deutsch und Englisch</b>. Die Sprache wählst du beim ersten Start mit der Flagge, später im Titel unter <b>OPTIONEN</b>. Story, Dorfbewohner, Menüs und Namen sind auf Englisch nach dem US-Original; einige Anzeigen (HUD und einige Fenster) sind noch deutsch. Du brauchst trotzdem die <b>deutsche</b> ROM – der Patch funktioniert nur mit ihr.</p></details>
     <details class="rein"><summary>Welche ROM brauche ich?</summary><p>Die <b>deutsche</b> SNES-Version von <i>Secret of Evermore</i>, ohne Änderungen. Die passende Datei hat (ohne 512-Byte-Kopfteil) die Prüfsumme <code>CRC32 27F60E77</code>. Der Patch funktioniert nicht mit der englischen oder französischen Version.</p></details>
     <details class="rein"><summary>Wo bekomme ich die ROM?</summary><p>ROMs werden hier nicht verteilt. Erstelle eine Sicherungskopie deines eigenen Moduls (z. B. mit einem Retrode oder ähnlichem Gerät).</p></details>
     <details class="rein"><summary>Funktioniert das auf echter Hardware?</summary><p>Getestet ist die Mod in Emulatoren (OpenEmu/snes9x, Mesen). Die ROM wird auf 8 MB erweitert (ExHiROM) – auf echter Hardware brauchst du ein Flash-Modul, das 8-MB-ExHiROM unterstützt (z. B. SD2SNES/FXPak). Ungetestet.</p></details>
@@ -958,7 +964,7 @@
       <h3>v1060 Beta <span class="marker">aktueller Download</span></h3>
       <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1060-beta/Souls-of-Evermore-v1060-beta.bps" download>BPS-Patch v1060 (Windows/Linux)</a> · <a href="download.html#mac">Mac: OpenEmu SoE-Edition</a> · <a href="audit.html#r1060">Release-Audit</a></p>
       <p class="leise"><b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
-      <ul><li><b>Titelbildschirm</b>: neu mit rotem Sonnenuntergang und dem Menü NEUES SPIEL / SPIEL LADEN / OPTIONEN, dazu die Titelmusik „Burgverlies“</li><li><b>Sprachwahl Deutsch / English (Beta)</b>: Story, Dorfbewohner, Menüs und Namen nach dem US-Original auf Englisch; einige Mod-Texte sind noch deutsch</li><li><b>Nina</b> redet in der Story mit (rund 25 Stellen), stößt an Telekinese-Steine, wechselt mit SELECT auch ohne Hund und rennt mit A doppelt so schnell; der Fliegenpilz belebt nur Nina; ohne Hund kein Brunnen</li><li><b>Musik für jeden Raum</b>: In jedem Raum kannst du mit der Musikbox (L halten + R tippen bzw. R halten + L tippen) die Hintergrundmusik aussuchen. Verlässt du den Raum, wird sie für diesen Raum gespeichert und läuft dort ab jetzt immer, auch nach dem Laden. L und R gleichzeitig = wieder die Originalmusik. Bosskämpfe behalten ihre Musik.</li><li><b>Tempo</b>: Börsen-Tabelle schneller, weitere Lag-Fixes</li><li><b>Story</b>: Korrekturen zur Familie Nakamoto und zu den Namen in der Vulkan-Szene</li></ul>
+      <ul><li><b>Titelbildschirm</b>: neu mit rotem Sonnenuntergang und dem Menü NEUES SPIEL / SPIEL LADEN / OPTIONEN, dazu die Titelmusik „Burgverlies“</li><li><b>Zweisprachig: Deutsch und Englisch (Beta)</b>: Sprache beim ersten Start mit der Flagge wählen, später im Titel unter OPTIONEN umstellen. Story, Dorfbewohner, Menüs und Namen nach dem US-Original auf Englisch; einige Anzeigen (HUD und einige Fenster) sind noch deutsch</li><li><b>Nina</b> redet in der Story mit (rund 25 Stellen), stößt an Telekinese-Steine, wechselt mit SELECT auch ohne Hund und rennt mit A doppelt so schnell; der Fliegenpilz belebt nur Nina; ohne Hund kein Brunnen</li><li><b>Musik für jeden Raum</b>: In jedem Raum kannst du mit der Musikbox (L halten + R tippen bzw. R halten + L tippen) die Hintergrundmusik aussuchen. Verlässt du den Raum, wird sie für diesen Raum gespeichert und läuft dort ab jetzt immer, auch nach dem Laden. L und R gleichzeitig = wieder die Originalmusik. Bosskämpfe behalten ihre Musik.</li><li><b>Tempo</b>: Börsen-Tabelle schneller, weitere Lag-Fixes</li><li><b>Story</b>: Korrekturen zur Familie Nakamoto und zu den Namen in der Vulkan-Szene</li></ul>
     </div>
     <div class="version rein">
       <h3>v1033 Beta</h3>

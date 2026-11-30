@@ -457,6 +457,7 @@
   .ra-nr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--rot); color: #fff; font: 700 .9rem var(--mono); flex: none; }
   .ra-schritt p { margin: 0 0 12px; }
   .ra-bild { max-width: 620px; }
+  .ra-hinweis { font-feature-settings: "calt" 0; border-left: 3px solid var(--rot2); padding: 8px 12px; background: rgba(239, 35, 35, .08); border-radius: 0 8px 8px 0; }
   .ra-bild img { image-rendering: auto; }
   .ra-gut { margin: 30px 0 10px; }
   kbd { font: 600 .85em var(--mono); padding: 1px 6px; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 6px; background: var(--panel-in, #232326); color: var(--ink); white-space: nowrap; }
@@ -533,7 +534,7 @@
     <article class="karte leucht dl-karte">
       <div class="dl-kopf"><div class="dl-symbol ra-symbol" aria-hidden="true">RA</div><div><p class="marke-klein">Windows · Linux · Mac</p><h3>RetroArch mit Snes9x</h3></div></div>
       <ul class="punkte">
-        <li>Kostenloser Emulator für viele Systeme. Mit dem Kern <b>Snes9x</b> kannst du die Konsole übertakten („Reduce Slowdown“).</li>
+        <li>Kostenloser Emulator für viele Systeme. Mit dem Kern <b>Nintendo - SNES / SFC (Snes9x)</b> (nicht 2002/2005/2010, nicht bsnes) kannst du die Konsole übertakten („Reduce Slowdown“).</li>
         <li>Wie das geht, zeigt die Anleitung unten Schritt für Schritt.</li>
       </ul>
       <div class="knoepfe"><a class="knopf geist" href="https://www.retroarch.com/?page=platforms" target="_blank" rel="noopener">RetroArch herunterladen</a></div>
@@ -545,35 +546,41 @@
     <h2><span class="g">Übertaktung in RetroArch</span> <span class="r">einschalten.</span></h2>
   </div>
   <div class="karte leucht ruckel-karte">
-    <p class="ra-kurz"><b>Kurz:</b> Spiel mit Snes9x starten → im Spiel F1 → Core-Einstellungen → Emulation Hacks → <b>Reduce Slowdown (Unsafe)</b> auf <b>Max</b> → als Spieloption speichern.</p>
+    <p class="ra-kurz"><b>Kurz:</b> Kern „Nintendo - SNES / SFC (Snes9x)“ installieren → Spiel damit starten → im Spiel F1 → Core-Einstellungen → Emulation Hacks → <b>Reduce Slowdown (Unsafe)</b> auf <b>Max</b> → als Spieloption speichern.</p>
     <ol class="ra-liste">
       <li class="ra-schritt">
-        <h3><span class="ra-nr">1</span>Spiel starten</h3>
-        <p>Hauptmenü → <b>Inhalt laden</b> → die gepatchte ROM wählen. Fragt RetroArch nach dem Kern, <b>Snes9x</b> nehmen (nicht bsnes). Unten links muss danach „Snes9x“ stehen.</p>
-        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 1"><img src="img/retroarch_1.webp" alt="RetroArch-Hauptmenü mit „Core laden“ und „Inhalt laden“" loading="lazy"><figcaption>Schritt 1 – Spiel starten</figcaption></figure>
+        <h3><span class="ra-nr">1</span>Richtigen Kern installieren</h3>
+        <p>Hauptmenü → <b>Online-Updater</b> → <b>Core-Downloader</b> → „snes“ suchen → <b>Nintendo - SNES / SFC (Snes9x)</b> herunterladen.</p>
+        <p class="ra-hinweis"><b>Nimm genau diesen Kern</b>, nicht Snes9x 2002, 2005, 2010 und nicht bsnes – nur dieser hat die Übertaktung.</p>
+        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 1"><img src="img/retroarch_0.webp" alt="Core-Downloader mit rot markiertem Eintrag „Nintendo - SNES / SFC (Snes9x)“" width="900" height="586" loading="lazy"><figcaption>Schritt 1 – Kern „Nintendo - SNES / SFC (Snes9x)“</figcaption></figure>
       </li>
       <li class="ra-schritt">
-        <h3><span class="ra-nr">2</span>Schnellmenü öffnen</h3>
+        <h3><span class="ra-nr">2</span>Spiel starten</h3>
+        <p>Hauptmenü → <b>Core laden</b> → <b>Nintendo - SNES / SFC (Snes9x)</b>. Danach Hauptmenü → <b>Inhalt laden</b> → die gepatchte ROM wählen. Unten links muss „Snes9x“ stehen.</p>
+        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 2"><img src="img/retroarch_1.webp" alt="RetroArch-Hauptmenü mit „Core laden“ und „Inhalt laden“" loading="lazy"><figcaption>Schritt 2 – Spiel starten</figcaption></figure>
+      </li>
+      <li class="ra-schritt">
+        <h3><span class="ra-nr">3</span>Schnellmenü öffnen</h3>
         <p>Im laufenden Spiel <b>F1</b> drücken (bzw. die Menütaste am Controller). Im Schnellmenü <b>Core-Einstellungen</b> wählen.</p>
-        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 2"><img src="img/retroarch_2.webp" alt="RetroArch-Schnellmenü mit markiertem Eintrag „Core-Einstellungen“" loading="lazy"><figcaption>Schritt 2 – Schnellmenü öffnen</figcaption></figure>
+        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 3"><img src="img/retroarch_2.webp" alt="RetroArch-Schnellmenü mit markiertem Eintrag „Core-Einstellungen“" loading="lazy"><figcaption>Schritt 3 – Schnellmenü öffnen</figcaption></figure>
       </li>
       <li class="ra-schritt">
-        <h3><span class="ra-nr">3</span>Emulation Hacks</h3>
+        <h3><span class="ra-nr">4</span>Emulation Hacks</h3>
         <p>In den Core-Einstellungen nach unten zu <b>Emulation Hacks</b> und öffnen.</p>
-        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 3"><img src="img/retroarch_3.webp" alt="Core-Einstellungen mit markiertem Eintrag „Emulation Hacks“" loading="lazy"><figcaption>Schritt 3 – Emulation Hacks</figcaption></figure>
+        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 4"><img src="img/retroarch_3.webp" alt="Core-Einstellungen mit markiertem Eintrag „Emulation Hacks“" loading="lazy"><figcaption>Schritt 4 – Emulation Hacks</figcaption></figure>
       </li>
       <li class="ra-schritt">
-        <h3><span class="ra-nr">4</span>Reduce Slowdown auswählen</h3>
+        <h3><span class="ra-nr">5</span>Reduce Slowdown auswählen</h3>
         <p><b>Reduce Slowdown (Unsafe)</b> anwählen und mit OK öffnen. Die anderen Punkte nicht ändern.</p>
-        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 4"><img src="img/retroarch_4.webp" alt="Emulation Hacks mit „Reduce Slowdown (Unsafe)“ auf Max" loading="lazy"><figcaption>Schritt 4 – Reduce Slowdown auswählen</figcaption></figure>
+        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 5"><img src="img/retroarch_4.webp" alt="Emulation Hacks mit „Reduce Slowdown (Unsafe)“ auf Max" loading="lazy"><figcaption>Schritt 5 – Reduce Slowdown auswählen</figcaption></figure>
       </li>
       <li class="ra-schritt">
-        <h3><span class="ra-nr">5</span>Stufe wählen</h3>
+        <h3><span class="ra-nr">6</span>Stufe wählen</h3>
         <p>In der Liste die Stufe wählen, der Haken zeigt die aktive: <b>AUS</b> – Original-Tempo wie auf der echten Konsole · <b>Light</b> – nur kürzere Ladezeiten · <b>Compatible</b> – reicht meistens · <b>Max</b> – für ganz flüssige Bosskämpfe (empfohlen für Souls of Evermore).</p>
-        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 5"><img src="img/retroarch_5.webp" alt="Auswahlliste Reduce Slowdown mit Haken bei Max" loading="lazy"><figcaption>Schritt 5 – Stufe wählen</figcaption></figure>
+        <figure class="klickbild ra-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Schritt 6"><img src="img/retroarch_5.webp" alt="Auswahlliste Reduce Slowdown mit Haken bei Max" loading="lazy"><figcaption>Schritt 6 – Stufe wählen</figcaption></figure>
       </li>
       <li class="ra-schritt">
-        <h3><span class="ra-nr">6</span>Dauerhaft speichern</h3>
+        <h3><span class="ra-nr">7</span>Dauerhaft speichern</h3>
         <p>Zurück in die Core-Einstellungen, ganz nach unten: <b>„Optionen verwalten“ → „Spieloptionen speichern“</b>. Dann gilt die Einstellung immer für Souls of Evermore. Mit F1 → Fortsetzen geht es weiter.</p>
       </li>
     </ol>
