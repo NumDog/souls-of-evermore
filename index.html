@@ -121,9 +121,6 @@
   .hinweis { font-size: .86rem; color: var(--dim); margin: 16px 0 0; }
 
   /* Bildschirm mit Titelbild */
-  .snes-band { max-width: 1240px; margin: 0 auto; padding: 26px 16px 0; }
-  .snes-logo { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .55)); }
-  html[data-design="hell"] .snes-logo { background: #141210; border-radius: 16px; padding: 12px 18px; box-sizing: border-box; }
   .schirm { position: relative; perspective: 1200px; }
   .schirm-rahmen {
     position: relative; border-radius: 22px; padding: 14px; background: linear-gradient(160deg, #222225, #111113);
@@ -131,12 +128,13 @@
     box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 90px -20px var(--rot-glow), 0 0 0 1px rgba(255, 255, 255, .03) inset;
     transform: rotateY(-7deg) rotateX(3deg); transition: transform .6s var(--ease);
   }
-  .schirm-bild { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 5 / 4; }
+  .schirm-bild { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 944 / 728; }
   .schirm-bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .schirm-bild::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55)); }
   .schirm-bild::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .09) 45%, transparent 60%); background-size: 250% 100%; animation: glanz 7s ease-in-out infinite; }
+  .schirm-bild .schirm-snes { position: absolute; right: 3.5%; bottom: 4%; z-index: 2; width: 18%; height: auto; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8)) drop-shadow(0 0 10px rgba(0, 0, 0, .5)); }
   @keyframes glanz { 0%, 60% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
   .schirm-led { position: absolute; right: 26px; bottom: -1px; width: 46px; height: 3px; border-radius: 3px; background: var(--rot2); box-shadow: 0 0 12px var(--rot2); animation: pulsen 2.4s ease-in-out infinite; }
   @keyframes pulsen { 50% { opacity: .35; } }
@@ -478,11 +476,10 @@
 </header>
 
 <div id="top"></div>
-<div class="snes-band"><img class="snes-logo" src="img/snes_logo.webp" alt="SNES" width="882" height="198"></div>
 <header class="held">
   <div>
     <p class="oben rein">Fan-Mod · Secret of Evermore (DE)</p>
-    <h1 class="rein" style="--v:.08s"><span class="g">Finde die Bitcoins</span><br>von <span class="r">Satoshi Nakamoto!</span></h1>
+    <h1 class="rein" style="--v:.08s"><span class="g">Finde und befreie</span><br>den Erfinder <span class="r" style="white-space:nowrap">von Bitcoin!</span></h1>
     <p class="lead rein" style="--v:.16s"><b>Souls of Evermore</b> macht aus dem SNES-Klassiker <i>Secret of Evermore</i> ein neues Abenteuer: eine <b>neue Story</b>, die <b>neue spielbare Begleiterin Nina</b>, eine <b>Bitcoin-Börse</b>, Boss-Remakes und die <b>Souls Cave</b> mit 99 Untergeschossen – härter, mit Dark-Souls-Tod und New Game+.</p>
     <div class="knoepfe rein" style="--v:.24s">
       <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1060-beta/Souls-of-Evermore-v1060-beta.bps" download>
@@ -505,7 +502,7 @@
 
   <div class="schirm rein" style="--v:.2s">
     <div class="schirm-rahmen" id="schirm">
-      <div class="schirm-bild"><img src="img/titel_neu.webp" alt="Titelbild: Souls of Evermore – ein Krieger mit seinem Hund vor einer dunklen Festung unter rotem Himmel" width="1000" height="800"></div>
+      <div class="schirm-bild"><img src="img/titel_cover.webp" alt="Souls of Evermore: der Junge im roten Umhang, sein Hund und Nina vor einem Schloss mit Wasserfällen" width="944" height="728"><img class="schirm-snes" src="img/snes_logo.webp" alt="läuft auf dem SNES" width="882" height="198"></div>
       <span class="schirm-led" aria-hidden="true"></span>
     </div>
     <div class="protokoll" aria-hidden="true">
@@ -755,7 +752,7 @@
 <section id="mithelfen">
   <div class="aufruf rein">
     <p class="oben"><span class="puls" aria-hidden="true"></span> Tester gesucht</p>
-    <h2><span class="g">Spiel es.</span> <span class="r">Brich es.</span> Hilf mit.</h2>
+    <h2><span class="g">Spielen.</span> <span class="r">Fehler finden.</span> Mithelfen.</h2>
     <p>Souls of Evermore ist noch in der Beta – und wird mit jeder Rückmeldung besser. Spiel die aktuelle Version, such nach Fehlern und erzähl, was dir gefällt oder fehlt. Jeder gefundene Fehler und jede Idee hilft, das Spiel weiterzuentwickeln.</p>
     <div class="aufruf-schritte">
       <div><i>01</i><b>Spielen</b><span>Am Mac die OpenEmu SoE-Edition laden, sonst den Patch auf deine deutsche ROM anwenden – und los – am besten auch mal in der Souls Cave und an der Börse.</span></div>
@@ -925,10 +922,11 @@
   </div>
   <div class="faq">
     <details class="rein"><summary>Das Spiel ruckelt / läuft langsam – was tun?</summary><p>Souls of Evermore macht viel mehr als das Original, deshalb läuft es an manchen Stellen in Zeitlupe. Die Lösung ist die <b>Übertaktung</b> im Emulator: am Mac in der OpenEmu SoE-Edition, unter Windows und Linux in RetroArch mit Snes9x. <a href="ruckeln.html">Zur Anleitung mit Bildern</a></p></details>
+    <details class="rein"><summary>Kann ich die Musik ändern?</summary><p>Ja – <b>Musik für jeden Raum</b>: In jedem Raum kannst du mit der Musikbox (L halten + R tippen bzw. R halten + L tippen) die Hintergrundmusik aussuchen. Verlässt du den Raum, wird sie für diesen Raum gespeichert und läuft dort ab jetzt immer, auch nach dem Laden. L und R gleichzeitig = wieder die Originalmusik. Bosskämpfe behalten ihre Musik.</p></details>
     <details class="rein"><summary>Brauche ich am Mac die Patch-Datei?</summary><p>Nein. Am Mac lädst du nur die <a href="download.html#mac">OpenEmu SoE-Edition</a>. Den Patch holt OpenEmu selbst von GitHub – du ziehst nur deine deutsche Original-ROM in den Reiter „Patcher“. Die BPS-Datei brauchst du nur unter Windows, Linux oder mit anderen Emulatoren.</p></details>
     <details class="rein"><summary>Welche ROM brauche ich?</summary><p>Die <b>deutsche</b> SNES-Version von <i>Secret of Evermore</i>, ohne Änderungen. Die passende Datei hat (ohne 512-Byte-Kopfteil) die Prüfsumme <code>CRC32 27F60E77</code>. Der Patch funktioniert nicht mit der englischen oder französischen Version.</p></details>
     <details class="rein"><summary>Wo bekomme ich die ROM?</summary><p>ROMs werden hier nicht verteilt. Erstelle eine Sicherungskopie deines eigenen Moduls (z. B. mit einem Retrode oder ähnlichem Gerät).</p></details>
-    <details class="rein"><summary>Funktioniert das auf echter Hardware?</summary><p>Getestet ist die Mod in Emulatoren (OpenEmu/snes9x, Mesen). Die ROM wird auf 4 MB erweitert – auf echter Hardware brauchst du ein Flash-Modul, das 4-MB-HiROM unterstützt (z. B. SD2SNES/FXPak). Ungetestet.</p></details>
+    <details class="rein"><summary>Funktioniert das auf echter Hardware?</summary><p>Getestet ist die Mod in Emulatoren (OpenEmu/snes9x, Mesen). Die ROM wird auf 8 MB erweitert (ExHiROM) – auf echter Hardware brauchst du ein Flash-Modul, das 8-MB-ExHiROM unterstützt (z. B. SD2SNES/FXPak). Ungetestet.</p></details>
     <details class="rein"><summary>Kann ich meine alten Spielstände weiterverwenden?</summary><p>Spielstände aus dem Original lassen sich laden, die Mod-Einstellungen (Schwierigkeit, Zufall …) wählst du aber nur beim Start eines neuen Spiels. Für das volle Erlebnis lieber neu beginnen.</p></details>
     <details class="rein"><summary>Wie funktioniert New Game+?</summary><p>Spiel das Spiel bis zum Ende und schau dir den Abspann komplett bis zum „ENDE“-Bildschirm an – erst dann wird dein New-Game+-Stand gespeichert. Danach das Spiel neu starten und im Lade-Menü <b>„New Game +1“</b> auswählen: du beginnst mit Level, Waffen und Ausrüstung von vorn, die Gegner sind stärker. Jeder weitere Durchgang erhöht die Stufe (+2, +3 …).</p></details>
     <details class="rein"><summary>Was passiert, wenn ich sterbe?</summary><p>Du wachst am Eingang des Raumes auf, in Bossräumen vor dem Boss-Eingang. Deine USDT und EP bleiben an der Todesstelle liegen (blauer Kreis) – lauf hin, um sie zurückzuholen. Stirbst du vorher noch einmal, sind sie weg.</p></details>
@@ -960,7 +958,7 @@
       <h3>v1060 Beta <span class="marker">aktueller Download</span></h3>
       <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1060-beta/Souls-of-Evermore-v1060-beta.bps" download>BPS-Patch v1060 (Windows/Linux)</a> · <a href="download.html#mac">Mac: OpenEmu SoE-Edition</a> · <a href="audit.html#r1060">Release-Audit</a></p>
       <p class="leise"><b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
-      <ul><li><b>Titelbildschirm</b>: neu mit rotem Sonnenuntergang und dem Menü NEUES SPIEL / SPIEL LADEN / OPTIONEN, dazu die Titelmusik „Burgverlies“</li><li><b>Sprachwahl Deutsch / English (Beta)</b>: Story, Dorfbewohner, Menüs und Namen nach dem US-Original auf Englisch; einige Mod-Texte sind noch deutsch</li><li><b>Nina</b> redet in der Story mit (rund 25 Stellen), stößt an Telekinese-Steine, wechselt mit SELECT auch ohne Hund und rennt mit A doppelt so schnell; der Fliegenpilz belebt nur Nina; ohne Hund kein Brunnen</li><li><b>Musik</b>: Die mit L/R gewählte Musik wird je Raum im Spielstand gemerkt, L+R stellt das Original wieder her</li><li><b>Tempo</b>: Börsen-Tabelle schneller, weitere Lag-Fixes</li><li><b>Story</b>: Korrekturen zur Familie Nakamoto und zu den Namen in der Vulkan-Szene</li></ul>
+      <ul><li><b>Titelbildschirm</b>: neu mit rotem Sonnenuntergang und dem Menü NEUES SPIEL / SPIEL LADEN / OPTIONEN, dazu die Titelmusik „Burgverlies“</li><li><b>Sprachwahl Deutsch / English (Beta)</b>: Story, Dorfbewohner, Menüs und Namen nach dem US-Original auf Englisch; einige Mod-Texte sind noch deutsch</li><li><b>Nina</b> redet in der Story mit (rund 25 Stellen), stößt an Telekinese-Steine, wechselt mit SELECT auch ohne Hund und rennt mit A doppelt so schnell; der Fliegenpilz belebt nur Nina; ohne Hund kein Brunnen</li><li><b>Musik für jeden Raum</b>: In jedem Raum kannst du mit der Musikbox (L halten + R tippen bzw. R halten + L tippen) die Hintergrundmusik aussuchen. Verlässt du den Raum, wird sie für diesen Raum gespeichert und läuft dort ab jetzt immer, auch nach dem Laden. L und R gleichzeitig = wieder die Originalmusik. Bosskämpfe behalten ihre Musik.</li><li><b>Tempo</b>: Börsen-Tabelle schneller, weitere Lag-Fixes</li><li><b>Story</b>: Korrekturen zur Familie Nakamoto und zu den Namen in der Vulkan-Szene</li></ul>
     </div>
     <div class="version rein">
       <h3>v1033 Beta</h3>
@@ -1007,7 +1005,7 @@
 </main>
 
 <footer>
-  <p><i>Secret of Evermore</i> © 1995 Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt ohne Verbindung zu Square Enix oder Nintendo.<br>
+  <p><i>Secret of Evermore</i> © 1995 Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt ohne Verbindung zu Square Enix oder Nintendo. Kein offizielles Nintendo- oder Square-Enix-Produkt; Super Nintendo und SNES sind Marken von Nintendo.<br>
   Es wird keine ROM verteilt – nur ein Patch für deine eigene Kopie.</p>
   <p style="margin-top:10px">Story, Figuren-Erweiterungen und Mod © 2026 NumDog. Secret of Evermore ist eine Marke von Square Enix; dies ist ein inoffizielles Fan-Projekt.</p>
   <p style="margin-top:14px"><img src="https://hits.sh/numdog.github.io/souls-of-evermore.svg?label=Besucher&amp;color=b8962e&amp;labelColor=2a2a2a" alt="Besucherzähler" height="20" loading="lazy" referrerpolicy="no-referrer"><br>
