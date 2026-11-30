@@ -710,7 +710,7 @@
 
 <header class="av-kopf">
   <h1 class="av-titel">Audit</h1>
-  <p>Geprüft ist das <b>Release v1033</b> – Download und Prüfsummen gehören genau zu diesem Bau. Dazu kommen der Release-Audit v1019, der Release-Audit v1011 und die Vorberichte zum Warp-Ring (v1006) und zu Gegnerwerten und Inflation (v990).</p>
+  <p>Geprüft ist das <b>Release v1060</b> – Download und Prüfsummen gehören genau zu diesem Bau. Dazu kommen die Release-Audits v1033 und v1019, der Release-Audit v1011 und die Vorberichte zum Warp-Ring (v1006) und zu Gegnerwerten und Inflation (v990).</p>
 </header>
 
 <section class="av-warum av-auf" aria-label="Warum ein Audit">
@@ -754,7 +754,8 @@
 
 
 <div class="av-versionen" id="av-versionen" role="group" aria-label="Version auswählen">
-  <button class="av-version" type="button" data-v="1033" aria-pressed="true">Version v1033</button>
+  <button class="av-version" type="button" data-v="1060" aria-pressed="true">Version v1060</button>
+  <button class="av-version" type="button" data-v="1033" aria-pressed="false">Version v1033</button>
   <button class="av-version" type="button" data-v="1019" aria-pressed="false">Version v1019</button>
   <button class="av-version" type="button" data-v="1011" aria-pressed="false">Version v1011</button>
   <button class="av-version" type="button" data-v="1006" aria-pressed="false">Version v1006</button>
@@ -762,12 +763,12 @@
 </div>
 
 <dl class="av-meta av-auf" id="av-meta">
-  <div><dt>Version</dt><dd>Souls of Evermore v1033 · Release</dd></div>
+  <div><dt>Version</dt><dd>Souls of Evermore v1060 · Release</dd></div>
   <div><dt>Stand</dt><dd>29.11.2026</dd></div>
   <div><dt>Grundlage</dt><dd>Secret of Evermore (dt.)</dd></div>
-  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1033 Beta</a></dd></div>
+  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1060 Beta</a></dd></div>
   <div><dt>Befunde</dt><dd>20 · 2 behoben · 18 offen</dd></div>
-  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">60ec9233…f784</a></dd></div>
+  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">510c4dd0…5af4</a></dd></div>
 </dl>
 
 <div class="av-tabs" role="tablist" aria-label="Bereiche">
@@ -784,27 +785,46 @@
       <details class="av-toc-klapp" open>
         <summary><span class="av-toc-titel">Inhalt</span><span class="av-toc-jetzt" aria-hidden="true"></span></summary>
         <ol>
-          <li><a href="#r1033"><span class="nr">1</span>Release-Audit v1033</a></li>
-          <li><a href="#r1019"><span class="nr">2</span>Release-Audit v1019</a></li>
-          <li><a href="#r1011"><span class="nr">3</span>Release-Audit v1011</a></li>
-          <li><a href="#r1006"><span class="nr">4</span>Warp-Ring beim Spielstart</a></li>
-          <li><a href="#version"><span class="nr">5</span>Gegnerwerte und Inflation</a></li>
-          <li><a href="#befunde"><span class="nr">6</span>Befunde</a></li>
-          <li><a href="#story"><span class="nr">7</span>Story: Was ist neu?</a></li>
-          <li><a href="#zeit"><span class="nr">8</span>Zeit &amp; Inflation</a></li>
-          <li><a href="#trading"><span class="nr">9</span>Trading an der Börse</a></li>
-          <li><a href="#geld"><span class="nr">10</span>Geld</a></li>
-          <li><a href="#cave"><span class="nr">11</span>Souls Cave</a></li>
-          <li><a href="#bosse"><span class="nr">12</span>Bosse &amp; Gebiete</a></li>
-          <li><a href="#magie"><span class="nr">13</span>Magie</a></li>
-          <li><a href="#seed"><span class="nr">14</span>Seed würfeln</a></li>
-          <li><a href="#welt"><span class="nr">15</span>Welt-Seed: echter Zufall, unendliche Welten</a></li>
-          <li><a href="#pruefsummen"><span class="nr">16</span>Prüfsummen</a></li>
-          <li><a href="#umfang"><span class="nr">17</span>Umfang des Berichts</a></li>
+          <li><a href="#r1060"><span class="nr">1</span>Release-Audit v1060</a></li>
+          <li><a href="#r1033"><span class="nr">2</span>Release-Audit v1033</a></li>
+          <li><a href="#r1019"><span class="nr">3</span>Release-Audit v1019</a></li>
+          <li><a href="#r1011"><span class="nr">4</span>Release-Audit v1011</a></li>
+          <li><a href="#r1006"><span class="nr">5</span>Warp-Ring beim Spielstart</a></li>
+          <li><a href="#version"><span class="nr">6</span>Gegnerwerte und Inflation</a></li>
+          <li><a href="#befunde"><span class="nr">7</span>Befunde</a></li>
+          <li><a href="#story"><span class="nr">8</span>Story: Was ist neu?</a></li>
+          <li><a href="#zeit"><span class="nr">9</span>Zeit &amp; Inflation</a></li>
+          <li><a href="#trading"><span class="nr">10</span>Trading an der Börse</a></li>
+          <li><a href="#geld"><span class="nr">11</span>Geld</a></li>
+          <li><a href="#cave"><span class="nr">12</span>Souls Cave</a></li>
+          <li><a href="#bosse"><span class="nr">13</span>Bosse &amp; Gebiete</a></li>
+          <li><a href="#magie"><span class="nr">14</span>Magie</a></li>
+          <li><a href="#seed"><span class="nr">15</span>Seed würfeln</a></li>
+          <li><a href="#welt"><span class="nr">16</span>Welt-Seed: echter Zufall, unendliche Welten</a></li>
+          <li><a href="#pruefsummen"><span class="nr">17</span>Prüfsummen</a></li>
+          <li><a href="#umfang"><span class="nr">18</span>Umfang des Berichts</a></li>
         </ol>
       </details>
     </nav>
     <div class="av-regeln">
+<section id="r1060" class="av-kapitel" data-v="1060">
+  <h2><span class="nr">1</span>Release-Audit v1060</h2>
+  <div class="av-karte a-karte">
+    <p class="av-klein">Release-Bau · 30.11.2026 · Delta-Prüfung gegen das Release v1033 · Byte-Vergleich und Prüflisten</p>
+    <p><b>Release-tauglich: ja.</b> Es gibt keine neuen Befunde; alle bisherigen Befunde gelten unverändert (siehe <a href="#befunde">Befunde</a>). <b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
+    <div class="av-btab-wrap"><table class="av-btab">
+      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td>Release-Inhalt</td><td><span class="av-status behoben">bestanden</span> – alle drei Release-Prüfungen des Projekts sauber</td></tr>
+        <tr><td>Speicherbereiche</td><td><span class="av-status behoben">bestanden</span> – gegenüber v1033 ist kein belegter Bereich verloren gegangen</td></tr>
+        <tr><td>Patch → ROM</td><td>Der Patch auf die Original-ROM angewendet ergibt genau den geprüften Bau (ohne 512-Byte-Kopf: SHA-256 <code>481f5249…0d9c</code>, CRC32 <code>298223FD</code>)</td></tr>
+        <tr><td>Neu gegenüber v1033</td><td>Neuer Titelbildschirm mit Titelmusik; Sprachwahl Deutsch/English (Beta); Nina redet in der Story mit und hat neue Steuerung; Raum-Musik wird gemerkt; Tempo der Börsen-Tabelle; Story-Korrekturen</td></tr>
+      </tbody>
+    </table></div>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Die Punkte sind im Release-Bau statisch geprüft (Byte-Vergleich, Prüflisten). Gespielt und gemessen wurde in den Entwicklungsbauten.</p>
+  </div>
+</section>
+
 <section id="r1033" class="av-kapitel" data-v="1033">
   <h2><span class="nr">1</span>Release-Audit v1033</h2>
   <div class="av-karte a-karte">
@@ -909,13 +929,13 @@
           <tr><th>Gegenstand</th><td>Teil 1: Gegnerwerte – KP, Angriff, Abwehr, Magie-Abwehr, EP und Geld draußen, in der Cave (beide Modi), bei NG+, in „+N“-Gebieten, bei Raptoren und Seelen-/Asket-Bossen, mit Deckeln und Überläufen. Teil 2: die Inflation.</td></tr>
           <tr><th>Methode</th><td>Code gelesen und im Emulator (Mesen 2) gemessen: Mess-Proben rufen die echten Rechenwege des Spiels direkt auf. 71 von 71 Proben sind auf v990 und dem Vorgänger v986 gleich.</td></tr>
           <tr><th>Prüfer</th><td>KI-gestützt: Claude Opus 5.5 (Anthropic). Geprüft wurde nur – nichts geändert.</td></tr>
-          <tr><th>Datei</th><td>v990 ist ein Entwicklungsbau. Das Release v1033 ist eigens geprüft (siehe <a href="#r1033">Release-Audit v1033</a>); seine Prüfsummen stehen unter „Dateien &amp; Prüfsummen“.</td></tr>
+          <tr><th>Datei</th><td>v990 ist ein Entwicklungsbau. Das Release v1060 ist eigens geprüft (siehe <a href="#r1060">Release-Audit v1060</a>); seine Prüfsummen stehen unter „Dateien &amp; Prüfsummen“.</td></tr>
         </tbody>
       </table></div>
   </div>
 </section>
 
-<section id="befunde" class="av-kapitel" data-v="1033 1019 1011 990">
+<section id="befunde" class="av-kapitel" data-v="1060 1033 1019 1011 990">
   <h2><span class="nr">4</span>Befunde</h2>
   <div class="av-karte">
     <div class="av-zahlen">
@@ -984,7 +1004,7 @@
   </div>
 </section>
 
-<section id="story" class="av-kapitel" data-v="1033">
+<section id="story" class="av-kapitel" data-v="1060">
   <h2><span class="nr">5</span>Story: Was ist neu?</h2>
   <div class="av-karte a-karte">
     <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto.</p>
@@ -1013,7 +1033,7 @@
   </div>
 </section>
 
-<section id="zeit" class="av-kapitel" data-v="1033">
+<section id="zeit" class="av-kapitel" data-v="1060">
   <h2><span class="nr">6</span>Zeit &amp; Inflation</h2>
   <div class="av-karte a-karte">
     <h3>Die Spieluhr</h3>
@@ -1055,7 +1075,7 @@
 </section>
 
 <!-- 2. Trading -->
-<section id="trading" class="av-kapitel" data-v="1033">
+<section id="trading" class="av-kapitel" data-v="1060">
   <h2><span class="nr">7</span>Trading an der Börse</h2>
   <div class="av-karte a-karte">
     <h3>Die Kurse</h3>
@@ -1136,7 +1156,7 @@
 </section>
 
 <!-- 3. Geld -->
-<section id="geld" class="av-kapitel" data-v="1033">
+<section id="geld" class="av-kapitel" data-v="1060">
   <h2><span class="nr">8</span>Geld</h2>
   <div class="a-zwei">
     <div class="av-karte a-karte">
@@ -1166,7 +1186,7 @@
 </section>
 
 <!-- 4. Souls Cave -->
-<section id="cave" class="av-kapitel" data-v="1033">
+<section id="cave" class="av-kapitel" data-v="1060">
   <h2><span class="nr">9</span>Souls Cave</h2>
   <div class="av-karte a-karte">
     <p>Die Stärke der Cave stellst du im Spiel ein. Es gibt zwei Modi:</p>
@@ -1186,7 +1206,7 @@
 </section>
 
 <!-- 5. Bosse & Gebiete -->
-<section id="bosse" class="av-kapitel" data-v="1033">
+<section id="bosse" class="av-kapitel" data-v="1060">
   <h2><span class="nr">10</span>Bosse &amp; Gebiete</h2>
   <div class="av-karte a-karte">
     <h3>Alle Bosse in der Souls Cave</h3>
@@ -1240,7 +1260,7 @@
 </section>
 
 <!-- 6. Magie -->
-<section id="magie" class="av-kapitel" data-v="1033">
+<section id="magie" class="av-kapitel" data-v="1060">
   <h2><span class="nr">11</span>Magie</h2>
   <div class="av-karte a-karte">
     <table class="atab">
@@ -1253,7 +1273,7 @@
 </section>
 
 <!-- 7. Seed -->
-<section id="seed" class="av-kapitel" data-v="1033">
+<section id="seed" class="av-kapitel" data-v="1060">
   <h2><span class="nr">12</span>Seed würfeln</h2>
   <div class="av-karte a-karte">
     <p>Deine Randomia-Welt kann aus einer Welt-Seed entstehen, die du selbst würfelst – mit echtem Zufall aus dem Timing deiner Tastendrücke. Im Spiel steht dabei groß: <b>„NIE ECHTE WALLET-SEED NUTZEN!“</b> So entsteht die Seed, Schritt für Schritt:</p>
@@ -1454,7 +1474,7 @@ nullen: LDX #0
   </div>
 </section>
 
-<section id="welt" class="av-kapitel" data-v="1033">
+<section id="welt" class="av-kapitel" data-v="1060">
   <h2><span class="nr">13</span>Welt-Seed: echter Zufall, unendliche Welten</h2>
   <div class="a-zwei">
     <div class="av-karte a-karte">
@@ -1494,10 +1514,10 @@ nullen: LDX #0
   </div>
 </section>
 
-<section id="pruefsummen" class="av-kapitel" data-v="1033">
+<section id="pruefsummen" class="av-kapitel" data-v="1060">
   <h2><span class="nr">14</span>Prüfsummen</h2>
   <div class="av-karte a-karte">
-    <p>Die Prüfsummen für das Release v1033 stehen unter <a href="#dateien">Dateien &amp; Prüfsummen</a>. Unter <a href="#pruefen">Datei prüfen</a> findest du die Anleitung zum Vergleichen.</p>
+    <p>Die Prüfsummen für das Release v1060 stehen unter <a href="#dateien">Dateien &amp; Prüfsummen</a>. Unter <a href="#pruefen">Datei prüfen</a> findest du die Anleitung zum Vergleichen.</p>
   </div>
 </section>
 
@@ -1585,24 +1605,24 @@ nullen: LDX #0
   <div class="av-karten">
     <div class="av-karte">
       <span class="av-label">Download</span>
-      <h3>Patch · v1033 Beta</h3>
-      <p>Souls-of-Evermore-v1033-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
-      <a class="av-knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1033-beta/Souls-of-Evermore-v1033-beta.bps" download>v1033 Beta herunterladen</a>
-      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">60ec923389fb5cf33b38ed0d01068977ccef5c650504db79d5e63e2a3a34f784</div></div>
-      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">91b231c428b9b27dbb2bad9f2749c849</div></div>
+      <h3>Patch · v1060 Beta</h3>
+      <p>Souls-of-Evermore-v1060-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
+      <a class="av-knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1060-beta/Souls-of-Evermore-v1060-beta.bps" download>v1060 Beta herunterladen</a>
+      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">510c4dd07c4e3c1784692a4f48e50c042c097e705fe12ace70c39ec3d6545af4</div></div>
+      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">bec28d475aa9c54acfe639643fe6e587</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Zum Vergleich</span>
-      <h3>Gepatchte ROM · v1033</h3>
+      <h3>Gepatchte ROM · v1060</h3>
       <p>Nach dem Patchen kannst du auch die fertige ROM prüfen. Es ist genau der Bau, den das Release-Audit geprüft hat. Hat deine ROM einen 512-Byte-Kopierkopf, gilt der zweite Wert.</p>
-      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">db542526b827427d4b316f61b61de3db96a0e73558e22fc1fa8ecfc35c260c3a</div></div>
-      <div class="av-hash" data-art="SHA-256 · mit 512-Byte-Kopf"><div class="av-mono">c17972ac71e1eeb1979590a20b929aeaa1617ab03bf3ae459a149ec54d231ee6</div></div>
+      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">481f5249b4da5e8a1810d631268963149e0cb67472b5c9d3ae3cdecbf8d20d9c</div></div>
+      <div class="av-hash" data-art="SHA-256 · mit 512-Byte-Kopf"><div class="av-mono">28c205675a09910cfda14e599858343787fab8c23b8b0aaff9a7f429b1d0eb1b</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Bericht</span>
-      <h3>Release-Audit v1033</h3>
+      <h3>Release-Audit v1060</h3>
       <p>Der Prüfbericht zum Release, dazu alle Befunde mit Schwere und Status.</p>
-      <a class="av-knopf" href="#r1033">Zum Bericht</a>
+      <a class="av-knopf" href="#r1060">Zum Bericht</a>
     </div>
     <div class="av-karte">
       <span class="av-label">Aktuell</span>
@@ -1619,15 +1639,15 @@ nullen: LDX #0
     <span class="av-label">Selbst prüfen</span>
     <h3>Patch per SHA-256 prüfen</h3>
     <p>Ein SHA-256 ist der <b>Fingerabdruck</b> einer Datei: Ändert sich auch nur ein Byte, ändert sich der ganze Fingerabdruck. Stimmt er bei deiner heruntergeladenen Datei mit diesem Wert überein, hast du genau den veröffentlichten Patch.</p>
-    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1033</span><code class="av-mono">60ec923389fb5cf33b38ed0d01068977ccef5c650504db79d5e63e2a3a34f784</code></div>
+    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1060</span><code class="av-mono">510c4dd07c4e3c1784692a4f48e50c042c097e705fe12ace70c39ec3d6545af4</code></div>
     <h4>So prüfst du selbst</h4>
     <ol class="av-schritte">
       <li>Patch herunterladen – er liegt meist im Ordner „Downloads“.</li>
       <li>Terminal (macOS/Linux) oder PowerShell (Windows) öffnen und eintippen:
         <span class="av-befehl-os">macOS / Linux</span>
-        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1033-beta.bps</code>
+        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1060-beta.bps</code>
         <span class="av-befehl-os">Windows PowerShell</span>
-        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1033-beta.bps -Algorithm SHA256</code>
+        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1060-beta.bps -Algorithm SHA256</code>
       </li>
       <li>Das Ergebnis mit dem Wert oben vergleichen. Stimmen beide Zeichen für Zeichen überein, ist die Datei echt und unverändert.</li>
     </ol>
@@ -1680,21 +1700,24 @@ nullen: LDX #0
   }));
   /* Versionen wie bei NameWallet: ein Klick zeigt nur den Bericht dieser Version */
   const VERS = {
-    '1033': [['Version', 'Souls of Evermore v1033 · Release'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', '<a href="#dateien">v1033 Beta</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
-             ['SHA-256', '<a class="av-mono" href="#pruefen">60ec9233…f784</a>']],
+    '1060': [['Version', 'Souls of Evermore v1060 · Release'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', '<a href="#dateien">v1060 Beta</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['SHA-256', '<a class="av-mono" href="#pruefen">510c4dd0…5af4</a>']],
+    '1033': [['Version', 'v1033 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1060</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['SHA-256', '60ec9233…f784']],
     '1019': [['Version', 'v1019 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1033</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1060</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
              ['SHA-256', '55c1976a…21cd']],
     '1011': [['Version', 'v1011 · Release-Bau, nie veröffentlicht'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
              ['Öffentlicher Patch', 'keiner – ersetzt durch <a href="#dateien">v1019</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
              ['SHA-256', '–']],
     '1006': [['Version', 'v1006 · Entwicklungsbau'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'keiner – enthalten in <a href="#dateien">v1033</a>'], ['Befunde', 'Warp-Ring: bestanden'], ['SHA-256', '–']],
+             ['Öffentlicher Patch', 'keiner – enthalten in <a href="#dateien">v1060</a>'], ['Befunde', 'Warp-Ring: bestanden'], ['SHA-256', '–']],
     '990':  [['Version', 'v990 · Entwicklungsbau'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'keiner – nachgeprüft in v1011, v1019 und <a href="#dateien">v1033</a>'], ['Befunde', '18 · 2 behoben (v992) · 16 offen'], ['SHA-256', '–']]
+             ['Öffentlicher Patch', 'keiner – nachgeprüft in v1011, v1019, v1033 und <a href="#dateien">v1060</a>'], ['Befunde', '18 · 2 behoben (v992) · 16 offen'], ['SHA-256', '–']]
   };
-  let VERSION = '1033';
+  let VERSION = '1060';
   const vKnoepfe = [...document.querySelectorAll('#av-versionen .av-version')];
   const kapitel = [...document.querySelectorAll('#av-panel-bericht .av-kapitel[data-v]')];
   const tocOl = document.querySelector('#av-panel-bericht .av-toc ol');
@@ -1775,7 +1798,7 @@ nullen: LDX #0
     auf.forEach(x => io.observe(x));
   } else auf.forEach(x => x.classList.add('da'));
 
-  waehle('1033'); ausHash(); markieren();
+  waehle('1060'); ausHash(); markieren();
 })();
 </script>
 </body>

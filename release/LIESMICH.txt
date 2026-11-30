@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1033)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1060)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -18,8 +18,13 @@ Passende ROM
 
 Patch anwenden
 --------------
+Am Mac: Nur die OpenEmu SoE-Edition laden (numdog.github.io/souls-of-evermore/download.html)
+und die deutsche Original-ROM in den Reiter "Patcher" ziehen. OpenEmu holt den Patch selbst -
+du brauchst diese Patch-Datei dann nicht.
+
+Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1033-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1060-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -54,6 +59,12 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1060: neuer Titelbildschirm (Sonnenuntergang) mit Menue NEUES SPIEL / SPIEL LADEN / OPTIONEN und
+  Titelmusik "Burgverlies"; Sprachwahl Deutsch/English (Beta, einige Mod-Texte noch deutsch); Nina redet in der
+  Story mit (rund 25 Stellen), stoesst an Telekinese-Steine, Wechsel mit SELECT auch ohne Hund, rennt mit A doppelt
+  so schnell; Fliegenpilz belebt nur Nina; ohne Hund kein Brunnen; mit L/R gewaehlte Musik wird je Raum gemerkt
+  (L+R = Original); Boersen-Tabelle schneller, weitere Lag-Fixes; Story-Korrekturen (Familie Nakamoto, Vulkan-Szene).
+  Schnellspeicher alter Versionen nicht laden.
 - Neu in v1033: Bosskaempfe fluessiger (HUD, Gegnerleiste, Boerse, Ninas Bogen, Fund-Zaehler und Pruefungen
   rechnen seltener; Vulgor ohne Uebertaktung etwa 90 % statt 50 % Tempo); erster Sieg ueber einen Story-Boss bringt BTC
   mit Halving (25 / 12,5 / 6,3 / 3,1 BTC), alte Block-Notiz entfernt; Musikbox reagiert nicht in Eingabefenstern;

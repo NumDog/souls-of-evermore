@@ -441,6 +441,15 @@
   .dl-haupt { min-height: 60vh; }
   .dl-seite { padding-top: clamp(40px, 7vw, 80px); }
   .dl-titel { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; }
+  kbd { font: 600 .85em var(--mono); padding: 1px 6px; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 6px; background: var(--panel-in, #232326); color: var(--ink); white-space: nowrap; }
+  .dl-weg-kopf { margin-top: 70px; }
+  .dl-schritte { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 8px; color: var(--mut); }
+  .dl-schritte li::marker { color: var(--rot2); font-weight: 700; }
+  .dl-bild { margin-top: 16px; }
+  .ra-symbol { width: 64px; height: 64px; display: grid; place-items: center; background: #1c1c1f; border: 1px solid var(--line2); font: 700 1rem var(--mono); color: var(--gold); }
+  .klickbild { margin: 0; cursor: zoom-in; }
+  .klickbild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line2); }
+  .klickbild figcaption { font-size: .8rem; color: var(--dim); margin-top: 8px; }
 </style>
 <noscript><style>.rein { opacity: 1 !important; transform: none !important; }</style></noscript>
 <link rel="stylesheet" href="design.css">
@@ -449,7 +458,7 @@
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
 
-<div class="leiste"><b>BETA</b> — Download v1033 · <a href="audit.html#r1033">Release-Audit v1033</a> · <a href="index.html#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
+<div class="leiste"><b>BETA</b> — Download v1060 · <a href="audit.html#r1060">Release-Audit v1060</a> · <a href="index.html#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
 
 <header class="kopf" id="kopf">
   <div class="kopf-in">
@@ -487,32 +496,62 @@
   </div>
   <div class="dl-raster">
     <article class="karte leucht dl-karte">
-      <div class="dl-kopf"><img class="dl-symbol pix" src="img/titel.png" alt="" width="64" height="56"><div><p class="marke-klein">Für jeden Emulator</p><h3>Patch v1033 Beta</h3></div></div>
+      <div class="dl-kopf"><img class="dl-symbol pix" src="img/titel.png" alt="" width="64" height="56"><div><p class="marke-klein">Windows · Linux · RetroArch</p><h3>Patch v1060 Beta</h3></div></div>
       <ul class="punkte">
         <li>Ein <b>BPS-Patch</b> für deine eigene <b>deutsche ROM</b> von <i>Secret of Evermore</i> (ohne Kopfteil, <code>CRC32 27F60E77</code>).</li>
         <li>Anwenden im Browser mit dem <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> oder mit Flips – fertig ist die 8-MB-ROM.</li>
         <li>Läuft in OpenEmu, snes9x, Mesen, bsnes oder RetroArch. Unter Windows: Mesen oder RetroArch mit Snes9x und „Reduce Slowdown“.</li>
         <li><b>Keine ROM enthalten.</b> Schnellspeicher alter Versionen bitte nicht laden.</li>
       </ul>
-      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1033-beta/Souls-of-Evermore-v1033-beta.bps" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v1033, 1 MB)</a></div>
-      <p class="mac-sha"><span>SHA-256 · Souls-of-Evermore-v1033-beta.bps</span><code>60ec923389fb5cf33b38ed0d01068977ccef5c650504db79d5e63e2a3a34f784</code></p>
-      <p class="leise klein"><a href="index.html#anleitung">So spielst du</a> · <a href="audit.html#r1033">Release-Audit v1033</a> · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
+      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1060-beta/Souls-of-Evermore-v1060-beta.bps" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Für Windows/Linux (RetroArch): BPS-Patch</a></div>
+      <p class="mac-sha"><span>SHA-256 · Souls-of-Evermore-v1060-beta.bps</span><code>510c4dd07c4e3c1784692a4f48e50c042c097e705fe12ace70c39ec3d6545af4</code></p>
+      <p class="leise klein"><a href="index.html#anleitung">So spielst du</a> · <a href="audit.html#r1060">Release-Audit v1060</a> · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
     </article>
     <article class="karte leucht dl-karte" id="mac" style="--v:.06s">
       <div class="dl-kopf"><img class="dl-symbol" src="img/openemu_symbol.webp" alt="OpenEmu-Symbol" width="64" height="64"><div><p class="marke-klein">Am Mac · Apple Silicon und Intel</p><h3>OpenEmu SoE-Edition</h3></div></div>
       <ul class="punkte">
         <li><b>Läuft nativ auf Apple Silicon und Intel-Macs</b>, auf Souls of Evermore abgestimmt. <b>Kostenlos, nicht kommerziell.</b></li>
-        <li><b>Übertaktung je Spiel</b> oben in der Leiste (Aus / Mittel / Max) – gegen Verlangsamung in vollen Szenen.</li>
+        <li><b>Du brauchst keine Patch-Datei, OpenEmu lädt sie selbst.</b></li>
+        <li><b>Übertaktung je Spiel</b> oben in der Leiste (Aus / Mittel / Max) – gegen Verlangsamung in vollen Szenen. Für Souls of Evermore steht sie schon auf <b>Max</b> und wird je Spiel gemerkt, auch über Updates. Mit <kbd>⌃⌘T</kbd> zeigt eine Tempo-Anzeige, wie schnell das Spiel gerade läuft.</li>
         <li>Reiter <b>„Patcher“</b>: deine eigene deutsche Original-ROM hineinziehen, Souls of Evermore wird eingerichtet. Holt immer das neueste Release und meldet Updates.</li>
         <li><b>Keine ROM enthalten.</b> Ersetzt eine vorhandene OpenEmu-App – deine Bibliothek und Spielstände bleiben.</li>
       </ul>
-      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/OpenEmu-SoE-Edition-universal-2026-11-30.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>OpenEmu SoE-Edition laden (Mac, 48 MB)</a></div>
-      <p class="mac-sha"><span>SHA-256 · OpenEmu-SoE-Edition-universal-2026-11-30.dmg · 47 595 872 Byte</span><code>7845db37472dc4a0c087b203c3ca85a3198dea07b5971454a8e4c30e290fa804</code></p>
+      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/OpenEmu-SoE-Edition-universal-v2-2026-11-30.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>OpenEmu SoE-Edition laden (Mac, 48 MB)</a></div>
+      <p class="mac-sha"><span>SHA-256 · OpenEmu-SoE-Edition-universal-v2-2026-11-30.dmg · 47 854 681 Byte</span><code>c1e69e9c57d4156bbbd9e29cc72612d5ae5c5931a891a9a1dc4ab0e4b409d9d1</code></p>
       <p class="leise klein">Inoffizielle, veränderte Ausgabe von OpenEmu – nicht vom OpenEmu-Team und von ihm weder unterstützt noch empfohlen. Signiert und von Apple notarisiert. Enthalten: OpenEmu (BSD-Lizenz), ein veränderter Snes9x-Kern (Snes9x-Lizenz: nur nicht-kommerziell, kostenlos weitergegeben), Bibliotheken unter LGPL 2.1, MIT, Apache 2.0 und GPL 2. Einzelheiten in den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/HINWEISE.txt">Lizenzhinweisen</a>.</p>
+    </article>
+  </div>
+
+  <div class="kopfzeile dl-weg-kopf" id="patchen">
+    <p class="oben">Patchen</p>
+    <h2><span class="g">Zwei Wege</span> <span class="r">ins Spiel.</span></h2>
+  </div>
+  <div class="dl-raster">
+    <article class="karte leucht dl-karte">
+      <div class="dl-kopf"><img class="dl-symbol" src="img/openemu_symbol.webp" alt="" width="64" height="64"><div><p class="marke-klein">Mac · empfohlen</p><h3>Patchen mit OpenEmu</h3></div></div>
+      <ol class="dl-schritte">
+        <li><a href="#mac">OpenEmu SoE-Edition</a> laden und starten.</li>
+        <li>Oben den Reiter <b>„Patcher“</b> öffnen.</li>
+        <li>Deine eigene deutsche Original-ROM <i>Secret of Evermore</i> in das Feld ziehen.</li>
+        <li>OpenEmu prüft die ROM, lädt den aktuellen Patch von GitHub, spielt ihn auf und legt <b>„Souls of Evermore“</b> in die Mediathek.</li>
+      </ol>
+      <p class="leise"><b>Du brauchst keine Patch-Datei, OpenEmu lädt sie selbst.</b> Die Original-ROM bleibt unverändert, Spielstände bleiben bei Updates erhalten. Kein externer Patcher nötig.</p>
+      <figure class="klickbild dl-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher-Reiter der OpenEmu SoE-Edition"><img src="img/openemu_patcher.webp" alt="Patcher-Reiter der OpenEmu SoE-Edition mit Feld für die deutsche Original-ROM und darunter dem Patcher für alle Spiele" width="1200" height="639" loading="lazy"><figcaption>Der Reiter „Patcher“ – unten gibt es zusätzlich einen Patcher für alle Spiele (BPS, IPS, UPS).</figcaption></figure>
+    </article>
+    <article class="karte leucht dl-karte">
+      <div class="dl-kopf"><div class="dl-symbol ra-symbol" aria-hidden="true">BPS</div><div><p class="marke-klein">Windows · Linux · andere</p><h3>Patchen mit dem BPS-Patch</h3></div></div>
+      <ol class="dl-schritte">
+        <li>Den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1060-beta/Souls-of-Evermore-v1060-beta.bps" download>BPS-Patch</a> von GitHub laden.</li>
+        <li>Den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser öffnen (oder Flips), deine ROM und den Patch wählen und anwenden. Die ROM wird dabei nicht hochgeladen.</li>
+        <li>Die fertige ROM in <b>RetroArch mit Snes9x</b> starten (oder Mesen, snes9x, bsnes).</li>
+      </ol>
+      <p class="leise">Läuft das Spiel stellenweise langsam: <a href="ruckeln.html">Übertaktung einschalten</a>.</p>
     </article>
   </div>
 </section>
 </main>
+
+<div class="leinwand" id="leinwand" role="dialog" aria-modal="true" aria-label="Bild groß"><div><img alt=""><p></p></div></div>
 
 <footer>
   <p><i>Secret of Evermore</i> © 1995 Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt ohne Verbindung zu Square Enix oder Nintendo.<br>
@@ -529,6 +568,11 @@
   document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => { kopf.classList.remove('offen'); mk.setAttribute('aria-expanded', 'false'); }));
   const kopfH = () => document.documentElement.style.setProperty('--kopf-h', kopf.offsetHeight + 'px');
   kopfH(); addEventListener('resize', kopfH);
+  const lw = document.getElementById('leinwand'), lwImg = lw.querySelector('img'), lwTxt = lw.querySelector('p');
+  const gross = f => { lwImg.src = f.querySelector('img').src; lwTxt.textContent = f.querySelector('figcaption').textContent; lw.classList.add('auf'); };
+  document.querySelectorAll('figure.klickbild').forEach(f => { f.addEventListener('click', () => gross(f)); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gross(f); } }); });
+  const zu = () => lw.classList.remove('auf');
+  lw.addEventListener('click', zu); addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
 })();
 </script>
 </body>
