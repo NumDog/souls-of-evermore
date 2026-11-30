@@ -402,6 +402,17 @@
     html { scroll-behavior: auto; }
     .rein { opacity: 1; transform: none; }
   }
+  .dl-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .dl-karte { padding: 26px 28px; display: flex; flex-direction: column; }
+  .dl-karte ul.punkte { margin: 0 0 18px; flex: 1 0 auto; align-content: start; }
+  .dl-karte .knoepfe { margin: 0 0 14px; }
+  .dl-karte .leise { color: var(--mut); margin: 0; font-size: .82rem; }
+  .dl-karte .leise.klein { color: var(--dim); }
+  .dl-kopf { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .dl-kopf h3 { margin: 2px 0 0; }
+  .dl-symbol { width: 64px; height: auto; border-radius: 14px; flex: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
+  .dl-symbol.pix { border: 1px solid var(--line2); }
+  @media (max-width: 900px) { .dl-raster { grid-template-columns: 1fr; } }
   .mackarte { max-width: 880px; margin: 0 auto; padding: 26px 28px; }
   .mackarte ul.punkte { margin: 0 0 18px; }
   .mackarte .knoepfe { margin: 0 0 14px; }
@@ -436,7 +447,7 @@
 <div class="bg-glow" aria-hidden="true"></div>
 <canvas id="glut" aria-hidden="true"></canvas>
 
-<div class="leiste"><b>BETA</b> — Download v1019 · <a href="audit.html#r1019">Release-Audit v1019</a> · <a href="#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
+<div class="leiste"><b>BETA</b> — Download v1033 · <a href="audit.html#r1033">Release-Audit v1033</a> · <a href="#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
 
 <header class="kopf" id="kopf">
   <div class="kopf-in">
@@ -454,14 +465,13 @@
       <a href="#story" class="weg">Story</a>
       <a href="#soulscave" class="weg">Souls Cave</a>
       <a href="#anleitung">So spielst du</a>
-      <a href="#mac">Mac</a>
       <a href="#roadmap" class="weg">Roadmap</a>
       <a href="#versionen" class="weg">Versionen</a>
       <a href="#faq">FAQ</a>
       <a href="#mithelfen" class="weg">Mithelfen</a>
       <a href="audit.html">Audit</a>
     </nav>
-    <a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>
+    <a class="knopf klein" href="#download">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
     </a>
   </div>
@@ -475,10 +485,10 @@
     <h1 class="rein" style="--v:.08s"><span class="g">Finde die Bitcoins</span><br>von <span class="r">Satoshi Nakamoto!</span></h1>
     <p class="lead rein" style="--v:.16s"><b>Souls of Evermore</b> macht aus dem SNES-Klassiker <i>Secret of Evermore</i> ein neues Abenteuer: eine <b>neue Story</b>, die <b>neue spielbare Begleiterin Nina</b>, eine <b>Bitcoin-Börse</b>, Boss-Remakes und die <b>Souls Cave</b> mit 99 Untergeschossen – härter, mit Dark-Souls-Tod und New Game+.</p>
     <div class="knoepfe rein" style="--v:.24s">
-      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v1019 Beta)
+      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1033-beta/Souls-of-Evermore-v1033-beta.bps" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v1033 Beta)
       </a>
-      <a class="knopf geist" href="#mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>OpenEmu SoE-Edition für Mac</a>
+      <a class="knopf geist" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>OpenEmu SoE-Edition für Mac</a>
       <a class="knopf geist" href="#anleitung">So spielst du</a>
     </div>
     <p class="hinweis rein" style="--v:.28s">Nur der Patch – du brauchst deine eigene, legal erworbene deutsche ROM. Fan-Projekt, alle Bitcoins im Spiel sind Spielgeld. · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
@@ -534,6 +544,39 @@
 </div>
 
 <main>
+
+<section id="download">
+  <div class="kopfzeile rein">
+    <p class="oben">Download</p>
+    <h2><span class="g">Patch oder Mac-App –</span> <span class="r">du hast die Wahl.</span></h2>
+  </div>
+  <div class="dl-raster">
+    <article class="karte leucht rein dl-karte">
+      <div class="dl-kopf"><img class="dl-symbol pix" src="img/titel.png" alt="" width="64" height="56"><div><p class="marke-klein">Für jeden Emulator</p><h3>Patch v1033 Beta</h3></div></div>
+      <ul class="punkte">
+        <li>Ein <b>BPS-Patch</b> für deine eigene <b>deutsche ROM</b> von <i>Secret of Evermore</i> (ohne Kopfteil, <code>CRC32 27F60E77</code>).</li>
+        <li>Anwenden im Browser mit dem <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> oder mit Flips – fertig ist die 8-MB-ROM.</li>
+        <li>Läuft in OpenEmu, snes9x, Mesen, bsnes oder RetroArch. Unter Windows: Mesen oder RetroArch mit Snes9x und „Reduce Slowdown“.</li>
+        <li><b>Keine ROM enthalten.</b> Schnellspeicher alter Versionen bitte nicht laden.</li>
+      </ul>
+      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1033-beta/Souls-of-Evermore-v1033-beta.bps" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Patch herunterladen (v1033, 1 MB)</a></div>
+      <p class="mac-sha"><span>SHA-256 · Souls-of-Evermore-v1033-beta.bps</span><code>60ec923389fb5cf33b38ed0d01068977ccef5c650504db79d5e63e2a3a34f784</code></p>
+      <p class="leise klein"><a href="#anleitung">So spielst du</a> · <a href="audit.html#r1033">Release-Audit v1033</a> · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
+    </article>
+    <article class="karte leucht rein dl-karte" id="mac" style="--v:.06s">
+      <div class="dl-kopf"><img class="dl-symbol" src="img/openemu_symbol.webp" alt="OpenEmu-Symbol" width="64" height="64"><div><p class="marke-klein">Am Mac · Apple Silicon und Intel</p><h3>OpenEmu SoE-Edition</h3></div></div>
+      <ul class="punkte">
+        <li><b>Läuft nativ auf Apple Silicon und Intel-Macs</b>, auf Souls of Evermore abgestimmt. <b>Kostenlos, nicht kommerziell.</b></li>
+        <li><b>Übertaktung je Spiel</b> oben in der Leiste (Aus / Mittel / Max) – gegen Verlangsamung in vollen Szenen.</li>
+        <li>Reiter <b>„Patcher“</b>: deine eigene deutsche Original-ROM hineinziehen, Souls of Evermore wird eingerichtet. Holt immer das neueste Release und meldet Updates.</li>
+        <li><b>Keine ROM enthalten.</b> Ersetzt eine vorhandene OpenEmu-App – deine Bibliothek und Spielstände bleiben.</li>
+      </ul>
+      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/OpenEmu-SoE-Edition-universal-2026-11-30.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>OpenEmu SoE-Edition laden (Mac, 48 MB)</a></div>
+      <p class="mac-sha"><span>SHA-256 · OpenEmu-SoE-Edition-universal-2026-11-30.dmg · 47 595 872 Byte</span><code>7845db37472dc4a0c087b203c3ca85a3198dea07b5971454a8e4c30e290fa804</code></p>
+      <p class="leise klein">Inoffizielle, veränderte Ausgabe von OpenEmu – nicht vom OpenEmu-Team und von ihm weder unterstützt noch empfohlen. Signiert und von Apple notarisiert. Enthalten: OpenEmu (BSD-Lizenz), ein veränderter Snes9x-Kern (Snes9x-Lizenz: nur nicht-kommerziell, kostenlos weitergegeben), Bibliotheken unter LGPL 2.1, MIT, Apache 2.0 und GPL 2. Einzelheiten in den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/HINWEISE.txt">Lizenzhinweisen</a>.</p>
+    </article>
+  </div>
+</section>
 
 <section id="video">
   <div class="kopfzeile rein">
@@ -591,12 +634,12 @@
   </div>
   <div class="mehr-raster" style="margin-top:16px">
     <div class="karte leucht rein"><h4>Inflation</h4><p>Die Preise steigen um <b>10&nbsp;% vom Startpreis pro Spieljahr</b>, gleichmäßig, und sinken nie. Weil jeder Gegner die Uhr 1&nbsp;Stunde und jeder Boss 1&nbsp;Tag vorstellt, treiben Kämpfe sie mit an. Jede <b>Boss-Art, die du im Durchgang zum ersten Mal besiegst</b>, bremst den Anstieg um 1/20 – mit allen 20 Boss-Arten steht er still. Im New Game+ bleiben die Preise, wo sie sind, und der Anstieg läuft wieder voll, bis du die Bosse erneut besiegst. Oben zeigt „INFL“, wie teuer es schon geworden ist. <a href="audit.html#inflation">Rechnung und Beispiele</a></p></div>
-    <div class="karte leucht rein" style="--v:.06s"><h4>Halving</h4><p>Jeder besiegte Boss ist ein gefundener Block – mit der echten Block-Belohnung des Jahres: 25 BTC, später 12,5, dann 6,25 …</p></div>
+    <div class="karte leucht rein" style="--v:.06s"><h4>Halving</h4><p>Jede Boss-Art, die du zum ersten Mal besiegst, zahlt Bitcoin – die ersten fünf je 25 BTC, dann 12,5, dann 6,3, dann 3,1. Im New Game+ geht es von vorn los.</p></div>
     <div class="karte leucht rein"><h4>Waffen kosten Dollar</h4><p>Waffen gibt es beim Händler für 50 000 bis 200 000 Dollar.</p></div>
     <div class="karte leucht rein" style="--v:.06s"><h4>Nur für Bitcoin</h4><p>Besondere Gegenstände bekommst du ausschließlich gegen Bitcoin.</p></div>
   </div>
 
-  <p class="leise mitte" style="margin-top:18px">Kurse, Tauschregeln, Block-Belohnungen und Strategie-Beispiele: <a href="audit.html#trading">Trading an der Börse im Audit</a></p>
+  <p class="leise mitte" style="margin-top:18px">Kurse, Tauschregeln, Boss-Belohnungen und Strategie-Beispiele: <a href="audit.html#trading">Trading an der Börse im Audit</a></p>
 </section>
 
 <section id="anzeige">
@@ -849,33 +892,11 @@
   </div>
   <ol class="schritte">
     <li class="rein">Besorge dir deine eigene <b>deutsche ROM</b> von <i>Secret of Evermore</i> (SNES). Prüfsumme der passenden Datei (ohne Kopfteil): <code>CRC32 27F60E77</code>.</li>
-    <li class="rein">Lade den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>Patch (BPS)</a> herunter.</li>
+    <li class="rein">Lade den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1033-beta/Souls-of-Evermore-v1033-beta.bps" download>Patch (BPS)</a> herunter.</li>
     <li class="rein">Öffne den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser (oder Floating IPS / Flips), wähle deine ROM und den Patch und klicke auf „Patch anwenden“.</li>
     <li class="rein">Starte die neue ROM in deinem Emulator (z. B. OpenEmu, snes9x, Mesen, RetroArch). Im Titelbild steht dann <b>SOULS of EVERMORE</b>.</li>
     <li class="rein">Bei „Neues Spiel“ erscheint das Einstellungsmenü: Gegner, Schwierigkeit, Fundsachen und Händler wählen – mit <b>Start</b> geht’s los.</li>
   </ol>
-</section>
-
-<section id="mac">
-  <div class="kopfzeile rein">
-    <p class="oben">Am Mac spielen</p>
-    <h2><span class="g">OpenEmu</span> <span class="r">SoE-Edition.</span></h2>
-  </div>
-  <div class="karte leucht rein mackarte">
-    <ul class="punkte">
-      <li><b>Native Fassung für Apple Silicon</b> – OpenEmu, auf Souls of Evermore abgestimmt. <b>Kostenlos, nicht kommerziell.</b></li>
-      <li><b>Übertaktung je Spiel</b> oben in der Leiste (Aus / Mittel / Max) – gegen Verlangsamung in vollen Szenen.</li>
-      <li>Reiter <b>„Patcher“</b>: deine eigene deutsche Original-ROM hineinziehen, Souls of Evermore wird eingerichtet.</li>
-      <li>Holt immer das <b>neueste Release</b> von GitHub und meldet Updates.</li>
-      <li><b>Keine ROM enthalten.</b> Ersetzt eine vorhandene OpenEmu-App – deine Bibliothek und Spielstände bleiben.</li>
-    </ul>
-    <div class="knoepfe">
-      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/OpenEmu-SoE-Edition-arm64-2026-11-30.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>OpenEmu SoE-Edition laden (Mac, 39 MB)</a>
-    </div>
-    <p class="mac-sha"><span>SHA-256 · OpenEmu-SoE-Edition-arm64-2026-11-30.dmg · 39 061 034 Byte</span><code>33fb822e03955dea717e639a0845bca6cd989f09f9002e1c6aa6bed94f336ab9</code></p>
-    <p class="leise">Souls of Evermore läuft auch ohne Übertaktung. Unter Windows: <b>Mesen</b> oder <b>RetroArch</b> mit Snes9x und „Reduce Slowdown“.</p>
-    <p class="leise klein">Inoffizielle, veränderte Ausgabe von OpenEmu – nicht vom OpenEmu-Team und von ihm weder unterstützt noch empfohlen. Signiert und von Apple notarisiert, nur für Apple Silicon. Enthalten: OpenEmu (BSD-Lizenz), ein veränderter Snes9x-Kern (Snes9x-Lizenz: nur nicht-kommerziell, kostenlos weitergegeben), Bibliotheken unter LGPL 2.1, MIT, Apache 2.0 und GPL 2. Alle Einzelheiten in den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/HINWEISE.txt">Lizenzhinweisen</a>.</p>
-  </div>
 </section>
 
 <section id="schwierigkeit">
@@ -967,8 +988,14 @@
   </div>
   <div class="zeitleiste">
     <div class="version neu rein">
-      <h3>v1019 Beta <span class="marker">aktueller Download</span></h3>
-      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1019-beta/Souls-of-Evermore-v1019-beta.bps" download>v1019 herunterladen</a> · <a href="audit.html#r1019">Release-Audit</a></p>
+      <h3>v1033 Beta <span class="marker">aktueller Download</span></h3>
+      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1033-beta/Souls-of-Evermore-v1033-beta.bps" download>v1033 herunterladen</a> · <a href="audit.html#r1033">Release-Audit</a></p>
+      <p class="leise"><b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
+      <ul><li><b>Tempo</b>: Bosskämpfe laufen flüssiger – HUD, Gegnerleiste, Börse, Ninas Bogen, Fund-Zähler und interne Prüfungen rechnen seltener; Vulgor läuft ohne Übertaktung mit etwa 90 % statt 50 % Tempo</li><li><b>Belohnung</b>: Der erste Sieg über einen Story-Boss bringt BTC mit Halving – 25, dann 12,5, dann 6,3, dann 3,1 BTC</li><li><b>Musikbox</b> reagiert nicht mehr, solange ein Eingabefenster offen ist</li><li><b>Kurs-Tabellen</b> werden ausgeblendet, solange die Gegnerleiste steht</li><li><b>Eingabefenster</b>: ältere Fenster haben kürzere Zeilen (höchstens 23 Zeichen)</li></ul>
+    </div>
+    <div class="version rein">
+      <h3>v1019 Beta</h3>
+      <p><a href="audit.html#r1019">Release-Audit v1019</a></p>
       <ul><li><b>Neue Story</b>: der Planet, die Familie Nakamoto und Coalinga – mit neuem Abspann</li><li><b>Neues Magie-System</b></li><li><b>Inflation</b>: rund 10 % pro Spieljahr; jede neu besiegte Boss-Art (20 insgesamt) bremst sie</li><li><b>Neues Spiel</b>: Die Welt wird mit echtem Zufall aus deinem Tasten-Timing gewürfelt, danach kommt ein Fenster zum Bestätigen</li><li><b>Sehr leicht</b>: keine Start-Warps mehr</li><li><b>Passwort-Schutz</b>: Nach der Namenseingabe kannst du deine Spielwelt mit einem Passwort schützen (B = Ja, A = Nein); zu kurze Passwörter (unter 8 Zeichen) werden angemahnt. Das Fenster für deine Spielwelt kommt vor dem Intro</li><li><b>Eigene Fundorte</b>: Jede Spielwelt versteckt ihre Geheimnisse an eigenen Orten</li><li><b>Bosse: Zufall</b>: jetzt 16 Bosse aus dem Boss-Pool; nach dem Sieg bist du sofort zurück, die Story läuft wie im Original weiter</li><li><b>Mitwachsend</b>: Bosse, Gebiete und der Asket</li><li><b>Doppelgänger als Spiegelkampf</b>: Er übernimmt deine KP, deinen Angriff, deine Abwehr und dein Ausweichen</li><li><b>Monsterqualle</b>: Solange der Raptor lebt, heilt er sie – erst den Raptor erledigen</li><li><b>Cave</b>: Gegner mit Originalwerten, bis U10 dreifach, ab U11 je Untergeschoss +10 % (U99 fast ×30); EP und Geld wachsen genauso</li><li><b>Gotteshand</b>: 0,5 % statt 0,1 %</li><li><b>Bazooka</b> wie im Original (feuert nur bei voller Ladung), <b>Riesenbogen</b> mit +N</li><li><b>HUD</b>: Zähler für Schnüffelstellen (Pfote) und Kisten, „INFL“ bei den Kursen</li><li><b>Fehlerbehebungen</b>: Landung bei Aegis und beim Doppelgänger, Kachel-Fehler und viele weitere</li></ul>
     </div>
     <div class="version rein">

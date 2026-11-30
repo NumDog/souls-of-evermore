@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1019)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1033)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -19,7 +19,7 @@ Passende ROM
 Patch anwenden
 --------------
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1019-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1033-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -54,6 +54,11 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1033: Bosskaempfe fluessiger (HUD, Gegnerleiste, Boerse, Ninas Bogen, Fund-Zaehler und Pruefungen
+  rechnen seltener; Vulgor ohne Uebertaktung etwa 90 % statt 50 % Tempo); erster Sieg ueber einen Story-Boss bringt BTC
+  mit Halving (25 / 12,5 / 6,3 / 3,1 BTC), alte Block-Notiz entfernt; Musikbox reagiert nicht in Eingabefenstern;
+  Kurs-Tabellen ausgeblendet, solange die Gegnerleiste steht; aeltere Eingabefenster mit kuerzeren Zeilen.
+  Wichtig: Schnellspeicher (Savestates) alter Versionen nicht laden, normale Spielstaende gehen weiter.
 - Neu in v1019: neuer Story-Kanon (Planet, Familie Nakamoto, Coalinga) mit neuem Abspann; neues Magie-System;
   Inflation rund 10 % pro Spieljahr, jede neu besiegte Boss-Art (20) bremst sie; die Spielwelt wird beim neuen
   Spiel mit echtem Zufall aus dem Tasten-Timing gewuerfelt, danach Bestaetigungsfenster; "Bosse: Zufall" jetzt mit
