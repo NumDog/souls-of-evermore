@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1060)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1085)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1060-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1085-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,12 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1085: Englisch komplett (auch Einstellungen, Boerse und Wallet, Intro, Meldungen, Gegnernamen,
+  Ring-Symbole; Namen nach US-Original); Nina: neue Familien-Story (Gunilla ist Ninas Mutter, Wiedersehen in
+  Gothica, Prinzessin Nina) mit vielen neuen Dialogen, Wechsel mit SELECT auch ohne Hund in beide Richtungen,
+  rennt doppelt so schnell, Wasser und Stroemung; Y = zurueck zum Titel aus Lade- und Einstellungsmenue; START
+  oeffnet die Karte zuverlaessig, auch nach Treffern; deutlich weniger Zeitlupe (Raptorenkampf ohne Uebertaktung
+  etwa 96 % statt 76 %); Fehlerbehebungen (z. B. Fliegenpilz-Symbol). Schnellspeicher alter Versionen nicht laden.
 - Neu in v1060: neuer Titelbildschirm (Sonnenuntergang) mit Menue NEUES SPIEL / SPIEL LADEN / OPTIONEN und
   Titelmusik "Burgverlies"; Sprachwahl Deutsch/English (Beta, einige Mod-Texte noch deutsch); Nina redet in der
   Story mit (rund 25 Stellen), stoesst an Telekinese-Steine, Wechsel mit SELECT auch ohne Hund, rennt mit A doppelt
