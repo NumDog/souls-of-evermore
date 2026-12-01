@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1101)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1106)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1101-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1106-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,13 +59,16 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1106: Katze in der Cave-Anfangsszene wieder da; Zweiter Spieler: "1P"/"2P" ueber den Figuren;
+  Cave: in Staedten nur Gegner aus dem eigenen Zeitalter (auch mit Randomia), ausserhalb starke fremde Gegner
+  hoechstens 5 %; neue Staerkekurve x1,5 (U1) bis x4,44 (U99) fuer Gegner und Bosse; EP und Geld x3 (U1) bis
+  x11,8 (U99), BTC wie bisher. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1101: Zweiter Spieler (Controller 2 START: steuert Junge oder Hund, mit Nina im Team Nina mit Bogen);
   Nina: neues Gespraech am Feuerplatz, kommt immer mit, Brunnen zu bis Nina, Katzenszene erst danach; neue Namen
   Professor Zweistein, Morren Mafed, Melon Mask; Cave immer "Original", Seelen-/Asket-Bosse wachsen auch in KP und
   Angriff, Feuerauge wieder da, Gegnerleiste zeigt neue Belohnung sofort; Ring an letzter Stelle, Goldrahmen am
   Zauber-Fenster, Warp-Ring-Cursor, Sprachwechsel im Titel sofort; Fliegenpilz fest 1 000. Schnellspeicher alter
   Versionen nicht laden.
-  Bekannt: Die Katze fehlt in der Cave, Fix folgt.
 - Neu in v1085: Englisch komplett (auch Einstellungen, Boerse und Wallet, Intro, Meldungen, Gegnernamen,
   Ring-Symbole; Namen nach US-Original); Nina: neue Familien-Story (Gunilla ist Ninas Mutter, Wiedersehen in
   Gothica, Prinzessin Nina) mit vielen neuen Dialogen, Wechsel mit SELECT auch ohne Hund in beide Richtungen,
