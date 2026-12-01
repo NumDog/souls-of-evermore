@@ -195,6 +195,9 @@
   .video-play::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
   .video-start:hover .video-play, .video-start:focus-visible .video-play { transform: scale(1.08); }
   .video-titel { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-size: .82rem; color: #e4e4e7; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
+  .video-start.hoch.poster { aspect-ratio: 4 / 5; }
+  a.video-start.poster img { image-rendering: auto; }
+  .video-start.poster .video-titel { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .video-start.hoch, .bildfeld iframe.hoch { position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border: 0; border-radius: 12px; }
   .video-gross { border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 40px 90px -40px var(--rot-glow), 0 30px 60px -30px #000; }
   .leise { color: var(--dim); font-size: .88rem; }
@@ -760,7 +763,7 @@
     </article>
     <article class="karte leucht rein">
       <div class="bildfeld rechts" style="display:flex;justify-content:center">
-        <a class="video-start hoch" href="https://youtu.be/g966Qpjum_Y" data-yt="g966Qpjum_Y" target="_blank" rel="noopener" aria-label="Video abspielen: Goldener Vulgor &amp; Sprungattacken"><img src="img/video_vulgor.webp" alt="Standbild: der goldene Vulgor im Kampf gegen den Jungen und den Hund" width="294" height="522" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Goldener Vulgor &amp; Sprungattacken</span></a>
+        <a class="video-start hoch poster" href="https://youtu.be/g966Qpjum_Y" data-yt="g966Qpjum_Y" target="_blank" rel="noopener" aria-label="Video abspielen: Goldener Vulgor &amp; Sprungattacken"><img src="img/video_vulgor_poster.webp" alt="Souls of Evermore: der Junge springt mit der Axt auf den goldenen Vulgor" width="720" height="900" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Goldener Vulgor &amp; Sprungattacken</span></a>
       </div>
       <div><p class="marke-klein">Video</p><h3>Goldener Vulgor &amp; Sprungattacken</h3>
         <p>So sieht es im Spiel aus: der <b>goldene Vulgor</b> und die neuen <b>Sprungattacken</b> – neu in Souls of Evermore.</p></div>
