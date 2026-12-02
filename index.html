@@ -73,7 +73,7 @@
     font-size: 18px; }
   .marke-text { font-family: var(--fantasy); font-weight: 700; letter-spacing: .06em; line-height: 1.05; font-size: 1.02rem; }
   .marke-text small { display: block; font-family: var(--mono); font-size: .6rem; letter-spacing: .22em; color: var(--gold); font-weight: 500; margin-top: 3px; }
-  .nav { display: flex; gap: 2px 2px; margin-left: auto; align-items: center; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .nav { display: flex; gap: 2px 2px; flex: 1 1 auto; margin-left: 28px; align-items: center; flex-wrap: wrap; justify-content: flex-start; min-width: 0; }
   .nav a { color: var(--mut); text-decoration: none; font-size: .9rem; padding: 5px 6px; white-space: nowrap; border-radius: 8px; position: relative; transition: color .2s; }
   .nav a:hover { color: var(--ink); }
   .nav a.aktiv { color: var(--rot2); }
@@ -667,11 +667,9 @@
         <li><i>#</i><span><b>SHA-256 auf der SNES</b>: Der 3,58-MHz-Prozessor rechnet den Hash selbst.</span></li>
         <li><i>12</i><span><b>12 Wörter nach BIP39</b>, mit Prüfsumme – dieselbe Wortliste wie bei echten Wallets.</span></li>
         <li><i>✓</i><span><b>Offizieller Testvektor stimmt</b>: Unsere Rechnung ergibt genau die Wörter aus dem BIP39-Standard.</span></li>
-        <li><i>{ }</i><span><b>Code offen</b>: Rechnung, Python-Referenz mit Selbsttest und SNES-Routinen zum Nachlesen.</span></li>
       </ul>
       <div class="knoepfe">
         <a class="knopf" href="audit.html#seed">So wird gewürfelt</a>
-        <a class="knopf geist" href="https://github.com/NumDog/souls-of-evermore/releases/tag/v1085-beta">Seed-Code am Release</a>
       </div>
       <p class="seed-ehrlich">Für deine Spielwelt gedacht – das Spiel sagt selbst: <b>Nie eine echte Wallet-Seed nutzen.</b></p>
     </div>
