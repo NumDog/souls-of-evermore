@@ -115,6 +115,8 @@
   .r { color: var(--rot2); text-shadow: 0 0 34px rgba(229, 9, 20, .45); }
   .held p.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--mut); margin: 26px 0 34px; max-width: 34em; }
   .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+  .dl-zahl { margin: 10px 0 0; font-size: .8rem; color: var(--dim); letter-spacing: .02em; }
+  .dl-zahl[hidden] { display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--mut); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, .02); }
   .chip i { font-style: normal; color: var(--rot2); font-size: .9em; }
@@ -135,6 +137,9 @@
   .schirm-bild::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .09) 45%, transparent 60%); background-size: 250% 100%; animation: glanz 7s ease-in-out infinite; }
   .schirm-bild { container-type: inline-size; }
+  .schirm-bild a.video-start img { filter: none; }
+  .schirm-bild .video-play { z-index: 2; }
+  .schirm-bild iframe { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; }
   .schirm-marken { position: absolute; right: 3.5%; bottom: 4%; z-index: 2; display: flex; align-items: center; gap: 2.2cqw; pointer-events: none; }
   .schirm-flaggen { position: absolute; left: 3.5%; bottom: 4%; z-index: 2; display: flex; gap: 1.2cqw; pointer-events: none; }
   .schirm-flaggen svg { display: block; height: 4cqw; width: auto; border-radius: 2px; outline: 1px solid rgba(255, 255, 255, .35); outline-offset: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
@@ -516,6 +521,7 @@
       <a class="knopf geist" href="download.html#mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>OpenEmu SoE-Edition für Mac</a>
       <a class="knopf geist" href="#anleitung">So spielst du</a>
     </div>
+    <p class="dl-zahl rein" style="--v:.26s" hidden></p>
     <p class="hinweis rein" style="--v:.28s"><b>Am Mac</b> brauchst du keine Patch-Datei: Die OpenEmu SoE-Edition lädt sie selbst. Nur der Patch – du brauchst deine eigene, legal erworbene deutsche ROM. Fan-Projekt, alle Bitcoins im Spiel sind Spielgeld. · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
     <div class="chips rein" style="--v:.32s">
       <span class="chip"><i>₿</i> Quest: Satoshis Wallet</span>
@@ -531,7 +537,7 @@
 
   <div class="schirm rein" style="--v:.2s">
     <div class="schirm-rahmen" id="schirm">
-      <div class="schirm-bild"><img src="img/titel_start.webp" alt="Souls of Evermore: der Junge im roten Umhang, sein Hund und Nina vor einem Schloss mit Wasserfällen, Flaggen für Deutsch und Englisch, zwei SNES-Controller für 1P und 2P, „Press Start“" width="1429" height="1101"></div>
+      <div class="schirm-bild"><a class="video-start poster" href="https://youtube.com/shorts/NdzJ5BAgPFo" data-yt="NdzJ5BAgPFo" target="_blank" rel="noopener" aria-label="Video abspielen: Souls of Evermore"><img src="img/titel_start.webp" alt="Souls of Evermore: der Junge im roten Umhang, sein Hund und Nina vor einem Schloss mit Wasserfällen, Flaggen für Deutsch und Englisch, zwei SNES-Controller für 1P und 2P, „Press Start“" width="1429" height="1101"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Souls of Evermore</span></a></div>
       <span class="schirm-led" aria-hidden="true"></span>
     </div>
     <div class="protokoll" aria-hidden="true">
@@ -1197,6 +1203,23 @@
     requestAnimationFrame(male);
   };
   male();
+})();
+</script>
+<script>
+// Download-Zahl live von GitHub (nur oeffentliche Daten, ohne Token); bei Fehler bleibt die Zeile unsichtbar
+(() => {
+  const ziele = document.querySelectorAll('.dl-zahl'); if (!ziele.length) return;
+  const link = document.querySelector('a.knopf[href*="/releases/download/v"]'); if (!link) return;
+  const tag = link.getAttribute('href').split('/releases/download/')[1].split('/')[0];
+  fetch('https://api.github.com/repos/NumDog/souls-of-evermore/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(liste => {
+      const bps = r => r.assets.filter(a => a.name.endsWith('.bps')).reduce((s, a) => s + a.download_count, 0);
+      const akt = liste.find(r => r.tag_name === tag); if (!akt) return;
+      const n = bps(akt), alle = liste.reduce((s, r) => s + bps(r), 0), f = x => x.toLocaleString('de-DE');
+      const text = tag.replace(/-beta$/, '') + ' · ' + f(n) + '× heruntergeladen' + (alle > n ? ' · alle Versionen ' + f(alle) + '×' : '');
+      ziele.forEach(z => { z.textContent = text; z.hidden = false; });
+    }).catch(() => {});
 })();
 </script>
 </body>
