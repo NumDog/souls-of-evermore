@@ -1209,13 +1209,19 @@
 <section id="cave" class="av-kapitel" data-v="1085">
   <h2><span class="nr">9</span>Souls Cave</h2>
   <div class="av-karte a-karte">
-    <p>Die Cave hat eine feste Stärke: Alle Gegner kämpfen mit ihren Original-Werten ×3 bis Untergeschoss 10, ab U11 kommen je Stockwerk +10 % dazu. Das gilt für Stärke <b>und</b> Belohnung (EP und Geld). Einstellen musst du nichts.</p>
-    <h4>Stärke je Untergeschoss</h4>
+    <p>Die Cave hat eine feste Stärke, einstellen musst du nichts. Alle Gegner starten mit ihren Original-Werten ×1,5 und werden ab U2 je Untergeschoss um 2 % stärker. Das gilt für KP, Angriff, Abwehr, Zauberstärke und Mag.-Abwehr (höchstens 60). Seelen-Bosse wachsen zusätzlich mit ihrer eigenen Stufe. Schwierigkeit und New Game+ ändern die Gegnerwerte in der Cave nicht.</p>
+    <h4>Gegnerstärke je Untergeschoss</h4>
     <table class="atab zahlen">
-      <thead><tr><th>Untergeschoss</th><th>U1–U10</th><th>U11</th><th>U20</th><th>U30</th><th>U50</th><th>U99</th></tr></thead>
-      <tbody><tr><td>Faktor</td><td>×3</td><td>×3,3</td><td>×6</td><td>×9</td><td>×15</td><td>×29,7</td></tr></tbody>
+      <thead><tr><th>Untergeschoss</th><th>U1</th><th>U10</th><th>U20</th><th>U30</th><th>U50</th><th>U99</th></tr></thead>
+      <tbody><tr><td>Faktor</td><td>×1,5</td><td>×1,77</td><td>×2,07</td><td>×2,37</td><td>×2,97</td><td>×4,44</td></tr></tbody>
     </table>
-    <p class="a-notiz">Formel ab U11: Faktor = 0,3 × Untergeschoss.</p>
+    <p class="a-notiz">Formel: Faktor = 1,5 × (1 + 2 % × (Untergeschoss − 1)).</p>
+    <h4>Belohnung (EP und Geld) je Untergeschoss</h4>
+    <table class="atab zahlen">
+      <thead><tr><th>Untergeschoss</th><th>U1</th><th>U10</th><th>U20</th><th>U30</th><th>U50</th><th>U99</th></tr></thead>
+      <tbody><tr><td>Faktor</td><td>×3</td><td>×3,81</td><td>×4,71</td><td>×5,61</td><td>×7,41</td><td>×11,82</td></tr></tbody>
+    </table>
+    <p class="a-notiz">Formel: Faktor = 3 × (1 + 3 % × (Untergeschoss − 1)). Geld: der größere Wert aus Geld der Gegnerart und halben EP, ×2, dann dieser Faktor, höchstens 65 535. New Game+ wirkt in der Cave nur hier: EP und Geld × (1 + NG+-Durchgang). Gilt ab v1105.</p>
   </div>
 </section>
 
