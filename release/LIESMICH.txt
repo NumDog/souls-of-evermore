@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1167)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1168)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1167-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1168-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,7 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1168: -. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1167: Arena bei Feuerauge (26 Wellen, gemischte Gegner, Belohnung je Welle); Gegenstand
   "New Game+" nach dem Endboss (nicht auf "Sehr leicht"), startet den Abspann, Titel zeigt "NEW GAME+";
   Abspann ohne alte Seelen-Geschichte, Titel-Haenger und Abspann-Absturz behoben; Cave-Gegner +5 % je
