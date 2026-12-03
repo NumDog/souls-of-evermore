@@ -117,6 +117,8 @@
   .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
   .dl-zahl { margin: 10px 0 0; font-size: .8rem; color: var(--dim); letter-spacing: .02em; }
   .dl-zahl[hidden] { display: none; }
+  .dl-emu { margin: 10px 0 0; font-size: .8rem; color: var(--dim); letter-spacing: .02em; }
+  .dl-emu[hidden] { display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--mut); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, .02); }
   .chip i { font-style: normal; color: var(--rot2); font-size: .9em; }
@@ -523,6 +525,7 @@
         <li>Seit v4 neues Cover im Patcher, seit v3 findet die Update-Prüfung immer das neueste Souls-of-Evermore-Release. <b>Hast du v2, lade bitte v7</b> – v2 meldet keine Updates mehr.</li>
       </ul>
       <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/OpenEmu-SoE-Edition-universal-v7-2026-11-30.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>OpenEmu SoE-Edition laden (Mac, 49 MB)</a></div>
+      <p class="dl-emu" hidden></p>
       <p class="mac-sha"><span>SHA-256 · OpenEmu-SoE-Edition-universal-v7-2026-11-30.dmg · 49 169 169 Byte</span><code>dc44ad594ceaf0e26b7c94f4826febc57e24d469c58be6110be1a4fecb4b70d5</code></p>
       <p class="leise klein">Inoffizielle, veränderte Ausgabe von OpenEmu – nicht vom OpenEmu-Team und von ihm weder unterstützt noch empfohlen. Signiert und von Apple notarisiert. Enthalten: OpenEmu (BSD-Lizenz), ein veränderter Snes9x-Kern (Snes9x-Lizenz: nur nicht-kommerziell, kostenlos weitergegeben), Bibliotheken unter LGPL 2.1, MIT, Apache 2.0 und GPL 2. Einzelheiten in den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/openemu-soe-2026-11-30/HINWEISE.txt">Lizenzhinweisen</a>.</p>
     </article>
@@ -595,6 +598,25 @@
       const n = bps(akt), alle = liste.reduce((s, r) => s + bps(r), 0), f = x => x.toLocaleString('de-DE');
       const text = tag.replace(/-beta$/, '') + ' · ' + f(n) + '× heruntergeladen' + (alle > n ? ' · alle Versionen ' + f(alle) + '×' : '');
       ziele.forEach(z => { z.textContent = text; z.hidden = false; });
+    }).catch(() => {});
+})();
+</script>
+<script>
+// Download-Zahl der OpenEmu SoE-Edition live von GitHub (alle .dmg aller openemu-soe-Releases); bei Fehler unsichtbar
+(() => {
+  const ziel = document.querySelector('.dl-emu'); if (!ziel) return;
+  const link = document.querySelector('a.knopf[href*="/releases/download/openemu-soe"]'); if (!link) return;
+  const tag = link.getAttribute('href').split('/releases/download/')[1].split('/')[0];
+  fetch('https://api.github.com/repos/NumDog/souls-of-evermore/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(liste => {
+      const dmg = r => r.assets.filter(a => a.name.endsWith('.dmg')).reduce((s, a) => s + a.download_count, 0);
+      const emu = liste.filter(r => r.tag_name.startsWith('openemu-soe'));
+      const akt = emu.find(r => r.tag_name === tag); if (!akt) return;
+      const n = dmg(akt), alle = emu.reduce((s, r) => s + dmg(r), 0), f = x => x.toLocaleString('de-DE');
+      const v = (link.getAttribute('href').match(/-(v\d+)-/) || [])[1];
+      ziel.textContent = (v ? v + ' · ' : '') + f(n) + '× heruntergeladen' + (alle > n ? ' · alle Versionen ' + f(alle) + '×' : '');
+      ziel.hidden = false;
     }).catch(() => {});
 })();
 </script>
