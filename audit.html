@@ -710,7 +710,7 @@
 
 <header class="av-kopf">
   <h1 class="av-titel">Audit</h1>
-  <p>Geprüft ist das <b>Release v1085</b> – Download und Prüfsummen gehören genau zu diesem Bau. Dazu kommen die Release-Audits v1060, v1033 und v1019, der Release-Audit v1011 und die Vorberichte zum Warp-Ring (v1006) und zu Gegnerwerten und Inflation (v990).</p>
+  <p>Geprüft ist das <b>Release v1167</b> – Download und Prüfsummen gehören genau zu diesem Bau. Dazu kommen die Release-Audits v1085, v1060, v1033 und v1019, der Release-Audit v1011 und die Vorberichte zum Warp-Ring (v1006) und zu Gegnerwerten und Inflation (v990).</p>
 </header>
 
 <section class="av-warum av-auf" aria-label="Warum ein Audit">
@@ -754,7 +754,8 @@
 
 
 <div class="av-versionen" id="av-versionen" role="group" aria-label="Version auswählen">
-  <button class="av-version" type="button" data-v="1085" aria-pressed="true">Version v1085</button>
+  <button class="av-version" type="button" data-v="1167" aria-pressed="true">Version v1167</button>
+  <button class="av-version" type="button" data-v="1085" aria-pressed="false">Version v1085</button>
   <button class="av-version" type="button" data-v="1060" aria-pressed="false">Version v1060</button>
   <button class="av-version" type="button" data-v="1033" aria-pressed="false">Version v1033</button>
   <button class="av-version" type="button" data-v="1019" aria-pressed="false">Version v1019</button>
@@ -764,12 +765,12 @@
 </div>
 
 <dl class="av-meta av-auf" id="av-meta">
-  <div><dt>Version</dt><dd>Souls of Evermore v1085 · Release</dd></div>
-  <div><dt>Stand</dt><dd>29.11.2026</dd></div>
+  <div><dt>Version</dt><dd>Souls of Evermore v1167 · Release</dd></div>
+  <div><dt>Stand</dt><dd>03.12.2026</dd></div>
   <div><dt>Grundlage</dt><dd>Secret of Evermore (dt.)</dd></div>
-  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1085 Beta</a></dd></div>
+  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1167 Beta</a></dd></div>
   <div><dt>Befunde</dt><dd>20 · 2 behoben · 18 offen</dd></div>
-  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">2d6a9685…4fdb</a></dd></div>
+  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">eac0c6be…f7a8</a></dd></div>
 </dl>
 
 <div class="av-tabs" role="tablist" aria-label="Bereiche">
@@ -786,6 +787,7 @@
       <details class="av-toc-klapp" open>
         <summary><span class="av-toc-titel">Inhalt</span><span class="av-toc-jetzt" aria-hidden="true"></span></summary>
         <ol>
+          <li><a href="#r1167"><span class="nr">1</span>Release-Audit v1167</a></li>
           <li><a href="#r1085"><span class="nr">1</span>Release-Audit v1085</a></li>
           <li><a href="#r1060"><span class="nr">2</span>Release-Audit v1060</a></li>
           <li><a href="#r1033"><span class="nr">3</span>Release-Audit v1033</a></li>
@@ -809,6 +811,27 @@
       </details>
     </nav>
     <div class="av-regeln">
+<section id="r1167" class="av-kapitel" data-v="1167">
+  <h2><span class="nr">1</span>Release-Audit v1167</h2>
+  <div class="av-karte a-karte">
+    <p class="av-klein">Release-Bau · 03.12.2026 · Delta-Prüfung gegen das Release v1122 · Byte-Vergleich und Prüflisten</p>
+    <p><b>Release-tauglich: ja.</b> Die Release-Prüfungen haben keine neuen Befunde ergeben; alle bisherigen Befunde gelten unverändert (siehe <a href="#befunde">Befunde</a>). <b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
+    <div class="av-btab-wrap"><table class="av-btab">
+      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td>Nachbau</td><td><span class="av-status behoben">bestanden</span> – ein zweiter, unabhängiger Release-Bau ist Byte für Byte gleich</td></tr>
+        <tr><td>Release-Inhalt</td><td><span class="av-status behoben">bestanden</span> – alle Release-Prüfungen des Projekts sauber</td></tr>
+        <tr><td>Nur fürs Entwickeln</td><td><span class="av-status behoben">bestanden</span> – kein Entwickler-Menü, keine Test-Warps, keine Test-Gegenstände, kein „Level 999“</td></tr>
+        <tr><td>Spielwerte</td><td><span class="av-status behoben">bestanden</span> – alle einstellbaren Spielwerte stehen auf ihren Standardwerten, keine Testwerte</td></tr>
+        <tr><td>Speicherbereiche</td><td><span class="av-status behoben">bestanden</span> – gegenüber v1122 ist kein belegter Bereich verloren gegangen</td></tr>
+        <tr><td>Patch → ROM</td><td>Der Patch auf die Original-ROM angewendet ergibt genau den geprüften Bau (ohne 512-Byte-Kopf: SHA-256 <code>94ca281d…8ae3</code>, CRC32 <code>61644B36</code>)</td></tr>
+        <tr><td>Neu gegenüber v1122</td><td>Arena bei Feuerauge mit gemischten Wellen und Belohnung; New Game+ als Gegenstand nach dem Endboss, Start über den Abspann; Titel-Hänger und Abspann-Absturz behoben; Souls Cave +5 % je Untergeschoss und mindestens 1 KP je Leiste; Knochenviper und starker Raptor als seltener Nachschub; Boss-Verbesserungen; Gold und Silber in Unzen; mehr Englisch; Spielwerte zentral einstellbar</td></tr>
+      </tbody>
+    </table></div>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Die Punkte sind im Release-Bau statisch geprüft (Byte-Vergleich, Prüflisten). Gespielt und gemessen wurde in den Entwicklungsbauten.</p>
+  </div>
+</section>
+
 <section id="r1085" class="av-kapitel" data-v="1085">
   <h2><span class="nr">1</span>Release-Audit v1085</h2>
   <div class="av-karte a-karte">
@@ -955,7 +978,7 @@
   </div>
 </section>
 
-<section id="befunde" class="av-kapitel" data-v="1085 1060 1033 1019 1011 990">
+<section id="befunde" class="av-kapitel" data-v="1167 1085 1060 1033 1019 1011 990">
   <h2><span class="nr">4</span>Befunde</h2>
   <div class="av-karte">
     <div class="av-zahlen">
@@ -1024,7 +1047,7 @@
   </div>
 </section>
 
-<section id="story" class="av-kapitel" data-v="1085">
+<section id="story" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">5</span>Story: Was ist neu?</h2>
   <div class="av-karte a-karte">
     <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto.</p>
@@ -1053,7 +1076,7 @@
   </div>
 </section>
 
-<section id="zeit" class="av-kapitel" data-v="1085">
+<section id="zeit" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">6</span>Zeit &amp; Inflation</h2>
   <div class="av-karte a-karte">
     <h3>Die Spieluhr</h3>
@@ -1095,7 +1118,7 @@
 </section>
 
 <!-- 2. Trading -->
-<section id="trading" class="av-kapitel" data-v="1085">
+<section id="trading" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">7</span>Trading an der Börse</h2>
   <div class="av-karte a-karte">
     <h3>Die Kurse</h3>
@@ -1176,7 +1199,7 @@
 </section>
 
 <!-- 3. Geld -->
-<section id="geld" class="av-kapitel" data-v="1085">
+<section id="geld" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">8</span>Geld</h2>
   <div class="a-zwei">
     <div class="av-karte a-karte">
@@ -1206,7 +1229,26 @@
 </section>
 
 <!-- 4. Souls Cave -->
-<section id="cave" class="av-kapitel" data-v="1085">
+<section id="cave" class="av-kapitel" data-v="1167">
+  <h2><span class="nr">9</span>Souls Cave</h2>
+  <div class="av-karte a-karte">
+    <p>Die Cave hat eine feste Stärke, einstellen musst du nichts. Alle Gegner starten mit ihren Original-Werten ×1,5 und werden ab U2 je Untergeschoss um 5 % (bezogen auf U1) stärker. Das gilt für KP, Angriff, Abwehr, Zauberstärke und Mag.-Abwehr. Jede KP-Leiste hat mindestens 1 KP. Seelen-Bosse wachsen zusätzlich mit ihrer eigenen Stufe. Schwierigkeit und New Game+ ändern die Gegnerwerte in der Cave nicht.</p>
+    <h4>Gegnerstärke je Untergeschoss</h4>
+    <table class="atab zahlen">
+      <thead><tr><th>Untergeschoss</th><th>U1</th><th>U10</th><th>U20</th><th>U30</th><th>U50</th><th>U99</th></tr></thead>
+      <tbody><tr><td>Faktor</td><td>×1,5</td><td>×2,18</td><td>×2,93</td><td>×3,68</td><td>×5,18</td><td>×8,85</td></tr></tbody>
+    </table>
+    <p class="a-notiz">Formel: Faktor = 1,5 × (1 + 5 % × (Untergeschoss − 1)).</p>
+    <h4>Belohnung (EP und Geld) je Untergeschoss</h4>
+    <table class="atab zahlen">
+      <thead><tr><th>Untergeschoss</th><th>U1</th><th>U10</th><th>U20</th><th>U30</th><th>U50</th><th>U99</th></tr></thead>
+      <tbody><tr><td>Faktor</td><td>×3</td><td>×3,81</td><td>×4,71</td><td>×5,61</td><td>×7,41</td><td>×11,82</td></tr></tbody>
+    </table>
+    <p class="a-notiz">Formel: Faktor = 3 × (1 + 3 % × (Untergeschoss − 1)). Geld: der größere Wert aus Geld der Gegnerart und halben EP, ×2, dann dieser Faktor, höchstens 65 535. New Game+ wirkt in der Cave nur hier: EP und Geld × (1 + NG+-Durchgang).</p>
+  </div>
+</section>
+
+<section id="cave-1085" class="av-kapitel" data-v="1085">
   <h2><span class="nr">9</span>Souls Cave</h2>
   <div class="av-karte a-karte">
     <p>Die Cave hat eine feste Stärke, einstellen musst du nichts. Alle Gegner starten mit ihren Original-Werten ×1,5 und werden ab U2 je Untergeschoss um 2 % stärker. Das gilt für KP, Angriff, Abwehr, Zauberstärke und Mag.-Abwehr (höchstens 60). Seelen-Bosse wachsen zusätzlich mit ihrer eigenen Stufe. Schwierigkeit und New Game+ ändern die Gegnerwerte in der Cave nicht.</p>
@@ -1226,7 +1268,7 @@
 </section>
 
 <!-- 5. Bosse & Gebiete -->
-<section id="bosse" class="av-kapitel" data-v="1085">
+<section id="bosse" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">10</span>Bosse &amp; Gebiete</h2>
   <div class="av-karte a-karte">
     <h3>Alle Bosse in der Souls Cave</h3>
@@ -1280,7 +1322,7 @@
 </section>
 
 <!-- 6. Magie -->
-<section id="magie" class="av-kapitel" data-v="1085">
+<section id="magie" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">11</span>Magie</h2>
   <div class="av-karte a-karte">
     <table class="atab">
@@ -1293,7 +1335,7 @@
 </section>
 
 <!-- 7. Seed -->
-<section id="seed" class="av-kapitel" data-v="1085">
+<section id="seed" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">12</span>Seed würfeln</h2>
   <div class="av-karte a-karte">
     <p>Deine Randomia-Welt kann aus einer Welt-Seed entstehen, die du selbst würfelst – mit echtem Zufall aus dem Timing deiner Tastendrücke. Im Spiel steht dabei groß: <b>„NIE ECHTE WALLET-SEED NUTZEN!“</b> So entsteht die Seed, Schritt für Schritt:</p>
@@ -1507,7 +1549,7 @@ nullen: LDX #0
   </div>
 </section>
 
-<section id="welt" class="av-kapitel" data-v="1085">
+<section id="welt" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">13</span>Welt-Seed: echter Zufall, unendliche Welten</h2>
   <div class="a-zwei">
     <div class="av-karte a-karte">
@@ -1547,10 +1589,10 @@ nullen: LDX #0
   </div>
 </section>
 
-<section id="pruefsummen" class="av-kapitel" data-v="1085">
+<section id="pruefsummen" class="av-kapitel" data-v="1167 1085">
   <h2><span class="nr">14</span>Prüfsummen</h2>
   <div class="av-karte a-karte">
-    <p>Die Prüfsummen für das Release v1085 stehen unter <a href="#dateien">Dateien &amp; Prüfsummen</a>. Unter <a href="#pruefen">Datei prüfen</a> findest du die Anleitung zum Vergleichen.</p>
+    <p>Die Prüfsummen für das Release v1167 stehen unter <a href="#dateien">Dateien &amp; Prüfsummen</a>. Unter <a href="#pruefen">Datei prüfen</a> findest du die Anleitung zum Vergleichen.</p>
   </div>
 </section>
 
@@ -1638,24 +1680,23 @@ nullen: LDX #0
   <div class="av-karten">
     <div class="av-karte">
       <span class="av-label">Download</span>
-      <h3>Patch · v1085 Beta</h3>
-      <p>Souls-of-Evermore-v1085-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
+      <h3>Patch · v1167 Beta</h3>
+      <p>Souls-of-Evermore-v1167-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
       <a class="av-knopf" href="download.html">Aktuelle Version herunterladen</a>
-      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">2d6a9685f62a754f4f1b9d9d26b7ef4d5678853a3ca1297d8f4c26892bff4fdb</div></div>
-      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">91722c42ce59a9b0eb287f9e5d1f158b</div></div>
+      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">eac0c6be63e0468463093ff11ed942ecc287eaa4f1ac4638bc6f04b9f740f7a8</div></div>
+      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">a57fec89419cf01758dbd95eeb5e10a5</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Zum Vergleich</span>
-      <h3>Gepatchte ROM · v1085</h3>
-      <p>Nach dem Patchen kannst du auch die fertige ROM prüfen. Es ist genau der Bau, den das Release-Audit geprüft hat. Hat deine ROM einen 512-Byte-Kopierkopf, gilt der zweite Wert.</p>
-      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">cc97317e56481020280e50c1cc8dd8625a605ae98ba3b9c0071d4732e014f8c0</div></div>
-      <div class="av-hash" data-art="SHA-256 · mit 512-Byte-Kopf"><div class="av-mono">6c6f9647ba747367107bb563f148f0a5abb44b01cf7aea47b0c3d369b3e48729</div></div>
+      <h3>Gepatchte ROM · v1167</h3>
+      <p>Nach dem Patchen kannst du auch die fertige ROM prüfen. Es ist genau der Bau, den das Release-Audit geprüft hat. Hat deine ROM einen 512-Byte-Kopierkopf, lass ihn vor dem Prüfen weg.</p>
+      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">94ca281d3b73c91b21dd8b3ab22b9b16c41d255c4af344681e979c3b7b028ae3</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Bericht</span>
-      <h3>Release-Audit v1085</h3>
+      <h3>Release-Audit v1167</h3>
       <p>Der Prüfbericht zum Release, dazu alle Befunde mit Schwere und Status.</p>
-      <a class="av-knopf" href="#r1085">Zum Bericht</a>
+      <a class="av-knopf" href="#r1167">Zum Bericht</a>
     </div>
     <div class="av-karte">
       <span class="av-label">Aktuell</span>
@@ -1672,15 +1713,15 @@ nullen: LDX #0
     <span class="av-label">Selbst prüfen</span>
     <h3>Patch per SHA-256 prüfen</h3>
     <p>Ein SHA-256 ist der <b>Fingerabdruck</b> einer Datei: Ändert sich auch nur ein Byte, ändert sich der ganze Fingerabdruck. Stimmt er bei deiner heruntergeladenen Datei mit diesem Wert überein, hast du genau den veröffentlichten Patch.</p>
-    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1085</span><code class="av-mono">2d6a9685f62a754f4f1b9d9d26b7ef4d5678853a3ca1297d8f4c26892bff4fdb</code></div>
+    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1167</span><code class="av-mono">eac0c6be63e0468463093ff11ed942ecc287eaa4f1ac4638bc6f04b9f740f7a8</code></div>
     <h4>So prüfst du selbst</h4>
     <ol class="av-schritte">
       <li>Patch herunterladen – er liegt meist im Ordner „Downloads“.</li>
       <li>Terminal (macOS/Linux) oder PowerShell (Windows) öffnen und eintippen:
         <span class="av-befehl-os">macOS / Linux</span>
-        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1085-beta.bps</code>
+        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1167-beta.bps</code>
         <span class="av-befehl-os">Windows PowerShell</span>
-        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1085-beta.bps -Algorithm SHA256</code>
+        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1167-beta.bps -Algorithm SHA256</code>
       </li>
       <li>Das Ergebnis mit dem Wert oben vergleichen. Stimmen beide Zeichen für Zeichen überein, ist die Datei echt und unverändert.</li>
     </ol>
@@ -1733,17 +1774,20 @@ nullen: LDX #0
   }));
   /* Versionen wie bei NameWallet: ein Klick zeigt nur den Bericht dieser Version */
   const VERS = {
-    '1085': [['Version', 'Souls of Evermore v1085 · Release'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', '<a href="#dateien">v1085 Beta</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
-             ['SHA-256', '<a class="av-mono" href="#pruefen">2d6a9685…4fdb</a>']],
+    '1167': [['Version', 'Souls of Evermore v1167 · Release'], ['Stand', '03.12.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', '<a href="#dateien">v1167 Beta</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['SHA-256', '<a class="av-mono" href="#pruefen">eac0c6be…f7a8</a>']],
+    '1085': [['Version', 'v1085 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['SHA-256', '2d6a9685…4fdb']],
     '1060': [['Version', 'v1060 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1085</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
              ['SHA-256', '510c4dd0…5af4']],
     '1033': [['Version', 'v1033 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1085</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
              ['SHA-256', '60ec9233…f784']],
     '1019': [['Version', 'v1019 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1085</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
              ['SHA-256', '55c1976a…21cd']],
     '1011': [['Version', 'v1011 · Release-Bau, nie veröffentlicht'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
              ['Öffentlicher Patch', 'keiner – ersetzt durch <a href="#dateien">v1019</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
@@ -1753,7 +1797,7 @@ nullen: LDX #0
     '990':  [['Version', 'v990 · Entwicklungsbau'], ['Stand', '29.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
              ['Öffentlicher Patch', 'keiner – nachgeprüft in v1011, v1019, v1033, v1060 und <a href="#dateien">v1085</a>'], ['Befunde', '18 · 2 behoben (v992) · 16 offen'], ['SHA-256', '–']]
   };
-  let VERSION = '1085';
+  let VERSION = '1167';
   const vKnoepfe = [...document.querySelectorAll('#av-versionen .av-version')];
   const kapitel = [...document.querySelectorAll('#av-panel-bericht .av-kapitel[data-v]')];
   const tocOl = document.querySelector('#av-panel-bericht .av-toc ol');
@@ -1834,7 +1878,7 @@ nullen: LDX #0
     auf.forEach(x => io.observe(x));
   } else auf.forEach(x => x.classList.add('da'));
 
-  waehle('1085'); ausHash(); markieren();
+  waehle(VERSION); ausHash(); markieren();
 })();
 </script>
 </body>
