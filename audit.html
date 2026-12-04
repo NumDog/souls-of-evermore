@@ -371,7 +371,8 @@
       background: #0b0b0d; border-bottom: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, .7);
       padding: 8px 16px 16px; display: none; }
     .kopf.offen .nav { display: flex; }
-    .nav a, .nav a.weg { display: block; padding: 13px 4px; font-size: 1rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .nav a, .nav a.weg { display: block; padding: 9px 4px; font-size: .9rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .nav a.n-audit { order: -2; } .nav a.n-hilfe { order: -1; } .nav a.n-mehr { order: 9; border-bottom: 0; }
     .nav a.aktiv::after { display: none; }
     .kopf-in > .knopf { display: none; }
     .held { grid-template-columns: 1fr; padding-top: 40px; }
@@ -701,7 +702,7 @@
       <a href="index.html#anleitung">So spielst du</a>
       <a href="index.html#faq">FAQ</a>
       <a href="iphone.html">iPhone-App</a>
-      <a href="audit.html" class="aktiv" aria-current="page">Audit</a>
+      <a href="audit.html" class="n-audit aktiv" aria-current="page">Audit</a>
     </nav>
     <a class="knopf klein" href="https://github.com/NumDog/souls-of-evermore/releases/latest">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
