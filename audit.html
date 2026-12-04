@@ -546,9 +546,11 @@
   .av-status.offen { color: #fca605; }
   .av-status.behoben { color: #39ff14; }
   .av-status.zurueck { color: var(--av-dim); }
+  .av-status.gewollt { color: #8fb8ff; }
   .av-legende { display: flex; flex-wrap: wrap; gap: calc(.5 * var(--u)) calc(.9 * var(--u)); align-items: center; margin: 0 0 calc(1 * var(--u)); color: var(--av-dim); font-size: .9em; }
   html[data-design="hell"] .av-stufe.niedrig { color: #8a6d00; }
   html[data-design="hell"] .av-status.behoben { color: #1c8a0a; }
+  html[data-design="hell"] .av-status.gewollt { color: #2a5bb8; }
 
   .av-karten { display: grid; gap: calc(1 * var(--u)); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
   .av-karte { background: var(--av-panel); border: 1px solid var(--av-kante); border-radius: 6px; padding: calc(1.2 * var(--u));
@@ -770,7 +772,7 @@
   <div><dt>Stand</dt><dd>03.12.2026</dd></div>
   <div><dt>Grundlage</dt><dd>Secret of Evermore (dt.)</dd></div>
   <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1167 Beta</a></dd></div>
-  <div><dt>Befunde</dt><dd>20 · 2 behoben · 18 offen</dd></div>
+  <div><dt>Befunde</dt><dd>20 · 3 erledigt · 2 gewollt · 15 offen</dd></div>
   <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">eac0c6be…f7a8</a></dd></div>
 </dl>
 
@@ -983,36 +985,45 @@
   <h2><span class="nr">4</span>Befunde</h2>
   <div class="av-karte">
     <div class="av-zahlen">
-      <div><b>20</b><span>Befunde</span></div>
+      <div><b>29</b><span>Befunde</span></div>
       <div class="z-hoch"><b>2</b><span>hoch</span></div>
-      <div class="z-mittel"><b>4</b><span>mittel</span></div>
-      <div class="z-niedrig"><b>4</b><span>niedrig</span></div>
-      <div class="z-info"><b>10</b><span>Hinweise</span></div>
+      <div class="z-mittel"><b>5</b><span>mittel</span></div>
+      <div class="z-niedrig"><b>5</b><span>niedrig</span></div>
+      <div class="z-info"><b>17</b><span>Hinweise</span></div>
     </div>
-    <p class="av-klein">Befunde aus beiden Berichten: S- und H-Befunde aus dem Bericht zu v990, R-Befunde aus dem Release-Audit v1011 (in v1019 unverändert). S-01 und S-02 sind seit <b>v992</b> <span class="av-status behoben">behoben</span> und im Release nachgemessen, die übrigen 18 sind <span class="av-status offen">offen</span>.</p>
+    <p class="av-klein">Nachprüfung am <b>04.12.2026</b> gegen v1185, jeder Befund neu belegt (Code, ROM-Bytes, Messung im Emulator). Von den 20 alten Befunden sind 6 <span class="av-status behoben">behoben</span>, 2 <span class="av-status behoben">hinfällig</span> (der Code dazu ist umgebaut), 3 <span class="av-status gewollt">gewollt</span>, 5 teilweise behoben und 4 <span class="av-status offen">offen</span>. Neu sind 9 Befunde (N-01 bis N-09): 1 mittel, 1 niedrig, 7 Hinweise. Kein Befund führt zu einem Absturz oder Hänger.</p>
     <div class="av-btab-wrap"><table class="av-btab av-befunde">
       <thead><tr><th>Nr.</th><th>Befund</th><th>Schwere</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td>S-01</td><td>Inflation und Asket benutzen denselben Speicherbereich: Der Rückweg nach dem Asket-Kampf geht verloren, und die Inflation kann ohne besiegten Boss gebremst werden.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
-        <tr><td>S-02</td><td>Preisabfrage auf dem Nobilia-Markt und dem Gold-Markt bringt den Stapel durcheinander → Absturz (seit v970).</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
-        <tr><td>S-03</td><td>Cave „Original“: Seelen- und Asket-Bosse wachsen mit der Stufe nur in Abwehr, EP und Geld – nicht in KP und Angriff.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-04</td><td>Cave „Level-Kurve“: Die Abwehr der Seelen-Bosse wird doppelt hochgerechnet (+8: ×25 statt ×5).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-05</td><td>Cave „Original“: New Game+ und Schwierigkeit wirken nicht auf die Gegnerwerte, anders als beschrieben.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-06</td><td>Bei hohen +N-Stufen werden Gegner gegen ungeladene Schläge und Zauber praktisch unverwundbar (ab etwa +25).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-07</td><td>New Game+ zählt bei Raptoren, goldenem Vulgor und Rache-Raptoren doppelt (in der Stufe und als Faktor).</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-08</td><td>Cave-Geld folgt nicht der Formel: Es wird aus max(Geld, EP/2) × 2 berechnet statt aus dem Originalwert.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-09</td><td>Die Inflation zählt auch Seelen- und Asket-Kämpfe in der Cave als besiegte Boss-Art.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>R-01</td><td>Release-Audit: Die Cursor-Begrenzung im Warp-Ring fehlt wieder – „Benutzen“ kann einen alten Eintrag hinter dem Listenende nehmen (seit v722).</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>R-02</td><td>Release-Audit: Die Gültigkeitskennung des Preisstands ist nur 2 Bit lang – nur bei fremden oder beschädigten Speicherdateien ein Risiko.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-01</td><td>Die Schwierigkeit wirkt nur auf KP und Angriff, nicht auf die Abwehr.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-02</td><td>„Leicht“ kann sehr kleine Werte (2–3) auf 0 runden – betrifft nur Hilfsobjekte.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-03</td><td>Deckel und Überläufe: Einige Werte werden vor NG+ gedeckelt; sehr hohe Raptor-KP werden abgeschnitten; das Raptor-Endgeld liegt über dem beschriebenen Höchstwert; das Vulgor-Endgeld kann den Kontostand ab 16,7 Mio. überlaufen lassen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-04</td><td>Die Gegnerleiste zeigt einen alten Belohnungswert, wenn sich Stufe oder NG+ im selben Raum ändern.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-05</td><td>Rundung der Inflationsrate: bei 19 besiegten Boss-Arten etwas zu niedrig (−9 %), ohne Bremse 10,04 % statt 10 % pro Jahr.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-06</td><td>Die Spieluhr läuft nur im Spielfeld; in Menüs steht sie.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-07</td><td>Speichern in der Cave sichert keinen eigenen Preisstand – nach Tod oder Laden kann der Preisstand dadurch sinken.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-08</td><td>Teile der internen Dokumentation und Code-Kommentare beschreiben noch alte Fassungen (Cave-Formel, Inflation).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-09</td><td>Die Zwischenbauten v987 und v988 hatten denselben Speicherfehler wie S-01. Sie wurden nicht veröffentlicht.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>S-01</td><td>Inflation und Asket benutzen denselben Speicherbereich: Der Rückweg nach dem Asket-Kampf geht verloren. Nachgemessen: Die Asket-Stelle bleibt über 6 200 Bilder erhalten.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
+        <tr><td>S-02</td><td>Preisabfrage auf dem Nobilia-Markt und dem Gold-Markt bringt den Stapel durcheinander → Absturz. Nachgemessen auf 5 Karten: richtiger Preis, Stapel stimmt.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
+        <tr><td>S-03</td><td>Cave: Seelen- und Asket-Bosse wachsen mit der Stufe jetzt in KP, Angriff und Abwehr. Nur der Abzug vom Zauberschaden wächst noch nicht mit (siehe N-01).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">teilweise · v1087</span></td></tr>
+        <tr><td>S-04</td><td>Cave „Level-Kurve“: Abwehr der Seelen-Bosse doppelt hochgerechnet. Die Level-Kurve gibt es im Spiel nicht mehr, die Cave rechnet immer „Original“.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status behoben">hinfällig · v1087</span></td></tr>
+        <tr><td>S-05</td><td>Im Cave wirken NG+ und Schwierigkeit bewusst nicht auf die Gegnerwerte; NG+ erhöht dort nur die Belohnung.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>S-06</td><td>Bei hohen +N-Stufen werden Gegner gegen ungeladene Schläge und Zauber praktisch unverwundbar (Raptor +30: Abwehr 19 463, ab etwa +27).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>S-07</td><td>New Game+ zählte bei Raptoren, goldenem Vulgor und Rache-Raptoren doppelt. Bei der Belohnung behoben; bei den KP der Raptoren zählt NG+ weiter in Stufe und Faktor.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">teilweise · v1087</span></td></tr>
+        <tr><td>S-08</td><td>Cave-Geld wird bewusst aus max(Geld, EP/2) × 2 berechnet statt aus dem Originalwert.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>S-09</td><td>Die Inflation zählt auch Seelen- und Asket-Kämpfe in der Cave als besiegte Boss-Art (mit BTC-Belohnung). Ein Schalter ist vorbereitet, die Entscheidung steht aus.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>R-01</td><td>Die Cursor-Begrenzung im Warp-Ring fehlte – „Benutzen“ konnte einen alten Eintrag hinter dem Listenende nehmen. Steht wieder im Spiel.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status behoben">behoben · v1086</span></td></tr>
+        <tr><td>R-02</td><td>Die Gültigkeitskennung des Preisstands war nur 2 Bit lang. Für den laufenden Wert behoben; der im Spielstand-Platz gespeicherte Preisstand wird beim Laden noch mit 2 Bit geprüft – nur bei fremden oder beschädigten Speicherdateien ein Risiko.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise · 01.12.</span></td></tr>
+        <tr><td>H-01</td><td>Die Schwierigkeit wirkt nur auf KP und Angriff, nicht auf die Abwehr.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>H-02</td><td>„Leicht“ konnte sehr kleine Werte (2–3) auf 0 runden. Jetzt mindestens 1.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · v1087</span></td></tr>
+        <tr><td>H-03</td><td>Deckel und Überläufe: Einige Werte werden vor NG+ gedeckelt; Raptor-KP höchstens 4 Leisten; das Raptor-Endgeld liegt über dem beschriebenen Höchstwert; die Gold-Vulgor-Belohnung wird ohne Deckel auf den Kontostand addiert (gemessen: über 16,7 Mio. springt er um).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>H-04</td><td>Die Gegnerleiste zeigte einen alten Belohnungswert, wenn sich Stufe oder NG+ im selben Raum änderten.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · v1088</span></td></tr>
+        <tr><td>H-05</td><td>Rundung der Inflationsrate. Jetzt höchstens 0,4 % Abweichung (vorher bis −9 %).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · 01.12.</span></td></tr>
+        <tr><td>H-06</td><td>Die Inflations-Uhr läuft nur im Spielfeld; in Menüs steht sie.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>H-07</td><td>Speichern in der Cave sichert den Preisstand jetzt mit. Offen bleibt: Laden setzt den Preisstand auf den Wert des Speicherplatzes zurück.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise</span></td></tr>
+        <tr><td>H-08</td><td>Teile der internen Dokumentation und Code-Kommentare beschreiben noch alte Fassungen (Cave-Formel, Inflation). Teilweise nachgezogen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise</span></td></tr>
+        <tr><td>H-09</td><td>Die Zwischenbauten v987 und v988 hatten denselben Speicherfehler wie S-01. Sie wurden nie veröffentlicht und sind gelöscht.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">hinfällig</span></td></tr>
+        <tr><td>N-01</td><td>Neu: In der Cave wird der Abzug vom Zauberschaden noch nach der alten Formel berechnet (Untergeschoss 99: rund ×30 statt ×9 wie die übrigen Werte). Der einstellbare Spielwert dafür wirkt dadurch nicht.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-02</td><td>Neu: Zwei Merker im Spielstand-Speicher überlappen, wenn der Rache-Kampf fünf Raptoren erzeugt. Heute ohne Folgen.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-03</td><td>Neu: Ein Preisstand über dem Höchstwert (nur aus fremden oder beschädigten Speicherdateien) wird nicht gedeckelt, der Preisfaktor springt dann um.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-04</td><td>Neu: Das Disassembler-Werkzeug des Projekts zeigt die erweiterten ROM-Bänke an der falschen Stelle an. Betrifft nur Prüfungen, nicht das Spiel.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-05</td><td>Neu: Die Vorab-Prüfung „kein Bereich verloren“ deckt nur die erweiterten Bänke ab. Eine Seiten-Prüfung über die ganze ROM (v1166 → v1185) fand nichts Verlorenes.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-06</td><td>Neu: Die internen Speichertabellen sind an einigen Stellen unvollständig oder veraltet.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-07</td><td>Neu: Ein Kommentar im Quellcode sieht aus wie der bekannte Kommentar-Fehler, betrifft aber nur toten Code.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-08</td><td>Neu: Ein Rücksprung-Trick in Ninas Trefferwurf ist nicht durch eine Bau-Prüfung abgesichert. Heute korrekt.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-09</td><td>Neu: Das Bau-Skript hängt davon ab, welches Python auf dem Rechner zuerst gefunden wird.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
       </tbody>
     </table></div>
     <h3 class="av-zwischen">Die beiden hohen Befunde im Detail</h3>
@@ -1624,10 +1635,9 @@ nullen: LDX #0
     <ul class="av-liste">
       <li><b>R-01</b> · Cursor-Begrenzung im Warp-Ring (niedrig)</li>
       <li><b>S-03 / S-04</b> · Seelen- und Asket-Bosse in der Cave: Wachstum und doppelte Abwehr (mittel)</li>
-      <li><b>S-05</b> · Cave „Original“ ohne NG+ und Schwierigkeit (mittel)</li>
       <li><b>S-06</b> · Hohe +N-Stufen praktisch unverwundbar (mittel)</li>
-      <li><b>S-07 bis S-09</b> · NG+ doppelt, Cave-Geld, Inflation zählt Cave-Kämpfe (niedrig)</li>
-      <li><b>R-02, H-01 bis H-09</b> · Hinweise</li>
+      <li><b>S-07 und S-09</b> · NG+ doppelt, Inflation zählt Cave-Kämpfe (niedrig)</li>
+      <li><b>R-02, H-01 bis H-08</b> · Hinweise</li>
     </ul>
   </div>
   <h3 class="av-zwischen">Roadmap</h3>
@@ -1776,10 +1786,10 @@ nullen: LDX #0
   /* Versionen wie bei NameWallet: ein Klick zeigt nur den Bericht dieser Version */
   const VERS = {
     '1167': [['Version', 'Souls of Evermore v1167 · Release'], ['Stand', '03.12.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', '<a href="#dateien">v1167 Beta</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['Öffentlicher Patch', '<a href="#dateien">v1167 Beta</a>'], ['Befunde', '20 · 3 erledigt · 2 gewollt · 15 offen'],
              ['SHA-256', '<a class="av-mono" href="#pruefen">eac0c6be…f7a8</a>']],
     '1085': [['Version', 'v1085 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
+             ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 3 erledigt · 2 gewollt · 15 offen'],
              ['SHA-256', '2d6a9685…4fdb']],
     '1060': [['Version', 'v1060 · Release (Vorgänger)'], ['Stand', '30.11.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
              ['Öffentlicher Patch', 'ersetzt durch <a href="#dateien">v1167</a>'], ['Befunde', '20 · 2 behoben · 18 offen'],
