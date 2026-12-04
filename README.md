@@ -36,7 +36,7 @@ Die ausführliche Liste steht in [`release/LIESMICH.txt`](release/LIESMICH.txt).
 
 **Eine ROM ist nicht enthalten.** Du brauchst deine eigene, legal erstellte Kopie der deutschen Version.
 
-**Am Mac:** Nur die [OpenEmu SoE-Edition](https://numdog.github.io/souls-of-evermore/download.html#mac) laden und die deutsche Original-ROM in den Reiter „Patcher“ ziehen. OpenEmu holt den Patch selbst – du brauchst keine Patch-Datei.
+**Am Mac:** Nur [EmuBox](https://numdog.github.io/souls-of-evermore/download.html#mac) laden und die deutsche Original-ROM in den Reiter „Patcher“ ziehen. EmuBox holt den Patch selbst – du brauchst keine Patch-Datei.
 
 **Windows / Linux / andere Emulatoren:**
 
