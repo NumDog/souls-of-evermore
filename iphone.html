@@ -467,16 +467,27 @@
   .ip-held .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
   .ip-held .hinweis { margin-top: 14px; }
   .ip-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
-  .ip-paar img:last-child { transform: translateY(28px); }
   .ip-bild { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(229,9,20,.12)); }
   .ip-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
   .ip-chips li { font: 600 .74rem/1 var(--mono); letter-spacing: .08em; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line2); color: var(--mut); }
   .ip-seite .gross { max-width: 1120px; margin: 0 auto; }
   .ip-seite .gross .karte { grid-template-columns: 1.15fr .85fr; }
-  .ip-seite .gross .karte:nth-child(even) { grid-template-columns: .85fr 1.15fr; }
   .ip-seite .bildfeld { border: 0; background: none; box-shadow: none; overflow: visible; max-width: 300px; justify-self: center; }
   .ip-seite .bildfeld.quer { max-width: 560px; }
   .ip-seite .karte:hover .bildfeld img { transform: none; }
+  .ip-seite .klickbild img, .leinwand img { border: 0; border-radius: 0; image-rendering: auto; background: none; }
+  /* echtes 3D-iPhone: Screenshot vorne, dahinter Schichten in Gehaeuse-Form (per Skript) */
+  .ip-paar, .ip-seite .bildfeld { perspective: 1600px; }
+  .ip-paar .ip-bild, .ip-seite .klickbild img { filter: none; }
+  .ip-geraet { position: relative; display: block; transform-style: preserve-3d; transition: transform .8s var(--ease); transform: rotateY(var(--dreh, 24deg)) rotateX(4deg); }
+  .ip-geraet > img { position: relative; display: block; width: 100%; height: auto; transform: translateZ(0); }
+  .ip-geraet .ip-schicht { position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: var(--form) center / 100% 100% no-repeat; mask: var(--form) center / 100% 100% no-repeat; }
+  .ip-geraet .ip-knopf { position: absolute; left: 0; transform-origin: left center; border-radius: 2px; background: linear-gradient(90deg, #2c2c31, #18181b); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); pointer-events: none; }
+  .ip-paar .ip-geraet:last-child { top: 28px; }
+  .ip-seite .klickbild.quer .ip-geraet { --dreh: 18deg; }
+  .ip-paar:hover .ip-geraet, .ip-seite .karte:hover .ip-geraet, .ip-seite .klickbild:focus-visible .ip-geraet { --dreh: 12deg; }
+  @media (prefers-reduced-motion: reduce) { .ip-geraet { transition: none; } }
   .ip-seite .gross ul.punkte { margin-top: 16px; }
   .ip-schritte { max-width: 880px; margin: 80px auto 0; }
   .ip-schritte ol { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -543,8 +554,8 @@
       </div>
     </div>
     <div class="ip-paar rein" style="--v:.2s">
-      <img class="ip-bild" src="img/emudox_bibliothek.webp" alt="Bibliothek in EmuDox mit Souls of Evermore" width="776" height="1527">
-      <img class="ip-bild" src="img/emudox_souls-titel.webp" alt="Titelbild von Souls of Evermore mit Touch-Tasten" width="776" height="1527">
+      <img class="ip-bild" src="img/emudox_bibliothek.webp?v=3" alt="Bibliothek in EmuDox mit Souls of Evermore" width="674" height="1425">
+      <img class="ip-bild" src="img/emudox_souls-titel.webp?v=3" alt="Titelbild von Souls of Evermore mit Touch-Tasten" width="674" height="1425">
     </div>
   </div>
 
@@ -560,7 +571,7 @@
         <p>Du fügst deine eigene Original-ROM von <i>Secret of Evermore</i> hinzu. EmuDox erkennt sie und fragt: <b>„Souls of Evermore patchen?“</b></p>
         <ul class="punkte"><li>Den Patch holt die App selbst aus dem öffentlichen GitHub-Release und prüft ihn per SHA-256</li><li>Gibt es eine neue Version, zeigt EmuDox das an</li><li>Allgemeiner Patcher für andere Spiele: Spiel wählen, dann Patch (BPS, IPS oder UPS)</li></ul>
       </div>
-      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher in EmuDox mit der Zeile Souls of Evermore"><img src="img/emudox_patcher.webp" alt="Patcher in EmuDox mit der Zeile Souls of Evermore" loading="lazy"><figcaption hidden>Patcher in EmuDox mit der Zeile Souls of Evermore</figcaption></figure>
+      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher in EmuDox mit der Zeile Souls of Evermore"><img src="img/emudox_patcher.webp?v=3" alt="Patcher in EmuDox mit der Zeile Souls of Evermore" loading="lazy"><figcaption hidden>Patcher in EmuDox mit der Zeile Souls of Evermore</figcaption></figure>
     </article>
     <article class="karte leucht rein">
       <div>
@@ -569,7 +580,7 @@
         <p>Souls of Evermore läuft im Hochformat mit Touch-Tasten unter dem Bild oder quer über den ganzen Bildschirm.</p>
         <ul class="punkte"><li>Touch-Tasten frei verschieben und in der Größe ändern</li><li>Stick oder Steuerkreuz, dazu ein Hold-Knopf</li><li>Vorspulen bis 10×, Übertaktung gegen Ruckler</li></ul>
       </div>
-      <figure class="bildfeld quer klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Souls of Evermore quer auf dem iPhone"><img src="img/emudox_souls-quer.webp" alt="Souls of Evermore quer auf dem iPhone" loading="lazy"><figcaption hidden>Souls of Evermore quer auf dem iPhone</figcaption></figure>
+      <figure class="bildfeld quer klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Souls of Evermore quer auf dem iPhone"><img src="img/emudox_souls-quer.webp?v=3" alt="Souls of Evermore quer auf dem iPhone" loading="lazy"><figcaption hidden>Souls of Evermore quer auf dem iPhone</figcaption></figure>
     </article>
     <article class="karte leucht rein">
       <div>
@@ -578,7 +589,7 @@
         <p>Spiel mit dem Finger oder schließ einen Controller an: PlayStation, Xbox oder MFi.</p>
         <ul class="punkte"><li>Controller verbinden und gleich testen</li><li>Vorspul-Tempo von 1,1× bis 10×</li><li>App auf Wunsch mit Face ID sperren</li></ul>
       </div>
-      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Einstellungen von EmuDox"><img src="img/emudox_einstellungen.webp" alt="Einstellungen von EmuDox" loading="lazy"><figcaption hidden>Einstellungen von EmuDox</figcaption></figure>
+      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Einstellungen von EmuDox"><img src="img/emudox_einstellungen.webp?v=3" alt="Einstellungen von EmuDox" loading="lazy"><figcaption hidden>Einstellungen von EmuDox</figcaption></figure>
     </article>
     <article class="karte leucht rein">
       <div>
@@ -587,7 +598,7 @@
         <p>Zwei Geräte im selben WLAN, ein Spiel: Wer eröffnet, ist Spieler 1, wer beitritt, Spieler 2. Dein eigener Spielstand bleibt dabei unberührt.</p>
         <ul class="punkte"><li>Spielstände über iCloud zwischen deinen Geräten abgleichen</li><li>Sprache im Spiel: Deutsch oder English</li></ul>
       </div>
-      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Zu zweit im WLAN in EmuDox"><img src="img/emudox_zu-zweit.webp" alt="Zu zweit im WLAN in EmuDox" loading="lazy"><figcaption hidden>Zu zweit im WLAN in EmuDox</figcaption></figure>
+      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Zu zweit im WLAN in EmuDox"><img src="img/emudox_zu-zweit.webp?v=3" alt="Zu zweit im WLAN in EmuDox" loading="lazy"><figcaption hidden>Zu zweit im WLAN in EmuDox</figcaption></figure>
     </article>
   </div>
 
@@ -629,6 +640,37 @@
   document.querySelectorAll('figure.klickbild').forEach(f => { f.addEventListener('click', () => gross(f)); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gross(f); } }); });
   const zu = () => lw.classList.remove('auf');
   lw.addEventListener('click', zu); addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
+})();
+</script>
+<script>
+/* Aus jedem iPhone-Screenshot ein Gehaeuse mit echter Dicke bauen */
+(() => {
+  const DICKE = 0.105, N = 32;   // iPhone: ca. 8 mm dick bei 72 mm Breite
+  const geraete = [];
+  document.querySelectorAll('.ip-paar .ip-bild, .ip-seite .klickbild img').forEach(img => {
+    const g = document.createElement('span'); g.className = 'ip-geraet';
+    img.replaceWith(g); g.appendChild(img);
+    g.style.setProperty('--form', `url("${img.getAttribute('src')}")`);
+    const quer = img.naturalWidth > img.naturalHeight || img.closest('.quer');
+    for (let i = N; i >= 1; i--) {
+      const d = document.createElement('span'); d.className = 'ip-schicht';
+      const t = i / N;   // flache Seite: dunkel und gleichmaessig, vorne und hinten eine scharfe helle Kante
+      d.style.background = i === 1 ? '#2a2a2e' : i === N ? '#101012' : 'linear-gradient(180deg,#2e2e33 0%,#151517 25%,#0f0f11 65%,#1c1c20 100%)';
+      d.dataset.t = t; g.insertBefore(d, img);
+    }
+    if (!quer) [[.19, .045], [.265, .085], [.37, .085]].forEach(([oben, hoch]) => {   // Aktionstaste, lauter, leiser
+      const k = document.createElement('span'); k.className = 'ip-knopf';
+      k.style.top = (oben * 100) + '%'; k.style.height = (hoch * 100) + '%'; g.appendChild(k);
+    });
+    geraete.push({ g, quer });
+  });
+  const lege = () => geraete.forEach(({ g, quer }) => {
+    const w = quer ? g.offsetHeight : g.offsetWidth, tief = w * DICKE;
+    g.querySelectorAll('.ip-schicht').forEach(d => d.style.transform = `translateZ(${-d.dataset.t * tief}px)`);
+    g.querySelectorAll('.ip-knopf').forEach(k => { k.style.width = (tief * .5) + 'px'; k.style.transform = `translateX(-1.6px) translateZ(${-tief * .25}px) rotateY(90deg)`; });
+  });
+  lege(); addEventListener('resize', lege);
+  document.querySelectorAll('.ip-seite img').forEach(i => i.complete || i.addEventListener('load', lege));
 })();
 </script>
 <script>
