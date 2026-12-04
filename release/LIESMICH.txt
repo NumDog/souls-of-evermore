@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1168)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1183)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1168-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1183-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,14 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1183: Nina: zwei neue Laufen-Befehle - "Tu, was du willst" (kaempft frei) und "Bleib hier stehen"
+  (schiesst von ihrem Platz aus); Nina wird nach dem Tod und beim Uebernachten wieder voll geheilt und steht
+  beim Jungen; Sterbekreis: Junge und Nina bekommen beim Einsammeln jeweils ihre eigenen EP zurueck - egal, wer
+  ihn holt; Verhalten: Nach einem Waffen-Level-up springt die Ladestufe automatisch auf die hoechste; Ninas
+  Bogen: Grundstaerke 35, Riesenbogen 70; Der Roboter-Butler heisst wieder Edgar; Legende von Satoshi und
+  Hinweistexte ueberarbeitet; Ninas Pfeile sind auf Karten mit Blaetterdach (z. B. im Dschungel) wieder
+  sichtbar; Englisch: Hinweise und Notizen-Seite jetzt vollstaendig auf Englisch. Schnellspeicher alter
+  Versionen nicht laden.
 - Neu in v1168: -. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1167: Arena bei Feuerauge (26 Wellen, gemischte Gegner, Belohnung je Welle); Gegenstand
   "New Game+" nach dem Endboss (nicht auf "Sehr leicht"), startet den Abspann, Titel zeigt "NEW GAME+";
