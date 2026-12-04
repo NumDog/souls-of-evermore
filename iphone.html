@@ -479,6 +479,11 @@
   /* fertig gerenderte 3D-iPhones (ein Bild pro Geraet, kein Live-3D: das sprengt am Handy den Grafikspeicher) */
   .ip-paar .ip-bild, .ip-seite .klickbild img { filter: none; transform: none; }
   .ip-paar .ip-bild:last-child { position: relative; top: 28px; }
+  /* Zickzack: jede zweite Karte Bild links, Text rechts; jedes iPhone schaut zum Text */
+  @media (min-width: 861px) {
+    .ip-seite .gross .karte:nth-child(even) { grid-template-columns: .85fr 1.15fr; }
+    .ip-seite .gross .karte:nth-child(even) .bildfeld { order: -1; }
+  }
   .ip-seite .gross ul.punkte { margin-top: 16px; }
   .ip-schritte { max-width: 880px; margin: 80px auto 0; }
   .ip-schritte ol { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -545,8 +550,8 @@
       </div>
     </div>
     <div class="ip-paar rein" style="--v:.2s">
-      <img class="ip-bild" src="img/emudox3d_bibliothek.webp" alt="Bibliothek in EmuDox mit Souls of Evermore" >
-      <img class="ip-bild" src="img/emudox3d_souls-titel.webp" alt="Titelbild von Souls of Evermore mit Touch-Tasten" >
+      <img class="ip-bild" src="img/emudox3d-l_bibliothek.webp" alt="Bibliothek in EmuDox mit Souls of Evermore" >
+      <img class="ip-bild" src="img/emudox3d-l_souls-titel.webp" alt="Titelbild von Souls of Evermore mit Touch-Tasten" >
     </div>
   </div>
 
@@ -562,7 +567,7 @@
         <p>Du fügst deine eigene Original-ROM von <i>Secret of Evermore</i> hinzu. EmuDox erkennt sie und fragt: <b>„Souls of Evermore patchen?“</b></p>
         <ul class="punkte"><li>Den Patch holt die App selbst aus dem öffentlichen GitHub-Release und prüft ihn per SHA-256</li><li>Gibt es eine neue Version, zeigt EmuDox das an</li><li>Allgemeiner Patcher für andere Spiele: Spiel wählen, dann Patch (BPS, IPS oder UPS)</li></ul>
       </div>
-      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher in EmuDox mit der Zeile Souls of Evermore"><img src="img/emudox3d_patcher.webp" alt="Patcher in EmuDox mit der Zeile Souls of Evermore" loading="lazy"><figcaption hidden>Patcher in EmuDox mit der Zeile Souls of Evermore</figcaption></figure>
+      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher in EmuDox mit der Zeile Souls of Evermore"><img src="img/emudox3d-l_patcher.webp" alt="Patcher in EmuDox mit der Zeile Souls of Evermore" loading="lazy"><figcaption hidden>Patcher in EmuDox mit der Zeile Souls of Evermore</figcaption></figure>
     </article>
     <article class="karte leucht rein">
       <div>
@@ -580,7 +585,7 @@
         <p>Spiel mit dem Finger oder schließ einen Controller an: PlayStation, Xbox oder MFi.</p>
         <ul class="punkte"><li>Controller verbinden und gleich testen</li><li>Vorspul-Tempo von 1,1× bis 10×</li><li>App auf Wunsch mit Face ID sperren</li></ul>
       </div>
-      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Einstellungen von EmuDox"><img src="img/emudox3d_einstellungen.webp" alt="Einstellungen von EmuDox" loading="lazy"><figcaption hidden>Einstellungen von EmuDox</figcaption></figure>
+      <figure class="bildfeld klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Einstellungen von EmuDox"><img src="img/emudox3d-l_einstellungen.webp" alt="Einstellungen von EmuDox" loading="lazy"><figcaption hidden>Einstellungen von EmuDox</figcaption></figure>
     </article>
     <article class="karte leucht rein">
       <div>
