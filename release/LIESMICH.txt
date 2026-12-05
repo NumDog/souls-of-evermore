@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1202)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1205)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1202-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1205-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,9 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1205: Karte der Maerkte: Legende und Nummern sind jetzt nach Ware eingefaerbt - blau Talismane,
+  Amulett des Karon und Ticket, orange Ruestungen, rot Wechselstube und Pfandleihe, gelb alle anderen
+  Tauschwaren. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1202: Karte der Maerkte (Nobilia, Chaosturm, Basar): Nummern statt Dollarzeichen und eine Legende,
   was jeder Stand anbietet - passt auch bei gemischten Maerkten. W = Wechselstube, P = Pfandleiherin, T =
   Ticket. Oben steht der Marktname.; New Game+: Nina kommt nach dem Befreien mit ihrem alten Level und ihren EP
