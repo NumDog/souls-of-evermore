@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1183)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1193)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1183-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1193-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,13 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1193: Nina: eigene Werte im Befinden (Angriff mit Bogen, Magie-Abwehr, Ausweichen, Treffer), sie
+  wirken im Kampf; Ninas Bogen im Ring wie die Waffen des Jungen: "Bogen +N" mit Stufe und Staerke; Inflation:
+  20 % pro Jahr, nur Story-Bosse bremsen sie (Cave-Bosse nicht mehr); Start oeffnet die Karte jetzt mit einem
+  Druck, auch waehrend einer Fund-Meldung; Zielanzeige bei Items und Zaubern auf Nina zeigt den richtigen Namen
+  und ihre KP; Sumpfkarten zeigen wieder, wo man laufen kann; Der Hund laeuft beim Schnueffeln nicht mehr durch
+  Felsen und Waende (Fehler aus dem Original); Huehner-Haendler auf dem Nobilia-Markt: Das Spiel haengt nicht
+  mehr beim Ansprechen. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1183: Nina: zwei neue Laufen-Befehle - "Tu, was du willst" (kaempft frei) und "Bleib hier stehen"
   (schiesst von ihrem Platz aus); Nina wird nach dem Tod und beim Uebernachten wieder voll geheilt und steht
   beim Jungen; Sterbekreis: Junge und Nina bekommen beim Einsammeln jeweils ihre eigenen EP zurueck - egal, wer
