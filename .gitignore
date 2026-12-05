@@ -17,6 +17,10 @@
 !/release/
 /release/*
 !/release/LIESMICH.txt
+# offene Seed-Referenz fuer das Audit (nur diese eine Datei)
+!/quelle/
+/quelle/*
+!/quelle/soe_seed_referenz.py
 .DS_Store
 # nicht mehr benutzte Bilder
 /img/albtraum.jpg
