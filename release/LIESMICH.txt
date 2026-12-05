@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1193)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1202)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1193-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1202-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,16 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1202: Karte der Maerkte (Nobilia, Chaosturm, Basar): Nummern statt Dollarzeichen und eine Legende,
+  was jeder Stand anbietet - passt auch bei gemischten Maerkten. W = Wechselstube, P = Pfandleiherin, T =
+  Ticket. Oben steht der Marktname.; New Game+: Nina kommt nach dem Befreien mit ihrem alten Level und ihren EP
+  zurueck; Strand nach dem Vulkan: Der Junge fragt Nina, wie es ihr geht, und Nina beruhigt ihn wegen des
+  Hundes; Der Vulkan ist erst mit Nina im Team betretbar ("Zugang gesperrt."), auch der Boss-Warp zu Lavarex;
+  Marktstaende zahlen in ihrer eigenen Waehrung, auch wenn sie gemischt wurden; das Geldfenster zeigt Gold bzw.
+  Silber; Die Ticket-Frau auf dem Chaosturm-Markt bleibt immer an ihrem Platz (wird nicht gemischt); Granaten
+  kosten "0,1 Gold", Gasthaeuser in Gothica und Praehistoria nehmen genau den Preis aus dem Text;
+  Tauschhaendler und Pfandleiherin nehmen bei einem Talisman mit +N nur noch ein Plus statt alles; Kaeufe mit
+  Gold/Silber ohne genug Metall werden abgelehnt. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1193: Nina: eigene Werte im Befinden (Angriff mit Bogen, Magie-Abwehr, Ausweichen, Treffer), sie
   wirken im Kampf; Ninas Bogen im Ring wie die Waffen des Jungen: "Bogen +N" mit Stufe und Staerke; Inflation:
   20 % pro Jahr, nur Story-Bosse bremsen sie (Cave-Bosse nicht mehr); Start oeffnet die Karte jetzt mit einem
