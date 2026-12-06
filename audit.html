@@ -788,6 +788,9 @@
         <ol>
           <li><a href="#r1212"><span class="nr">1</span>Audit v1212 · Release v1213</a></li>
           <li><a href="#befunde-1212"><span class="nr">2</span>Befunde</a></li>
+          <li><a href="#zeit"><span class="nr">3</span>Zeit &amp; Inflation</a></li>
+          <li><a href="#trading"><span class="nr">4</span>Trading an der Börse</a></li>
+          <li><a href="#seed"><span class="nr">5</span>Seed würfeln</a></li>
         </ol>
       </details>
     </nav>
@@ -889,7 +892,7 @@
         <tr><td>Neu seit v1185</td><td>Inflation 20 % pro Spieljahr, nur Story-Bosse bremsen; Marktstände zahlen in ihrer Herkunfts-Währung; Vulkan nur mit Nina; Nina behält im New Game+ ihr Level; Tausch nimmt nur ein Talisman-Plus; Markt-Legende auf der Karte (in v1203 nach Warenart gefärbt, noch nicht im Release)</td></tr>
       </tbody>
     </table></div>
-    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Das Release ist statisch geprüft (Byte-Vergleich, Prüflisten). Gemessen wurde in den Entwicklungsbauten. Die Regel-Kapitel (Zeit, Börse, Geld, Cave …) zum Stand v1167 sind seit dem Audit v1212 nicht mehr auf dieser Seite.</p>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Das Release ist statisch geprüft (Byte-Vergleich, Prüflisten). Gemessen wurde in den Entwicklungsbauten. Die Regel-Kapitel Zeit &amp; Inflation, Börse und Seed stehen seit dem Audit v1212 als feste Kapitel unten (Stand v1212).</p>
   </div>
 </section>
 
@@ -1050,6 +1053,346 @@
 <!-- 5. Bosse & Gebiete -->
 <!-- 6. Magie -->
 <!-- 7. Seed -->
+<!-- ============ Feste Kapitel (jede Version) ============ -->
+<section id="zeit" class="av-kapitel" data-v="alle">
+  <h2><span class="nr">3</span>Zeit &amp; Inflation</h2>
+  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1212 / Release v1213</p>
+  <div class="av-karte a-karte">
+    <h3>Die Spieluhr</h3>
+    <table class="atab">
+      <thead><tr><th>Was passiert</th><th>Die Uhr geht vor um</th></tr></thead>
+      <tbody>
+        <tr><td>1 Minute echte Spielzeit</td><td><b>1 Tag</b></td></tr>
+        <tr><td>1 besiegter Gegner</td><td><b>1 Stunde</b></td></tr>
+        <tr><td>1 besiegter Boss</td><td><b>1 Tag</b></td></tr>
+        <tr><td>Pause</td><td>nichts</td></tr>
+      </tbody>
+    </table>
+    <p class="a-notiz">1 Stunde spielen sind 60 Tage, ein Spieljahr dauert etwa 6 Stunden. Das Datum beginnt am 01.05.2013 und läuft im New Game+ weiter.</p>
+  </div>
+  <div class="av-karte a-karte" id="inflation">
+    <h3>Die Inflation (INFL)</h3>
+    <table class="atab">
+      <tbody>
+        <tr><th>INFL</th><td>Wie viel teurer alles seit Spielstart ist. 0 % = Startpreise, 100 % = alles kostet das Doppelte. Ladenpreise werden mit <b>(100 % + INFL)</b> malgenommen.</td></tr>
+        <tr><th>Tempo</th><td>Die Preise steigen um <b>20 % vom Startpreis pro Spieljahr</b>, gleichmäßig (linear, etwa +0,055 % pro Spieltag). Bis v1185 waren es 10 %.</td></tr>
+        <tr><th>Uhr</th><td>Die Inflation läuft mit der Börsen-Uhr: 1 Spielminute = 1 Tag, jeder Gegner stellt die Uhr <b>1 Stunde</b> vor, jeder Boss <b>1 Tag</b> – die Preise steigen entsprechend mit.</td></tr>
+        <tr><th>Bremse</th><td>Jede <b>Boss-Art, die du in der Story im Durchgang zum ersten Mal besiegst</b>, bremst den Anstieg um <b>1/20</b>. Erst wenn alle <b>20 Boss-Arten</b> besiegt sind, steigen die Preise nicht mehr. Bosse in der Souls Cave und in der Arena bremsen nicht.</td></tr>
+        <tr><th>Sinken?</th><td>Nein. Die bis dahin entstandene Teuerung bleibt, die Preise sinken nie.</td></tr>
+        <tr><th>New Game+</th><td>Die Preise bleiben, wo sie sind. Die Inflation läuft wieder mit voller Geschwindigkeit, bis du die Bosse erneut besiegst.</td></tr>
+      </tbody>
+    </table>
+    <h4>Rechenbeispiele (ohne Bremse)</h4>
+    <table class="atab zahlen">
+      <thead><tr><th>Gespielt</th><th>Spielzeit</th><th>INFL</th><th>Ein Schwert für 1 000 $ kostet</th></tr></thead>
+      <tbody>
+        <tr><td>1 Stunde</td><td>60 Tage</td><td>+3,3 %</td><td>1 033 $</td></tr>
+        <tr><td>6 Stunden</td><td>≈ 1 Jahr</td><td>+20 %</td><td>1 200 $</td></tr>
+        <tr><td>30 Stunden</td><td>≈ 5 Jahre</td><td>+100 %</td><td>2 000 $</td></tr>
+        <tr><td>60 Stunden</td><td>≈ 10 Jahre</td><td>+200 %</td><td>3 000 $</td></tr>
+      </tbody>
+    </table>
+    <p class="a-notiz">Mit Bremse wird es weniger: Hast du z. B. 10 der 20 Boss-Arten besiegt, steigen die Preise nur noch halb so schnell – um 10 % vom Startpreis pro Spieljahr. Mit 19 sind es noch 1 %, mit allen 20 steht der Anstieg still. Nachgeprüft: Die Tabelle im Release v1213 steht auf 20 % pro Jahr.</p>
+  </div>
+</section>
+
+<section id="trading" class="av-kapitel" data-v="alle">
+  <h2><span class="nr">4</span>Trading an der Börse</h2>
+  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1212 / Release v1213</p>
+  <div class="av-karte a-karte">
+    <h3>Die Kurse</h3>
+    <table class="atab">
+      <tbody>
+        <tr><th>Bitcoin</th><td>Echte Tageskurse vom <b>01.05.2013</b> bis <b>05.12.2026</b>. Danach eine feste Prognose nach Elliott-Wellen bis 31.12.2040 (immer gleich, kein Zufall), danach bleibt der letzte Wert stehen.</td></tr>
+        <tr><th>Gold &amp; Silber</th><td>Echte Tageskurse bis 21.11.2026, danach eine feste Prognose bis 31.12.2040. Gold und Silber zählen in Unzen.</td></tr>
+        <tr><th>Datum</th><td>Läuft mit der Spieluhr: Minute = Tag, Kill = Stunde, Boss = Tag.</td></tr>
+      </tbody>
+    </table>
+    <h4>Kursbeispiele aus der Tabelle im Spiel</h4>
+    <table class="atab zahlen">
+      <thead><tr><th>Datum</th><th>Bitcoin</th><th>Gold</th><th>Silber</th></tr></thead>
+      <tbody>
+        <tr><td>01.05.2013 (Start)</td><td>139 $</td><td>1 446 $</td><td>23,31 $</td></tr>
+        <tr><td>17.12.2017</td><td>19 280 $</td><td>1 254 $</td><td>15,98 $</td></tr>
+        <tr><td>10.11.2021</td><td>66 954 $</td><td>1 848 $</td><td>24,77 $</td></tr>
+        <tr><td>21.11.2026</td><td>58 787 $</td><td>3 515 $</td><td>41,04 $</td></tr>
+        <tr><td>05.12.2026 (letzter echter BTC-Tag)</td><td>45 185 $</td><td>3 501 $ (Prognose)</td><td>40,79 $ (Prognose)</td></tr>
+        <tr><td>01.01.2030 (Prognose)</td><td>134 449 $</td><td>4 617 $</td><td>56,39 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="a-zwei">
+    <div class="av-karte a-karte">
+      <h3>Tauschen</h3>
+      <ul class="punkte">
+        <li>Bei <b>jedem Händler</b> unter „Börse“ → „Traden!“.</li>
+        <li><b>Alles in alles:</b> Dollar (USDT), Bitcoin, Gold und Silber – zum Tageskurs, ohne Gebühr.</li>
+        <li>Du wählst, wie viel: <b>10 % bis 100 %</b> deines Bestands.</li>
+        <li>Bitcoin hat eine Nachkommastelle. Mindestens <b>0,1 BTC</b> pro Tausch – der Rest bleibt dir erhalten.</li>
+      </ul>
+    </div>
+    <div class="av-karte a-karte">
+      <h3>Anzeigen</h3>
+      <ul class="punkte">
+        <li><b>Kerzen-Chart</b> unter „Chart anschauen!“: Wochenkerzen für Bitcoin, Gold und Silber, logarithmische Skala, Striche für Preisstufen und Monate. Kreuz verschiebt, L/R zoomt, Start schließt.</li>
+        <li><b>Mini-Tabelle</b> oben rechts im Bild: Datum, INFL, BTC, Gold, Silber im Wechsel mit den Funden.</li>
+        <li>Links oben: dein Bestand an Dollar, Bitcoin, Gold und Silber.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="av-karte a-karte">
+    <h3>Bitcoin verdienen und ausgeben</h3>
+    <table class="atab">
+      <tbody>
+        <tr><th>Boss-Belohnung</th><td>Jede der <b>20 Boss-Arten</b>, die du im Durchgang <b>zum ersten Mal</b> besiegst, zahlt Bitcoin – mit Halving nach der Reihenfolge deiner Siege (Tabelle unten). Im Spiel steht dann „Du erhältst 25 BTC“ in der Meldungszeile.</td></tr>
+        <tr><th>Kein Bitcoin</th><td>Wiederholte Kämpfe zahlen keine Bitcoin: weder Cave-, Arena- und Marathon-Bosse noch der goldene Vulgor oder Bosse, die der Asket wiederbelebt.</td></tr>
+        <tr><th>Gegner</th><td>Normale Gegner zahlen in Dollar, nicht in Bitcoin.</td></tr>
+        <tr><th>Ausgeben</th><td>Besondere Gegenstände gibt es gegen Bitcoin – ab Untergeschoss 20 beim Rüstungshändler unter „Besonderes“. Waffen und seltene Rüstungen kosten Dollar und werden mit der Inflation teurer. Marktstände nehmen die Währung ihrer Herkunft.</td></tr>
+      </tbody>
+    </table>
+    <h4>Halving: Belohnung je erstem Sieg</h4>
+    <table class="atab zahlen">
+      <thead><tr><th>Erster Sieg über eine Boss-Art</th><th>Belohnung</th></tr></thead>
+      <tbody>
+        <tr><td>1. bis 5.</td><td>je 25 BTC</td></tr>
+        <tr><td>6. bis 10.</td><td>je 12,5 BTC</td></tr>
+        <tr><td>11. bis 15.</td><td>je 6,3 BTC</td></tr>
+        <tr><td>16. bis 20.</td><td>je 3,1 BTC</td></tr>
+        <tr><td>zusammen</td><td>≈ 234,5 BTC je Durchgang</td></tr>
+      </tbody>
+    </table>
+    <p class="a-notiz">Es sind dieselben 20 Boss-Arten, die auch die <a href="#inflation">Inflation</a> bremsen. Im New Game+ beginnt die Zählung neu.</p>
+  </div>
+  <div class="av-karte a-karte">
+    <h3>Strategie: Was hält den Wert?</h3>
+    <table class="atab zahlen">
+      <thead><tr><th>Anlage</th><th>01.05.2013 → 10.11.2021</th><th>Kurz gesagt</th></tr></thead>
+      <tbody>
+        <tr><td>Dollar</td><td>verliert durch die Inflation (≈ 8,5 Jahre → +170 % Preise)</td><td>Dollar verlieren an Wert</td></tr>
+        <tr><td>Gold</td><td>1 446 $ → 1 848 $ (×1,28)</td><td>hält den Wert</td></tr>
+        <tr><td>Silber</td><td>23,31 $ → 24,77 $ (×1,06)</td><td>hält den Wert, wenig Plus</td></tr>
+        <tr><td>Bitcoin</td><td>139 $ → 66 954 $ (×482)</td><td>schwankt stark – kann viel bringen</td></tr>
+      </tbody>
+    </table>
+    <p class="a-notiz"><b>Beispiel:</b> Du tauschst am Anfang 1 000 $ in 7,1 BTC. Rund 52 Spielstunden später (10.11.2021) sind die 7,1 BTC etwa 475 000 $ wert – genug für die teuersten Waffen, auch wenn die Preise durch die Inflation gestiegen sind. Hättest du die 1 000 $ behalten, wären sie nur noch etwa 370 $ von damals wert (ohne Bremse durch Bosse). Aber Vorsicht: Bitcoin fällt auch – am 05.12.2026 stand er bei 45 185 $, weit unter 2021. Alles ist Spielgeld.</p>
+  </div>
+</section>
+
+<section id="seed" class="av-kapitel" data-v="alle">
+  <h2><span class="nr">5</span>Seed würfeln</h2>
+  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1212 / Release v1213 · die Würfel-Routinen im Release v1213 sind Byte für Byte gleich mit v1167</p>
+  <div class="av-karte a-karte">
+    <p>Deine Randomia-Welt kann aus einer Welt-Seed entstehen, die du selbst würfelst – mit echtem Zufall aus dem Timing deiner Tastendrücke. Im Spiel steht dabei groß: <b>„NIE ECHTE WALLET-SEED NUTZEN!“</b> So entsteht die Seed, Schritt für Schritt:</p>
+    <ol class="av-fluss">
+      <li><b>Taste drücken oder loslassen</b><span>Jede Änderung der Tasten zwischen zwei Bildern ist ein Ereignis.</span></li>
+      <li><b>Zeitstempel</b><span>Bildzähler, Bildschirm-Position (H/V-Zähler) und Tastenstand.</span></li>
+      <li><b>Anrechnung: 2 Bit</b><span>Nur wenn der Abstand zum vorigen Ereignis ≥ 2 Bilder ist <i>und</i> sich vom vorigen Abstand unterscheidet. Dauerfeuer zählt nicht. Anzeige „BITS: n/128“.</span></li>
+      <li><b>64-Byte-Pool</b><span>Jedes Ereignis wird mit Rotation und XOR in drei 16-Bit-Felder des Pools gemischt.</span></li>
+      <li><b>128 Bit erreicht</b><span>Nach 64 angerechneten Ereignissen rechnet die SNES selbst SHA-256: h1 → h2 → h3.</span></li>
+      <li><b>16 Byte Entropie</b><span>Die ersten 16 Byte von h3.</span></li>
+      <li><b>Prüfsumme</b><span>SHA-256 der Entropie, davon die ersten 4 Bit → zusammen 132 Bit.</span></li>
+      <li><b>12 Wörter</b><span>132 Bit = 12 × 11 Bit → 12 Wörter der englischen BIP39-Liste (2048 Wörter).</span></li>
+      <li><b>Aufräumen</b><span>Pool, Zähler und SHA-Speicher werden genullt.</span></li>
+    </ol>
+
+    <h4>Zum Nachrechnen – Python-Referenz</h4>
+    <p class="a-notiz">Genau diese Rechnung läuft im Spiel. <code>pool</code> = 64-Byte-Pool, <code>zev</code> = Anzahl aller Ereignisse, <code>zlf</code> = Bildzähler des letzten Ereignisses, <code>gpool</code> = 6 Byte aus dem Spiel-Zufallspool, <code>W</code> = englische BIP39-Wortliste (2048 Wörter).</p>
+<pre class="code"><code>import hashlib
+
+def sha(b): return hashlib.sha256(b).digest()
+
+def wurf_entropie(pool, zev, zlf, gpool):
+    assert len(pool) == 64 and len(gpool) == 6
+    h1 = sha(b'E' + pool[0:32] + zev.to_bytes(2, 'little') + zlf.to_bytes(2, 'little'))
+    h2 = sha(b'F' + h1 + pool[32:48])
+    h3 = sha(b'G' + h2 + pool[48:64] + gpool)
+    return h3[:16]
+
+def bip39(e):
+    v = int.from_bytes(e, 'big') &lt;&lt; 4 | (sha(e)[0] &gt;&gt; 4)
+    return [(v &gt;&gt; (11 * (11 - k))) &amp; 0x7FF for k in range(12)]
+
+# Wörter: [W[n] for n in bip39(wurf_entropie(pool, zev, zlf, gpool))]</code></pre>
+
+    <h4>Welt-Seed mit Passwort schützen</h4>
+    <p>Nach dem Würfeln fragt das Spiel: <b>„PASSWORT SETZEN?“</b> Mit Passwort steht deine Welt-Seed nur noch <b>verschlüsselt</b> im Spielstand. So funktioniert es, einfach erklärt:</p>
+    <ol class="av-fluss">
+      <li><b>Passwort zweimal eingeben</b><span>1 bis 40 Zeichen. Unter 8 Zeichen warnt das Spiel: „PASSWORT ZU KURZ!“.</span></li>
+      <li><b>Salz</b><span>4 zufällige Byte, die neben dem Satz gespeichert werden. Dadurch ergibt dasselbe Passwort in jedem Spielstand einen anderen Schlüssel.</span></li>
+      <li><b>Schlüssel</b><span>SHA-256 aus Salz und Passwort, danach 32 weitere SHA-256-Runden. Die SNES rechnet das selbst; der Schlüssel liegt nur kurz im Arbeitsspeicher und wird danach genullt.</span></li>
+      <li><b>Prüfwert</b><span>4 Byte aus dem Schlüssel. Daran erkennt das Spiel später, ob das Passwort stimmt – ohne das Passwort selbst zu speichern.</span></li>
+      <li><b>Chiffre</b><span>Die 16 Byte der Seed werden mit einem aus dem Schlüssel berechneten Strom verknüpft (XOR).</span></li>
+      <li><b>Ablage nur verschlüsselt</b><span>Gespeichert wird „SP“ + Salz + Prüfwert + Chiffre (26 Byte). Die lesbare Seed im Spielstand wird genullt.</span></li>
+      <li><b>Wörter anzeigen</b><span>Wer die Wörter sehen will, gibt das Passwort ein. Stimmt der Prüfwert nicht, zeigt das Spiel <b>„PASSWORT FALSCH!“</b> – und sonst nichts.</span></li>
+    </ol>
+    <p class="a-notiz">Nachrechnen kannst du das mit der Python-Referenz unten: Ihr Selbsttest entschlüsselt einen Satz, der im Spiel mit dem Passwort „AB“ erzeugt wurde, bitgenau – und prüft, dass ein falsches Passwort („Ab“) abgelehnt wird. Ohne Passwort bleibt alles wie bisher.</p>
+    <div class="av-hinweis"><b>Ehrlich gesagt:</b> Dieser Schutz ist nur für deine Spielwelt gedacht. 32 Runden SHA-256 und XOR sind so gewählt, dass die SNES sie in kurzer Zeit schafft. Ein PC kann ein kurzes Passwort damit aber schnell durchprobieren. Darum gilt: <b>Nie eine echte Wallet-Seed im Spiel verwenden.</b></div>
+
+    <div class="av-quellen-block">
+    <h4>Quellcode zum Herunterladen</h4>
+    <p>Der Seed-Code ist Open Source: die Python-Referenz mit Test-Vektoren und Selbsttest und die SNES-Routinen als lesbarer Assembler-Text. Die Python-Referenz liegt dauerhaft hier auf der Website (auch unter <a href="#dateien">Dateien &amp; Nachweise</a>).</p>
+    <div class="av-karten av-quellen">
+      <div class="av-karte">
+        <span class="av-label">Python</span>
+        <h3>soe_seed_referenz.py</h3>
+        <p>Würfeln, BIP39, Passwortschutz der Welt-Seed, Test-Vektoren und Selbsttest – läuft mit jedem Python 3, ohne Zusatzpakete.</p>
+        <a class="av-knopf" href="quelle/soe_seed_referenz.py" download>Herunterladen</a>
+        <span class="av-befehl-os">Laufen lassen</span>
+        <code class="av-befehl">python3 soe_seed_referenz.py</code>
+        <div class="av-hash" data-art="SHA-256"><div class="av-mono">e351308168951e61bf8e6950c4e7d32481b9822380ee53c654145509d81b0984</div></div>
+      </div>
+      <div class="av-karte">
+        <span class="av-label">SNES · 65816</span>
+        <h3>soe_seed_snes.asm.txt</h3>
+        <p>Die Passwort-Routinen der Welt-Seed (Abfrage, Schlüssel, Ver- und Entschlüsseln) als kommentierter Assembler-Text mit den ROM-Bytes aus v1085 zum Vergleichen.</p>
+        <span class="av-klein">Nicht mehr zum Download.</span>
+        <div class="av-hash" data-art="SHA-256"><div class="av-mono">5d152f95ac6a83eb8e0fe57f1e6c69fcfd6b26b985d9d8699168e45c6f62e152</div></div>
+      </div>
+    </div>
+    </div>
+
+    <h4>Selbst nachrechnen – Beispiel mit erfundenen Testdaten</h4>
+    <p>Diese Werte sind ausgedacht und stammen aus keinem Spielstand. Lass die Referenz damit laufen und vergleiche:</p>
+<pre class="code"><code>W = open('bip39_english.txt').read().split()   # offizielle englische BIP39-Liste
+pool  = bytes(range(64))          # 00 01 02 … 3F
+zev   = 64                        # 64 Ereignisse
+zlf   = 0x1234                    # Bildzähler beim letzten Ereignis
+gpool = bytes([1, 2, 3, 4, 5, 6])
+
+e = wurf_entropie(pool, zev, zlf, gpool)
+print(e.hex())
+# b24a30a4ff53a8d46a460dde008dbbf7
+print(' '.join(W[n] for n in bip39(e)))
+# rather face circle wrong dentist health poverty script task afford humble urge</code></pre>
+    <p class="a-notiz"><b>Gegenprobe:</b> <code>bip39(bytes([0x7f] * 16))</code> ergibt den offiziellen BIP39-Testvektor „legal winner thank year wave sausage worth useful legal winner thank yellow“. Und der Lawineneffekt: Ändere im Pool nur ein einziges Bit (<code>pool[0] = 1</code>), und die Entropie wird zu <code>77cd016f6d711a5b45ee8c5dc7778233</code> – eine völlig andere Seed.</p>
+
+    <h4>Der SNES-Code (65816) – Ereignis, Anrechnung, Pool</h4>
+    <p>Lesbare Fassung der Routine aus dem Patch. Adressen: Pool <code>ZPO</code> im WRAM, <code>BILD</code> = Bildzähler, <code>TASTEN</code> = aktueller Tastenstand.</p>
+<pre class="code"><code>; ---- Hauptschleife: auf eine Tasten-Änderung warten ----
+warte:  JSR NaechstesBild
+        LDA TASTEN          ; Tastenstand jetzt
+        STA KK
+        EOR ZKEY            ; mit dem letzten Stand vergleichen
+        BEQ warte           ; nichts geändert -> weiter warten
+        STA ZTMP            ; geänderte Tasten merken
+        ...                 ; START = zurück, X = alter Weg ohne Tasten
+        JSR ereignis
+        LDA ZCNT            ; angerechnete Ereignisse
+        CMP #64             ; 64 x 2 Bit = 128 Bit?
+        BCS fertig
+        BRA warte
+
+; ---- ein Ereignis in den Pool mischen und anrechnen ----
+ereignis:
+        LDA KK
+        STA ZKEY            ; neuen Tastenstand merken
+        INC ZEV             ; alle Ereignisse zählen (geht in h1 ein)
+        SEP #$20            ; 8 Bit
+        LDA $213F           ; Latch-Umschalter zurücksetzen
+        LDA $2137           ; H/V-Zähler festhalten
+        LDA $213C           ; horizontale Bildschirm-Position
+        XBA
+        LDA $213D           ; vertikale Bildschirm-Position
+        REP #$20            ; 16 Bit
+        STA ZHV
+        ; Feld 1: ZPO[i] = rol3(ZPO[i]) XOR Bildzähler,  i = ZIX & $3E
+        LDA ZIX
+        AND #$003E
+        TAX
+        LDA ZPO,X
+        ASL A               ; 3x links rotieren:
+        ADC #0              ;   ASL schiebt das oberste Bit ins Carry,
+        ASL A               ;   ADC #0 setzt es unten wieder ein
+        ADC #0
+        ASL A
+        ADC #0
+        EOR BILD
+        STA ZPO,X
+        ; Feld 2: ZPO[i+2] XOR= Bildschirm-Position (wird gemischt, aber nicht angerechnet)
+        TXA
+        INC A
+        INC A
+        AND #$003E
+        TAX
+        LDA ZPO,X
+        EOR ZHV
+        STA ZPO,X
+        ; Feld 3: ZPO[i+4] XOR= (geänderte Tasten, Bytes getauscht) XOR Tastenstand
+        TXA
+        INC A
+        INC A
+        AND #$003E
+        TAX
+        LDA ZTMP
+        XBA
+        EOR KK
+        EOR ZPO,X
+        STA ZPO,X
+        ; nächstes Ereignis 6 Byte weiter
+        LDA ZIX
+        CLC
+        ADC #6
+        STA ZIX
+        ; Anrechnung: Abstand D in Bildern zum vorigen Ereignis
+        LDA BILD
+        SEC
+        SBC ZLF
+        STA ZTMP            ; D
+        LDA BILD
+        STA ZLF             ; Bild dieses Ereignisses merken
+        LDA ZTMP
+        CMP #2
+        BCC nicht           ; D &lt; 2 -> zählt nicht
+        CMP ZLD
+        BEQ nicht           ; gleicher Abstand wie zuvor (Takt) -> zählt nicht
+        INC ZCNT            ; +2 Bit
+nicht:  LDA ZTMP
+        STA ZLD             ; Abstand für den nächsten Vergleich
+        RTS</code></pre>
+
+    <h4>Der SNES-Code – Extraktion und Nullen</h4>
+<pre class="code"><code>; ---- 128 Bit erreicht: h1 = SHA('E' + Pool[0..31] + ZEV + ZLF) ----
+fertig: SEP #$20
+        LDA #'E'
+        STA MSG
+        REP #$20
+        LDX #0
+-       LDA ZPO,X           ; Pool-Bytes 0..31
+        STA MSG+1,X
+        INX
+        INX
+        CPX #32
+        BNE -
+        LDA ZEV
+        STA MSG+33          ; Anzahl aller Ereignisse (16 Bit)
+        LDA ZLF
+        STA MSG+35          ; Bild des letzten Ereignisses (16 Bit)
+        LDA #37             ; 37 Byte Nachricht
+        JSL SHA256          ; -> OUT (32 Byte), ein SHA-256-Block
+        ; h2 = SHA('F' + h1 + Pool[32..47])               49 Byte, genauso
+        ; h3 = SHA('G' + h2 + Pool[48..63] + 6 Byte Spiel-Pool)  55 Byte
+        ; Entropie = h3[0..15] -> Prüfsumme + 12 Wortnummern (wie bip39 oben)
+
+; ---- danach: alles nullen ----
+nullen: LDX #0
+-       LDA #0
+        STA ZPO,X           ; Pool und Zähler (80 Byte)
+        INX
+        INX
+        CPX #$50
+        BNE -
+        LDX #0
+-       LDA #0
+        STA MSG,X           ; SHA-Arbeitsspeicher (96 Byte)
+        INX
+        INX
+        CPX #$60
+        BNE -
+; Wer die Seed-Maske mit START verlässt, verwirft die Seed:
+; dann werden auch Entropie und Wörter genullt.</code></pre>
+  </div>
+</section>
+
     </div>
   </div>
 </section>
@@ -1254,7 +1597,7 @@
     VERSION = v;
     vKnoepfe.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
     document.getElementById('av-meta').innerHTML = VERS[v].map(([k, w]) => '<div><dt>' + k + '</dt><dd>' + w + '</dd></div>').join('');
-    kapitel.forEach(k => { k.hidden = !k.dataset.v.split(' ').includes(v); });
+    kapitel.forEach(k => { k.hidden = !(k.dataset.v === 'alle' || k.dataset.v.split(' ').includes(v)); });
     bauToc(); markieren();
   }
   vKnoepfe.forEach(b => b.addEventListener('click', () => {
@@ -1270,7 +1613,7 @@
     const el = document.getElementById(id), panel = el && el.closest('.av-panel');
     if (!panel) return;
     const kap = el.closest('.av-kapitel[data-v]');
-    if (kap && !kap.dataset.v.split(' ').includes(VERSION)) waehle(kap.dataset.v.split(' ')[0]);
+    if (kap && kap.dataset.v !== 'alle' && !kap.dataset.v.split(' ').includes(VERSION)) waehle(kap.dataset.v.split(' ')[0]);
     zeige(panel.id.replace('av-panel-', ''));
     requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
   }
