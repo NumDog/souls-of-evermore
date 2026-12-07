@@ -76,6 +76,9 @@
   .nav { display: flex; gap: 2px 2px; flex: 1 1 auto; margin-left: 28px; align-items: center; flex-wrap: wrap; justify-content: flex-start; min-width: 0; }
   .nav a { color: var(--mut); text-decoration: none; font-size: .9rem; padding: 5px 6px; white-space: nowrap; border-radius: 8px; position: relative; transition: color .2s; }
   .nav a:hover { color: var(--ink); }
+  .nav a.n-hervor { color: var(--gold2); font-weight: 600; border: 1px solid rgba(242, 178, 51, .45); background: rgba(242, 178, 51, .08); padding: 4px 11px; margin-right: 4px; }
+  .nav a.n-hervor:hover { color: #fff; background: rgba(242, 178, 51, .18); border-color: var(--gold); }
+  .nav a.n-hervor.aktiv::after { display: none; }
   .nav a.aktiv { color: var(--rot2); }
   .nav a.aktiv::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--rot); border-radius: 2px; box-shadow: 0 0 8px var(--rot-glow); }
   .kopf .knopf { flex: none; }
@@ -372,7 +375,7 @@
       padding: 8px 16px 16px; display: none; }
     .kopf.offen .nav { display: flex; }
     .nav a, .nav a.weg { display: block; padding: 9px 4px; font-size: .9rem; border-bottom: 1px solid var(--line); border-radius: 0; }
-    .nav a.n-audit { order: -2; } .nav a.n-hilfe { order: -1; } .nav a.n-mehr { order: 9; border-bottom: 0; }
+    .nav a.n-iphone { order: -3; } .nav a.n-audit { order: -2; } .nav a.n-hervor { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 4px; margin: 0; } .nav a.n-hilfe { order: -1; } .nav a.n-mehr { order: 9; border-bottom: 0; }
     .nav a.aktiv::after { display: none; }
     .kopf-in > .knopf { display: none; }
     .held { grid-template-columns: 1fr; padding-top: 40px; }
@@ -480,6 +483,8 @@
     </a>
     <button class="menue-knopf" id="menueKnopf" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a class="n-hervor n-iphone" href="iphone.html">iPhone-App</a>
+      <a href="audit.html" class="n-hervor n-audit">Audit</a>
       <!-- Video vorerst aus (alte Story): <a href="index.html#video" class="weg">Video</a> -->
       <a href="index.html#bosse">Bosse</a>
       <a href="index.html#boerse">Börse</a>
@@ -493,8 +498,6 @@
       <a href="index.html#faq">FAQ</a>
       <a href="index.html#mithelfen" class="n-hilfe weg">Mithelfen</a>
       <a href="index.html#mithelfen" class="weg">Kontakt</a>
-      <a href="iphone.html">iPhone-App</a>
-      <a href="audit.html" class="n-audit">Audit</a>
     </nav>
     <a class="knopf klein" href="download.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
