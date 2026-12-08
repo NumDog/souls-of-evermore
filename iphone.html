@@ -494,10 +494,6 @@
   .ip-schritte li { counter-increment: s; position: relative; padding: 16px 18px 16px 60px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02); color: #cfcfd4; }
   .ip-schritte li::before { content: counter(s); position: absolute; left: 18px; top: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 .9rem/1 var(--sans); color: #fff; background: var(--rot); box-shadow: 0 0 14px var(--rot-glow); }
   .ip-klein { max-width: 880px; margin: 28px auto 0; text-align: center; }
-  .ip-android { margin-top: 110px; }
-  #apkKnopf[hidden], #apkBald[hidden] { display: none; }
-  .ip-android h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; }
-  .ip-fp { display: inline-block; margin-top: 8px; font: .78rem/1.5 var(--mono); word-break: break-all; color: var(--gold2); }
   @media (max-width: 860px) {
     .ip-held { grid-template-columns: 1fr; }
     .ip-held .kopfzeile { text-align: center; }
@@ -555,7 +551,6 @@
       <div class="knoepfe rein" style="--v:.24s">
         <a class="knopf" href="https://apps.apple.com/de/app/emudox/id6841359181" target="_blank" rel="noopener">Im App Store laden</a>
         <a class="knopf geist" href="#so-gehts">So geht’s</a>
-        <a class="knopf geist" href="#android">Android</a>
       </div>
     </div>
     <div class="ip-paar rein" style="--v:.2s">
@@ -620,40 +615,6 @@
     </ol>
     <p class="leise ip-klein"><b>Keine ROM enthalten.</b> EmuDox verteilt keine Spiele – nur der Patch für deine eigene Kopie kommt aus dem öffentlichen Release. Am Mac geht es mit <a href="download.html#mac">EmuBox</a>. · <a href="https://numdog.github.io/emudox/">Datenschutz &amp; Support</a></p>
   </div>
-
-  <div class="ip-held ip-android" id="android">
-    <div class="kopfzeile">
-      <p class="oben rein">Android</p>
-      <h2 class="rein" style="--v:.08s"><span class="g">EmuDox</span> <span class="r">auch für Android.</span></h2>
-      <p class="lead rein" style="--v:.16s">Dieselbe App wie auf dem iPhone, 1:1: gleiche Oberfläche, Snes9x mit Übertaktung, der Souls-of-Evermore-Patcher, Controller und Spielstände. Kostenlos, <b>ohne Werbung, ohne Tracking</b>.</p>
-      <p class="lead rein" style="--v:.18s"><b>Facecam (seit 1.1).</b> Dein Gesicht als Fenster hinter den Touch-Tasten, Hintergrund echt, aus, unscharf oder ein eigenes Bild. Mit einem Finger verschieben, mit zwei Fingern größer oder kleiner. Das Freistellen läuft nur auf dem Handy, nichts wird aufgenommen oder hochgeladen.</p>
-      <ul class="ip-chips rein" style="--v:.2s"><li>Ab Android 9</li><li>APK direkt</li><li>Kein Play Store</li><li>Controller</li><li>Eigener Speicherordner</li><li>Facecam</li><li>Neu: Deutsch &amp; Englisch</li></ul>
-      <div class="knoepfe rein" style="--v:.24s">
-        <!-- APK-Knopf bleibt unsichtbar, bis data-apk einen Link hat (Freigabe durch die SoE-Koordination) -->
-        <a class="knopf" id="apkKnopf" href="#android" data-apk="https://github.com/NumDog/souls-of-evermore/releases/download/emudox-android-1.2-2026-12-08/EmuDox-Android-1.2.apk" hidden>APK herunterladen (34 MB)</a>
-        <a class="knopf geist" href="#android-installieren">So installierst du</a>
-      </div>
-      <p class="leise hinweis rein" id="apkBald" style="--v:.28s">Die APK erscheint hier, sobald sie freigegeben ist.</p>
-    </div>
-    <div class="ip-paar rein" style="--v:.2s">
-      <img class="ip-bild" src="img/emudox3d-l_bibliothek.webp" alt="Bibliothek in EmuDox mit Souls of Evermore" loading="lazy">
-      <img class="ip-bild" src="img/emudox3d-l_souls-titel.webp" alt="Titelbild von Souls of Evermore mit Touch-Tasten" loading="lazy">
-    </div>
-  </div>
-
-  <div class="ip-schritte" id="android-installieren">
-    <div class="kopfzeile">
-      <p class="oben">Android</p>
-      <h2><span class="g">Installieren</span> <span class="r">in drei Schritten.</span></h2>
-    </div>
-    <ol>
-      <li>Die <b>APK</b> herunterladen.</li>
-      <li>Die Datei antippen.</li>
-      <li><b>„Aus dieser Quelle zulassen“</b> bestätigen und installieren. Danach wie am iPhone: eigene ROM hinzufügen, patchen lassen, losspielen.</li>
-    </ol>
-    <p class="leise ip-klein"><b>Anders als am iPhone:</b> Statt iCloud wählst du einen eigenen Speicherordner für Spiele und Spielstände. „Zu zweit“ im WLAN kommt später.</p>
-    <p class="leise ip-klein"><b>Echtheit prüfen:</b> Die APK ist signiert. SHA-256-Fingerabdruck des Zertifikats:<br><code class="ip-fp">5B:7B:2B:DA:43:C2:90:62:D2:D7:8D:66:88:A0:9A:F7:72:45:88:19:40:16:58:E1:F5:71:F3:90:09:3E:E9:BB</code><br>SHA-256 der Datei <a href="https://github.com/NumDog/souls-of-evermore/releases/tag/emudox-android-1.2-2026-12-08">EmuDox-Android-1.2.apk</a>:<br><code class="ip-fp">ebf9650be2b82b18dccc81675aab842579fd4f0d6c8edf94645fdce83a0b4a5b</code></p>
-  </div>
 </section>
 </main>
 
@@ -678,8 +639,8 @@
   const lw = document.getElementById('leinwand'), lwImg = lw.querySelector('img'), lwTxt = lw.querySelector('p');
   const gross = f => { lwImg.src = f.querySelector('img').src; lwTxt.textContent = f.querySelector('figcaption').textContent; lw.classList.add('auf'); };
   document.querySelectorAll('figure.klickbild').forEach(f => { f.addEventListener('click', () => gross(f)); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gross(f); } }); });
-  const apk = document.getElementById('apkKnopf');
-  if (apk && apk.dataset.apk) { apk.href = apk.dataset.apk; apk.hidden = false; document.getElementById('apkBald').hidden = true; }
+  // Android hat seit 08.12. sein eigenes Feld auf der Download-Seite; alte Links dorthin umleiten
+  if (/^#android/.test(location.hash)) location.replace('download.html#android');
   const zu = () => lw.classList.remove('auf');
   lw.addEventListener('click', zu); addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
 })();
