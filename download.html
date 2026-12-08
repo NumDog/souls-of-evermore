@@ -421,6 +421,27 @@
   .dl-symbol { width: 64px; height: auto; border-radius: 14px; flex: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
   .dl-symbol.pix { border: 1px solid var(--line2); }
   @media (max-width: 900px) { .dl-raster { grid-template-columns: 1fr; } }
+  /* Geraete-Auswahl */
+  .dl-lead { color: var(--mut); max-width: 640px; margin: 14px auto 0; }
+  .dl-wahl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 1120px; margin: 34px auto 40px; }
+  .dl-kachel { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 24px 12px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); color: var(--ink); text-decoration: none; transition: transform .2s, border-color .2s, background .2s; }
+  .dl-kachel:hover { transform: translateY(-3px); border-color: var(--line2); background: rgba(255,255,255,.05); }
+  .dl-kachel.aktiv { border-color: var(--gold); background: rgba(242,178,51,.08); box-shadow: 0 0 24px rgba(242,178,51,.15); }
+  .dl-kachel img, .dl-kachel .dl-ikon { width: 72px; height: 72px; border-radius: 17px; margin-bottom: 8px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
+  .dl-kachel b { font-size: 1.08rem; }
+  .dl-kachel span:last-child { font-size: .78rem; color: var(--mut); line-height: 1.35; }
+  .dl-ikon { display: grid; place-items: center; background: #1c1c1f; border: 1px solid var(--line2); }
+  .dl-ikon.bps { font: 700 1.05rem var(--mono); color: var(--gold); }
+  .dl-ikon.win { background: linear-gradient(145deg, #0f2a4a, #0a1a2e); }
+  .dl-svg { width: 60%; height: 60%; fill: #5fb4ff; }
+  .dl-symbol.dl-ikon { width: 64px; height: 64px; }
+  .dl-panel { scroll-margin-top: calc(var(--kopf-h, 70px) + 16px); }
+  .dl-js .dl-panel:not(.offen) { display: none; }
+  .dl-js .dl-panel.offen { animation: dlauf .35s ease both; }
+  @keyframes dlauf { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .dl-bildkarte { align-items: center; justify-content: center; }
+  .dl-handy { width: 100%; max-width: 300px; height: auto; }
+  @media (max-width: 900px) { .dl-wahl { grid-template-columns: repeat(2, 1fr); } .dl-wahl .dl-kachel:last-child { grid-column: 1 / -1; } }
   .mackarte { max-width: 880px; margin: 0 auto; padding: 26px 28px; }
   .mackarte ul.punkte { margin: 0 0 18px; }
   .mackarte .knoepfe { margin: 0 0 14px; }
@@ -502,8 +523,19 @@
 <section id="download" class="dl-seite">
   <div class="kopfzeile">
     <p class="oben">Download</p>
-    <h1 class="dl-titel"><span class="g">Patch oder Mac-App –</span> <span class="r">du hast die Wahl.</span></h1>
+    <h1 class="dl-titel"><span class="g">Wähle</span> <span class="r">dein Gerät.</span></h1>
+    <p class="dl-lead">Souls of Evermore gibt es für iPhone, Android und Mac – oder als Patch für jeden Emulator. Tipp auf dein Gerät, dann siehst du alles Weitere.</p>
   </div>
+
+  <nav class="dl-wahl" aria-label="Gerät wählen">
+    <a class="dl-kachel" href="#iphone" data-ziel="iphone"><img src="img/emudox_symbol.webp" alt="" width="72" height="72"><b>iPhone</b><span>EmuDox · App Store</span></a>
+    <a class="dl-kachel" href="#android" data-ziel="android"><img src="img/emudox_symbol.webp" alt="" width="72" height="72"><b>Android</b><span>EmuDox · APK</span></a>
+    <a class="dl-kachel" href="#mac" data-ziel="mac"><img src="img/emubox_symbol.webp" alt="" width="72" height="72"><b>Mac</b><span>EmuBox · Apple Silicon &amp; Intel</span></a>
+    <a class="dl-kachel" href="#windows" data-ziel="windows"><span class="dl-ikon win"><svg class="dl-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="7" width="15.5" height="15.5" rx="2"/><rect x="7" y="25.5" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="25.5" width="15.5" height="15.5" rx="2"/></svg></span><b>Windows</b><span>Patch + Emulator</span></a>
+    <a class="dl-kachel" href="#patch" data-ziel="patch"><span class="dl-ikon bps">BPS</span><b>Nur Patch</b><span>Linux · RetroArch · andere</span></a>
+  </nav>
+
+  <div class="dl-panel" id="patch">
   <div class="dl-raster">
     <article class="karte leucht dl-karte">
       <div class="dl-kopf"><img class="dl-symbol" src="img/titel_cover_klein.webp" alt="" width="64" height="49"><div><p class="marke-klein">Windows · Linux · RetroArch</p><h3>Patch v1222 Beta</h3></div></div>
@@ -518,7 +550,44 @@
       <p class="mac-sha"><span>SHA-256 · Souls-of-Evermore-v1222-beta.bps</span><code>f96bcdbabc63a891756f76652d6ad93324f3063d48a2101b187ecba12095d117</code></p>
       <p class="leise klein"><a href="index.html#anleitung">So spielst du</a> · <a href="audit.html#r1212">Audit v1212</a> · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
     </article>
-    <article class="karte leucht dl-karte" id="mac" style="--v:.06s">
+    <article class="karte leucht dl-karte">
+      <div class="dl-kopf"><div class="dl-symbol ra-symbol" aria-hidden="true">BPS</div><div><p class="marke-klein">Windows · Linux · andere</p><h3>Patchen mit dem BPS-Patch</h3></div></div>
+      <ol class="dl-schritte">
+        <li>Den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1222-beta/Souls-of-Evermore-v1222-beta.bps" download>BPS-Patch</a> von GitHub laden.</li>
+        <li>Den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser öffnen (oder Flips), deine ROM und den Patch wählen und anwenden. Die ROM wird dabei nicht hochgeladen.</li>
+        <li>Die fertige ROM in <b>RetroArch mit Snes9x</b> starten (oder Mesen, snes9x, bsnes).</li>
+      </ol>
+      <p class="leise">Läuft das Spiel stellenweise langsam: <a href="ruckeln.html">Übertaktung einschalten</a>.</p>
+    </article>
+  </div>
+  </div>
+
+  <div class="dl-panel" id="windows">
+  <div class="dl-raster">
+    <article class="karte leucht dl-karte">
+      <div class="dl-kopf"><span class="dl-symbol dl-ikon win"><svg class="dl-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="7" width="15.5" height="15.5" rx="2"/><rect x="7" y="25.5" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="25.5" width="15.5" height="15.5" rx="2"/></svg></span><div><p class="marke-klein">Windows 10 · 11</p><h3>Souls of Evermore unter Windows</h3></div></div>
+      <ul class="punkte">
+        <li>Unter Windows brauchst du keine eigene App: den <b>BPS-Patch</b> auf deine eigene deutsche ROM anwenden und in einem Emulator spielen.</li>
+        <li>Empfohlen: <b>Mesen</b> oder <b>RetroArch</b> mit dem Kern <b>Nintendo - SNES / SFC (Snes9x)</b>.</li>
+        <li>Ruckelt es in vollen Szenen, „Reduce Slowdown“ bzw. die Übertaktung einschalten – <a href="ruckeln.html">so geht’s</a>.</li>
+        <li><b>Keine ROM enthalten.</b></li>
+      </ul>
+      <div class="knoepfe"><a class="knopf" href="#patch" data-ziel="patch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Zum Patch-Download</a></div>
+    </article>
+    <article class="karte leucht dl-karte">
+      <div class="dl-kopf"><span class="dl-symbol dl-ikon win"><svg class="dl-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="7" width="15.5" height="15.5" rx="2"/><rect x="7" y="25.5" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="25.5" width="15.5" height="15.5" rx="2"/></svg></span><div><p class="marke-klein">In drei Schritten</p><h3>So spielst du unter Windows</h3></div></div>
+      <ol class="dl-schritte">
+        <li>Den BPS-Patch unter <a href="#patch" data-ziel="patch">„Nur Patch“</a> laden.</li>
+        <li>Den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser öffnen (oder Flips), deine ROM und den Patch wählen und anwenden. Die ROM wird dabei nicht hochgeladen.</li>
+        <li>Die fertige ROM in <b>Mesen</b> oder <b>RetroArch mit Snes9x</b> starten.</li>
+      </ol>
+    </article>
+  </div>
+  </div>
+
+  <div class="dl-panel" id="mac">
+  <div class="dl-raster">
+    <article class="karte leucht dl-karte">
       <div class="dl-kopf"><img class="dl-symbol" src="img/emubox_symbol.webp" alt="EmuBox-Symbol" width="64" height="64"><div><p class="marke-klein">Am Mac · Apple Silicon und Intel</p><h3>EmuBox</h3></div></div>
       <ul class="punkte">
         <li><b>Läuft nativ auf Apple Silicon und Intel-Macs</b>, auf Souls of Evermore abgestimmt. <b>Kostenlos, nicht kommerziell.</b></li>
@@ -532,6 +601,17 @@
       <p class="dl-emu" hidden></p>
       <p class="mac-sha"><span>SHA-256 · EmuBox-universal-v8.1-2026-12-06.dmg · 49 057 719 Byte</span><code>5ce07d1479c5d010c0302a2aa6cc5084a7310dbe1070ba806a72e2752e61d5f6</code></p>
       <p class="leise klein">EmuBox ist eine inoffizielle, veränderte Ausgabe von OpenEmu – nicht vom OpenEmu-Team und von ihm weder unterstützt noch empfohlen. Signiert und von Apple notarisiert. Enthalten: OpenEmu (BSD-Lizenz), ein veränderter Snes9x-Kern (Snes9x-Lizenz: nur nicht-kommerziell, kostenlos weitergegeben), Bibliotheken unter LGPL 2.1, MIT, Apache 2.0 und GPL 2. Einzelheiten in den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/emubox-v8.1-2026-12-06/HINWEISE.txt">Lizenzhinweisen</a>.</p>
+    </article>
+    <article class="karte leucht dl-karte">
+      <div class="dl-kopf"><img class="dl-symbol" src="img/emubox_symbol.webp" alt="" width="64" height="64"><div><p class="marke-klein">Mac · empfohlen</p><h3>Patchen mit EmuBox</h3></div></div>
+      <ol class="dl-schritte">
+        <li>EmuBox oben laden und starten.</li>
+        <li>Oben den Reiter <b>„Patcher“</b> öffnen.</li>
+        <li>Deine eigene deutsche Original-ROM <i>Secret of Evermore</i> in das Feld ziehen.</li>
+        <li>EmuBox prüft die ROM, lädt den aktuellen Patch von GitHub, spielt ihn auf und legt <b>„Souls of Evermore“</b> in die Mediathek.</li>
+      </ol>
+      <p class="leise"><b>Du brauchst keine Patch-Datei, EmuBox lädt sie selbst.</b> Die Original-ROM bleibt unverändert, Spielstände bleiben bei Updates erhalten. Kein externer Patcher nötig.</p>
+      <figure class="klickbild dl-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher-Reiter von EmuBox"><img src="img/openemu_patcher.webp" alt="Patcher-Reiter von EmuBox mit Feld für die deutsche Original-ROM und darunter dem Patcher für alle Spiele" width="1200" height="639" loading="lazy"><figcaption>Der Reiter „Patcher“ – unten gibt es zusätzlich einen Patcher für alle Spiele (BPS, IPS, UPS).</figcaption></figure>
     </article>
   </div>
 
@@ -565,32 +645,47 @@
       <ul><li>Erste Ausgabe: läuft nativ auf Apple Silicon und Intel, <b>Übertaktung je Spiel</b> (Aus / Mittel / Max) und Reiter <b>„Patcher“</b> für Souls of Evermore</li><li>Meldet keine Updates mehr – bitte die aktuelle EmuBox laden</li></ul>
     </div>
   </div>
-
-  <div class="kopfzeile dl-weg-kopf" id="patchen">
-    <p class="oben">Patchen</p>
-    <h2><span class="g">Zwei Wege</span> <span class="r">ins Spiel.</span></h2>
   </div>
+
+  <div class="dl-panel" id="iphone">
   <div class="dl-raster">
     <article class="karte leucht dl-karte">
-      <div class="dl-kopf"><img class="dl-symbol" src="img/emubox_symbol.webp" alt="" width="64" height="64"><div><p class="marke-klein">Mac · empfohlen</p><h3>Patchen mit EmuBox</h3></div></div>
-      <ol class="dl-schritte">
-        <li><a href="#mac">EmuBox</a> laden und starten.</li>
-        <li>Oben den Reiter <b>„Patcher“</b> öffnen.</li>
-        <li>Deine eigene deutsche Original-ROM <i>Secret of Evermore</i> in das Feld ziehen.</li>
-        <li>EmuBox prüft die ROM, lädt den aktuellen Patch von GitHub, spielt ihn auf und legt <b>„Souls of Evermore“</b> in die Mediathek.</li>
-      </ol>
-      <p class="leise"><b>Du brauchst keine Patch-Datei, EmuBox lädt sie selbst.</b> Die Original-ROM bleibt unverändert, Spielstände bleiben bei Updates erhalten. Kein externer Patcher nötig.</p>
-      <figure class="klickbild dl-bild" tabindex="0" role="button" aria-label="Bild groß ansehen: Patcher-Reiter von EmuBox"><img src="img/openemu_patcher.webp" alt="Patcher-Reiter von EmuBox mit Feld für die deutsche Original-ROM und darunter dem Patcher für alle Spiele" width="1200" height="639" loading="lazy"><figcaption>Der Reiter „Patcher“ – unten gibt es zusätzlich einen Patcher für alle Spiele (BPS, IPS, UPS).</figcaption></figure>
+      <div class="dl-kopf"><img class="dl-symbol" src="img/emudox_symbol.webp" alt="EmuDox-Symbol" width="64" height="64"><div><p class="marke-klein">iPhone · App Store</p><h3>EmuDox</h3></div></div>
+      <ul class="punkte">
+        <li><b>Kostenlos im App Store</b> – ohne Werbung, ohne Tracking, ohne Käufe.</li>
+        <li><b>Souls of Evermore einrichten:</b> deine eigene deutsche Original-ROM hinzufügen, EmuDox fragt „Souls of Evermore patchen?“ und holt den Patch selbst.</li>
+        <li>Hochformat mit Touch-Tasten oder quer, Controller (PlayStation, Xbox, MFi), Vorspulen und Übertaktung.</li>
+        <li>Spielstände gleichen sich über iCloud mit <b>EmuBox</b> am Mac ab.</li>
+        <li><b>Keine ROM enthalten.</b></li>
+      </ul>
+      <div class="knoepfe"><a class="knopf" href="https://apps.apple.com/de/app/emudox/id6841359181" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Im App Store laden</a> <a class="knopf geist" href="iphone.html">Mehr zur iPhone-App</a></div>
+      <p class="leise klein"><a href="https://numdog.github.io/emudox/">Datenschutz &amp; Support</a></p>
     </article>
+    <article class="karte leucht dl-karte dl-bildkarte">
+      <img class="dl-handy" src="img/emudox3d-l_souls-titel.webp" alt="Souls of Evermore in EmuDox auf dem iPhone" loading="lazy">
+    </article>
+  </div>
+  </div>
+
+  <div class="dl-panel" id="android">
+  <div class="dl-raster">
     <article class="karte leucht dl-karte">
-      <div class="dl-kopf"><div class="dl-symbol ra-symbol" aria-hidden="true">BPS</div><div><p class="marke-klein">Windows · Linux · andere</p><h3>Patchen mit dem BPS-Patch</h3></div></div>
-      <ol class="dl-schritte">
-        <li>Den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1222-beta/Souls-of-Evermore-v1222-beta.bps" download>BPS-Patch</a> von GitHub laden.</li>
-        <li>Den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser öffnen (oder Flips), deine ROM und den Patch wählen und anwenden. Die ROM wird dabei nicht hochgeladen.</li>
-        <li>Die fertige ROM in <b>RetroArch mit Snes9x</b> starten (oder Mesen, snes9x, bsnes).</li>
-      </ol>
-      <p class="leise">Läuft das Spiel stellenweise langsam: <a href="ruckeln.html">Übertaktung einschalten</a>.</p>
+      <div class="dl-kopf"><img class="dl-symbol" src="img/emudox_symbol.webp" alt="EmuDox-Symbol" width="64" height="64"><div><p class="marke-klein">Android · ab Android 9</p><h3>EmuDox für Android</h3></div></div>
+      <ul class="punkte">
+        <li>Dieselbe App wie auf dem iPhone: Snes9x mit Übertaktung, der Souls-of-Evermore-Patcher, Controller und Spielstände. <b>Kostenlos, ohne Werbung, ohne Tracking.</b></li>
+        <li><b>Neu in 1.2:</b> Deutsch und Englisch, die App folgt der Sprache deines Handys. <b>Seit 1.1:</b> Facecam – dein Gesicht als Fenster hinter den Touch-Tasten, das Freistellen läuft nur auf dem Handy.</li>
+        <li><b>Kein Play Store:</b> APK laden, antippen, „Aus dieser Quelle zulassen“ bestätigen. Ein Update installierst du einfach darüber, Spielstände bleiben.</li>
+        <li>Statt iCloud wählst du einen eigenen Speicherordner. „Zu zweit“ kommt später.</li>
+        <li><b>Keine ROM enthalten.</b></li>
+      </ul>
+      <div class="knoepfe"><a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/emudox-android-1.2-2026-12-08/EmuDox-Android-1.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>APK herunterladen (34 MB)</a> <a class="knopf geist" href="iphone.html#android">Mehr zu Android</a></div>
+      <p class="mac-sha"><span>SHA-256 · EmuDox-Android-1.2.apk · 34 013 783 Byte</span><code>ebf9650be2b82b18dccc81675aab842579fd4f0d6c8edf94645fdce83a0b4a5b</code></p>
+      <p class="leise klein">Signiert, Zertifikat (SHA-256): 5B:7B:2B:DA:43:C2:90:62:D2:D7:8D:66:88:A0:9A:F7:72:45:88:19:40:16:58:E1:F5:71:F3:90:09:3E:E9:BB</p>
     </article>
+    <article class="karte leucht dl-karte dl-bildkarte">
+      <img class="dl-handy" src="img/emudox3d-l_bibliothek.webp" alt="Bibliothek in EmuDox mit Souls of Evermore" loading="lazy">
+    </article>
+  </div>
   </div>
 </section>
 </main>
@@ -653,6 +748,28 @@
       ziel.textContent = (v ? v + ' · ' : '') + f(n) + '× heruntergeladen' + (alle > n ? ' · alle Versionen ' + f(alle) + '×' : '');
       ziel.hidden = false;
     }).catch(() => {});
+})();
+</script>
+<script>
+// Geraete-Auswahl: Kachel zeigt das passende Feld; alte Links wie #mac oder #mac-neu oeffnen es ebenso
+(() => {
+  document.body.classList.add('dl-js');
+  const felder = [...document.querySelectorAll('.dl-panel')], kacheln = [...document.querySelectorAll('.dl-kachel')];
+  const zeige = (id, ziel, rollen) => {
+    const feld = felder.find(f => f.id === id); if (!feld) return;
+    felder.forEach(f => f.classList.toggle('offen', f === feld));
+    kacheln.forEach(k => k.classList.toggle('aktiv', k.dataset.ziel === id));
+    if (rollen) (ziel || feld).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  document.querySelectorAll('[data-ziel]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.ziel); zeige(a.dataset.ziel, null, true);
+  }));
+  const ausHash = rollen => {
+    const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+    const el = document.getElementById(h); if (!el) return;
+    const feld = el.closest('.dl-panel'); if (feld) zeige(feld.id, el === feld ? null : el, rollen);
+  };
+  ausHash(true); addEventListener('hashchange', () => ausHash(true));
 })();
 </script>
 </body>

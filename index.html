@@ -522,10 +522,9 @@
     <h1 class="rein" style="--v:.08s;font-size:clamp(2.2rem,4.8vw,3.7rem)">Secret of Evermore <span class="r" style="white-space:nowrap">als Soulslike.</span><span class="h1-story">Hilf <span class="g">Nina</span>, ihren Vater <span class="r">Satoshi</span> zu finden.</span></h1>
     <p class="lead rein" style="--v:.16s"><b>Souls of Evermore</b> macht aus dem SNES-Klassiker <i>Secret of Evermore</i> ein neues Abenteuer: eine <b>neue Story</b>, die <b>neue spielbare Begleiterin Nina</b>, eine <b>Börse</b>, an der du mit vielen Devisen handelst, Geld verdienst und davon Upgrades für deine Waffen kaufst, Boss-Remakes und die <b>Souls Cave</b> mit 99 Untergeschossen – härter, mit Dark-Souls-Tod und New Game+.</p>
     <div class="knoepfe rein" style="--v:.24s">
-      <a class="knopf" href="https://github.com/NumDog/souls-of-evermore/releases/download/v1222-beta/Souls-of-Evermore-v1222-beta.bps" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>BPS-Patch für Windows/Linux (v1222)
+      <a class="knopf" href="download.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Herunterladen
       </a>
-      <a class="knopf geist" href="download.html#mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>EmuBox für Mac</a>
       <a class="knopf geist" href="#anleitung">So spielst du</a>
     </div>
     <p class="dl-zahl rein" style="--v:.26s" hidden></p>
@@ -1250,7 +1249,7 @@
 // Download-Zahl live von GitHub (nur oeffentliche Daten, ohne Token); bei Fehler bleibt die Zeile unsichtbar
 (() => {
   const ziele = document.querySelectorAll('.dl-zahl'); if (!ziele.length) return;
-  const link = document.querySelector('a.knopf[href*="/releases/download/v"]'); if (!link) return;
+  const link = document.querySelector('a[href*="/releases/download/v"][href$=".bps"]'); if (!link) return;
   const tag = link.getAttribute('href').split('/releases/download/')[1].split('/')[0];
   fetch('https://api.github.com/repos/NumDog/souls-of-evermore/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => r.ok ? r.json() : Promise.reject())
