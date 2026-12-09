@@ -462,6 +462,7 @@
   .mackarte .leise.klein { color: var(--dim); font-size: .82rem; margin: 0; }
   .storyneu { margin-top: 16px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 230px; gap: 22px; align-items: center; }
   .klickbild { margin: 0; cursor: zoom-in; }
+  .storybilder { display: grid; gap: 18px; }
   .storyvideo { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 14px; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; background: #000; }
   .klickbild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; transition: transform .2s var(--ease), border-color .2s; }
   .klickbild:hover img, .klickbild:focus-visible img { transform: translateY(-2px); border-color: var(--gold); }
@@ -885,14 +886,20 @@
   <div class="karte leucht rein storyneu">
     <div>
       <h4>Was ist neu an der Story?</h4>
-      <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto. Der Professor heißt im Spiel <b>Zweistein</b> – sein echter Name ist Nakamoto. Sein Sohn <b>Harald</b> hat in Evermore Bitcoin erfunden – und ist danach spurlos verschwunden. Haralds Tochter <b>Nina</b> sucht ihn, mit Pfeil und Bogen und mit ihrer Tante <b>Feuerauge</b> (Zora Nakamoto). Gegen sie: die Bänker um Edgar und ihre Roboter-Doppelgänger, die Bitcoin zerstören wollen. Rund 150 neue Texte, ein Vulkan, der immer heißer wird, und ein neuer Abspann.</p>
+      <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto. Der Professor heißt im Spiel <b>Zweistein</b> – sein echter Name ist Nakamoto. Sein Sohn <b>Harald</b> hat in Evermore Bitcoin erfunden – und ist danach spurlos verschwunden. Haralds Tochter <b>Nina</b> sucht ihn, mit Pfeil und Bogen und mit ihrer Tante <b>Feuerauge</b> (Zora Nakamoto). Gegen sie: die Bänker um Edgar und ihre Roboter-Doppelgänger, die Bitcoin zerstören wollen. Ganz unten wartet Satoshis Versteck – mit seinem Tagebuch. Rund 150 neue Texte, ein Vulkan, der immer heißer wird, und ein neuer Abspann.</p>
       <video class="storyvideo" controls preload="none" playsinline poster="img/story_poster.jpg" width="866" height="680"><source src="img/story.mp4" type="video/mp4">Dein Browser kann das Video nicht abspielen. <a href="img/story.mp4">Video laden</a></video>
       <p class="leise klein">Szene aus dem Spiel: Nina trifft in Gothica ihre Mutter wieder.</p>
     </div>
+    <div class="storybilder">
     <figure class="klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Satoshis Spur">
       <img class="pix" src="img/speicherstick.png" alt="Spielszene: Textfenster „Ein hitzebeständiger Speicherstick!“" width="768" height="672" loading="lazy">
       <figcaption>Satoshis Spur – ein hitzebeständiger Speicherstick</figcaption>
     </figure>
+    <figure class="klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Satoshis Versteck">
+      <img class="pix" src="img/satoshi_versteck.webp" alt="Spielszene: Satoshis Versteck mit Bitcoin-Bild, Bildschirmen und Tagebuch" width="876" height="662" loading="lazy">
+      <figcaption>Finde Satoshis Versteck – und sein Tagebuch</figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
