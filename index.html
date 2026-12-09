@@ -439,6 +439,7 @@
   .seed-woerter li { counter-increment: w; font: 600 .92rem/1.2 var(--mono); color: var(--ink); padding: 9px 10px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .seed-woerter li::before { content: counter(w) " "; color: var(--gold); font-weight: 500; font-size: .75rem; }
   .seed-woerter figcaption { margin-top: 12px; font-size: .8rem; color: var(--dim); text-align: center; }
+  .seed-rechts { position: relative; z-index: 1; display: grid; gap: 18px; min-width: 0; }
   .seed-ehrlich { position: relative; z-index: 1; margin: 18px 0 0; font-size: .86rem; color: var(--mut); }
   @media (max-width: 860px) { .seed-karte { grid-template-columns: 1fr; } }
   @media (max-width: 420px) { .seed-woerter ol { grid-template-columns: repeat(2, 1fr); } }
@@ -592,7 +593,7 @@
       <a class="knopf geist" href="#anleitung">So spielst du</a>
     </div>
     <p class="dl-zahl rein" style="--v:.26s" hidden></p>
-    <p class="hinweis rein" style="--v:.28s"><b>Am Mac</b> brauchst du keine Patch-Datei: EmuBox lädt sie selbst. Nur der Patch – du brauchst deine eigene, legal erworbene deutsche ROM. Fan-Projekt, alle Bitcoins im Spiel sind Spielgeld. · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
+    <p class="hinweis rein" style="--v:.28s"><b>Mit unseren Apps</b> brauchst du keine Patch-Datei: EmuDox und EmuBox laden sie selbst. Nur der Patch – du brauchst deine eigene, legal erworbene deutsche ROM. Fan-Projekt, alle Bitcoins im Spiel sind Spielgeld. · <a href="https://github.com/NumDog/souls-of-evermore/releases" target="_blank" rel="noopener">Alle Releases</a></p>
     <div class="chips rein" style="--v:.32s">
       <span class="chip"><i>₿</i> Quest: Satoshis Wallet</span>
       <span class="chip"><i>♥</i> Neue Begleiterin Nina</span>
@@ -712,6 +713,13 @@
       <div><p class="marke-klein">Einmal pro Durchgang</p><h3>Der Goldene Vulgor</h3>
         <p>Startet <b>fünfmal so stark</b> und wächst mit jedem Sieg weiter – seine <b>Larven</b> und die <b>Rache-Raptoren</b> danach wachsen mit. Die Stufe steht in der Lebensleiste. Im <b>Video</b> siehst du ihn im Kampf – mit den neuen <b>Sprungattacken</b>.</p></div>
     </article>
+    <article class="karte leucht rein">
+      <div class="bildfeld video">
+        <a class="video-start poster" href="https://www.youtube.com/watch?v=iFSZzVZwMoY" data-yt="iFSZzVZwMoY" target="_blank" rel="noopener" aria-label="Video abspielen: Souls of Evermore – Intro"><img src="img/intro_poster.webp" alt="Titelbild Souls of Evermore Remaster 2026: der Junge, Nina und der Hund vor einer Burg unter rotem Mond" width="1280" height="720" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-titel">Souls of Evermore – Intro</span></a>
+      </div>
+      <div><p class="marke-klein">Video</p><h3>Das Intro</h3>
+        <p>So beginnt dein Abenteuer: Sieh dir das <b>Intro</b> von Souls of Evermore an – direkt hier oder auf <a href="https://www.youtube.com/watch?v=iFSZzVZwMoY" target="_blank" rel="noopener">YouTube</a>.</p></div>
+    </article>
   </div>
   <div class="mehr-raster" style="margin-top:16px">
     <div class="karte leucht rein"><h4>Cybermax</h4><p>Neu im Boss-Pool der Souls Cave und im Boss-Marathon.</p></div>
@@ -766,6 +774,8 @@
       </div>
       <p class="seed-ehrlich">Für deine Spielwelt gedacht – das Spiel sagt selbst: <b>Nie eine echte Wallet-Seed nutzen.</b></p>
     </div>
+    <div class="seed-rechts">
+    <div class="bildfeld"><a class="video-start poster familie" href="img/welt_seed.mp4" data-mp4="img/welt_seed.mp4" aria-label="Video abspielen: Welt-Seed würfeln auf dem Super Nintendo"><img src="img/welt_seed.webp" alt="Spielszene: Welt-Seed würfeln – Bits 52 von 128, Hinweis „Nie echte Wallet-Seed nutzen!“" width="1020" height="680" loading="lazy"><span class="video-play glas" aria-hidden="true"></span><span class="video-titel">Welt-Seed würfeln</span></a></div>
     <figure class="seed-woerter">
       <ol aria-label="Offizieller BIP39-Testvektor">
         <li>legal</li><li>winner</li><li>thank</li><li>year</li><li>wave</li><li>sausage</li>
@@ -773,6 +783,7 @@
       </ol>
       <figcaption>Beispiel: der offizielle BIP39-Testvektor (Entropie 7f 7f … 7f) – keine echte Seed.</figcaption>
     </figure>
+    </div>
   </article>
 </section>
 
@@ -942,7 +953,7 @@
     <h2><span class="g">Spielen.</span> <span class="r">Fehler finden.</span> Mithelfen.</h2>
     <p>Souls of Evermore ist noch in der Beta – und wird mit jeder Rückmeldung besser. Spiel die aktuelle Version, such nach Fehlern und erzähl, was dir gefällt oder fehlt. Jeder gefundene Fehler und jede Idee hilft, das Spiel weiterzuentwickeln.</p>
     <div class="aufruf-schritte">
-      <div><i>01</i><b>Spielen</b><span>Am Mac EmuBox laden, sonst den Patch auf deine deutsche ROM anwenden – und los – am besten auch mal in der Souls Cave und an der Börse.</span></div>
+      <div><i>01</i><b>Spielen</b><span>Die App für dein Gerät laden (oder den Patch auf deine deutsche ROM anwenden) – und los – am besten auch mal in der Souls Cave und an der Börse.</span></div>
       <div><i>02</i><b>Fehler melden</b><span>Hängt etwas, stimmt ein Wert nicht oder klingt etwas komisch? Schreib kurz, wo es passiert ist – am besten mit Screenshot und Spielstand.</span></div>
       <div><i>03</i><b>Ideen einbringen</b><span>Neue Bosse, Items, Story oder Balance: Im Forum sammeln wir Vorschläge für die nächsten Versionen.</span></div>
     </div>
@@ -958,17 +969,16 @@
   <div class="kopfzeile rein">
     <p class="oben">Neu: Die Souls Cave</p>
     <h2><span class="g">99 Untergeschosse.</span> <span class="r">Ein Leben.</span></h2>
-    <p>Ein eigener Zufalls-Dungeon mit 99 Untergeschossen – Eingang am Brunnen. Nimm alles mit hinein und farme Waffen, Orbs, Formeln, Erfahrung und Gold. Die Gegner passen sich deinem Level an und werden mit jedem Stockwerk um 10&nbsp;% stärker.</p>
+    <p>Ein eigener Zufalls-Dungeon mit 99 Untergeschossen – Eingang am Brunnen. Nimm alles mit hinein und farme Waffen, Orbs, Formeln, Erfahrung und Gold. Die Gegner werden mit jedem Untergeschoss stärker – bis Level 999 ganz unten.</p>
   </div>
   <div class="cave">
     <div class="karte leucht rein">
       <ul class="punkte">
-        <li><b>Das Schachbrett ist der Knotenpunkt</b> jedes Stockwerks – ohne Monster. Von dort führen vier Zugänge in zufällig gewürfelte Räume aus dem ganzen Spiel, jedes Mal neu.</li>
-        <li><b>Säubern:</b> Erledige alle Monster eines Raums – dann wirst du zurück zum Schachbrett gebracht und der Zugang wird versiegelt.</li>
-        <li><b>Bosse:</b> Auf jedem 5. Untergeschoss (U5, U10, U15 …) wartet oben ein zufälliger Boss, deutlich stärker als im Spiel. Sieg bringt einen Waffen-Orb.</li>
-        <li><b>Die große Treppe</b> in der Mitte öffnet sich erst, wenn alle Zugänge gesäubert und der Boss besiegt ist.</li>
-        <li><b>Beute:</b> Jedes Monster lässt etwas fallen, selten sogar eine Formel, Waffe, einen Talisman oder eine Rüstung. Truhen, Kürbisse und Schnüffelstellen der Räume sind wieder voll.</li>
-        <li><b>Tod wie in Dark Souls:</b> Stirbst du, ist alles weg, was du in der Höhle gefunden hast – du stehst wieder mit dem Stand vom Betreten am Brunnen. Nur die seltene <b>Gotteshand</b> bringt dich mitsamt Beute heraus.</li>
+        <li><b>Das Schachbrett ist der Knotenpunkt</b> jedes Stockwerks – ohne Monster. Vier Türen führen weiter: in Städte, zu Bossen und in Zufallsräume.</li>
+        <li><b>Die große Treppe</b> in der Mitte öffnet sich, sobald du 3 der 4 Türen geschafft hast.</li>
+        <li><b>Beute:</b> Monster lassen Beute fallen, ganz selten sogar eine Formel, Waffe, einen Talisman oder eine Rüstung. Truhen, Kürbisse und Schnüffelstellen der Räume sind wieder voll.</li>
+        <li><b>Tod wie in Dark Souls:</b> Stirbst du, landest du wieder auf dem Schachbrett. Dein Geld und deine Erfahrung bleiben im Sterbekreis liegen – hol sie dir zurück, bevor du noch einmal stirbst oder das Stockwerk wechselst. Bitcoin, Gold und Silber verlierst du nie.</li>
+        <li><b>Gotteshand:</b> ganz selten als Beute oder für 100&nbsp;000 im Höhlenladen. Sie bringt dich mitsamt Beute aus der Höhle und merkt sich dein tiefstes Untergeschoss als Warp-Ziel.</li>
       </ul>
     </div>
     <div class="rein" style="--v:.12s">
@@ -1043,11 +1053,12 @@
   </div>
   <ol class="schritte">
     <li class="rein">Besorge dir deine eigene <b>deutsche ROM</b> von <i>Secret of Evermore</i> (SNES). Prüfsumme der passenden Datei (ohne Kopfteil): <code>CRC32 27F60E77</code>.</li>
-    <li class="rein"><b>Am Mac:</b> Lade nur <a href="download.html#mac">EmuBox</a> und zieh deine ROM in den Reiter „Patcher“ – fertig, die Patch-Datei holt EmuBox selbst. Weiter mit Schritt 5.<br><b>Windows / Linux:</b> Lade den <a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1245-beta/Souls-of-Evermore-v1245-beta.bps" download>BPS-Patch</a> herunter.</li>
-    <li class="rein"><b>Windows / Linux:</b> Öffne den <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> im Browser (oder Floating IPS / Flips), wähle deine ROM und den Patch und klicke auf „Patch anwenden“.</li>
-    <li class="rein">Starte die neue ROM in deinem Emulator (z. B. OpenEmu, snes9x, Mesen, RetroArch). Im Titelbild steht dann <b>SOULS of EVERMORE</b>.</li>
+    <li class="rein">Lade die kostenlose App für dein Gerät: <b>iPhone</b> – <a href="download.html#iphone">EmuDox</a> aus dem App Store · <b>Android</b> – <a href="download.html#android">EmuDox</a> als APK · <b>Mac</b> – <a href="download.html#mac">EmuBox</a> · <b>Windows</b> – <a href="download.html#windows">EmuDox</a> (Testversion).</li>
+    <li class="rein">Füge in der App deine ROM hinzu (am Mac und unter Windows im Reiter „Patcher“). Die App holt den Patch selbst und richtet Souls of Evermore ein – eine Patch-Datei brauchst du nicht. Am Mac und am iPhone meldet sie neue Versionen von selbst.</li>
+    <li class="rein">Starte Souls of Evermore in der App. Im Titelbild steht dann <b>SOULS of EVERMORE</b>.</li>
     <li class="rein">Bei „Neues Spiel“ erscheint das Einstellungsmenü: Gegner, Schwierigkeit, Fundsachen und Händler wählen – mit <b>Start</b> geht’s los.</li>
   </ol>
+  <p class="leise mitte rein" style="margin-top:18px">Lieber ein eigener Emulator, z.&nbsp;B. unter Linux oder mit RetroArch? Dann den <a href="download.html#patch">BPS-Patch</a> laden und im <a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">Rom Patcher JS</a> anwenden – Anleitung auf der <a href="download.html#patch">Download-Seite</a>.</p>
 </section>
 
 <section id="schwierigkeit">
@@ -1144,7 +1155,7 @@
   <div class="zeitleiste">
     <div class="version neu rein">
       <h3>v1245 Beta <span class="marker">aktueller Download</span></h3>
-      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1245-beta/Souls-of-Evermore-v1245-beta.bps" download>BPS-Patch v1245 (Windows/Linux)</a> · <a href="download.html#mac">Mac: OpenEmu SoE-Edition</a></p>
+      <p><a href="https://github.com/NumDog/souls-of-evermore/releases/download/v1245-beta/Souls-of-Evermore-v1245-beta.bps" download>BPS-Patch v1245 (eigener Emulator)</a> · <a href="download.html">Apps: EmuDox (iPhone, Android, Windows) · EmuBox (Mac)</a></p>
       <p class="leise"><b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
       <ul><li><b>Neu</b>: Besonderes-Ring: „Alles +1“ für 1000 BTC, ab U1 zu haben (Heil-Items bekommen +N); Alle 8 Würfel gibt es ab U1. Der Welt-Würfel (10 000 BTC) würfelt die ganze Welt neu und setzt Kisten und Schnüffelstellen zurück; Bosse: zweite Phase bei Cybermax, Drache und Fratzenwand; Boss-Umbauten jetzt überall und stärker; Ninas Ladeleiste zeigt auch die Ladung, wenn die KI sie steuert</li><li><b>Geändert</b>: Nina: Die Ladestufe richtet sich nach der Bogen-Stufe (Stufe 1 = 100 %, Stufe 2 = 200 % mit 3 Pfeilen, Stufe 3 = 300 % großer Pfeil), für KI und Spieler gleich; Nina (KI) lädt schon ab 1 Gegner und ohne Pfeile bis 200 %; Nina: Verhalten-Frage „Wie weit aufladen?“ mit Stufe und Prozent; Arena: Stärke Wellen 1–5 ×5, 6–10 ×2, ab Welle 11 ×1; die Gegner-Leiste zeigt EP und Geld mit Arena-Faktor; Arena: Nina bekommt den Arena-Faktor auch auf ihre EP; Rammschaden trifft jetzt auch Nina; Im Bosskampf gegen Vigor stirbt der Junge richtig, statt nur liegen zu bleiben</li><li><b>Behoben</b>: Waffen-Stufen (+N) und Schnüffelstellen überschreiben sich nicht mehr gegenseitig; In der Cave startet auf dem Nobilia-Markt nach ein paar Minuten keine Kundgebung mehr</li></ul>
     </div>
