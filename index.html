@@ -358,6 +358,7 @@
   .gestapelt h3 { margin-bottom: 22px; }
   .bildpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
   .gestapelt > p:last-child { margin: 0; }
+  .bildpaar .video-start.familie, .bildpaar video.familie { aspect-ratio: 1736 / 1332; }
   @media (max-width: 600px) { .bildpaar { grid-template-columns: 1fr; } }
   /* Anzeige im Spiel: HUD in echter Groesse */
   .hudpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -739,7 +740,7 @@
     <article class="karte leucht rein gestapelt">
       <p class="marke-klein">Beim Händler</p><h3>Dollar gegen Bitcoin</h3>
       <div class="bildpaar">
-        <div class="bildfeld"><img class="pix" src="img/boerse_chart_kerzen.webp" alt="Bitcoin-Kerzenchart im Spiel, Zeitraum 07.2026 bis 05.2027, mit Zoom und Verschieben" width="1736" height="1332" loading="lazy"></div>
+        <div class="bildfeld"><a class="video-start poster familie" href="img/boerse_trading.mp4" data-mp4="img/boerse_trading.mp4" aria-label="Video abspielen: Traden beim Händler"><img class="pix" src="img/boerse_chart_kerzen.webp" alt="Bitcoin-Kerzenchart im Spiel, Zeitraum 07.2026 bis 05.2027, mit Zoom und Verschieben" width="1736" height="1332" loading="lazy"><span class="video-play glas" aria-hidden="true"></span><span class="video-titel">Traden beim Händler</span></a></div>
         <div class="bildfeld"><img src="img/boerse_haendler.jpg" alt="Händler-Menü mit dem Punkt „Börse“" width="846" height="447" loading="lazy"></div>
       </div>
       <p>Bezahlt wird in <b>Dollar</b>. Beim Händler unter „Börse“ tauschst du Dollar gegen <b>Bitcoin</b> und zurück. Die Zeit läuft mit: <b>1 Minute Spielzeit = 1 Tag</b>, jeder besiegte Gegner stellt die Uhr 1 Stunde vor, jeder Boss 1 Tag – und mit der Zeit ändert sich der Kurs.</p>
