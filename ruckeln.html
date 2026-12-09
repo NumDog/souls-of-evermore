@@ -82,6 +82,7 @@
   .nav a.aktiv { color: var(--rot2); }
   .nav a.aktiv::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--rot); border-radius: 2px; box-shadow: 0 0 8px var(--rot-glow); }
   .kopf .knopf { flex: none; }
+  .nav a.n-dl { display: none; }
   .menue-knopf { display: none; margin-left: auto; background: none; border: 1px solid var(--line2); color: var(--ink); border-radius: 10px; width: 42px; height: 40px; cursor: pointer; }
   .menue-knopf span, .menue-knopf span::before, .menue-knopf span::after { display: block; width: 18px; height: 2px; background: currentColor; margin: 0 auto; position: relative; transition: transform .3s var(--ease), background .2s; }
   .menue-knopf span::before, .menue-knopf span::after { content: ""; position: absolute; left: 0; }
@@ -378,6 +379,7 @@
     .nav a.n-iphone { order: -3; } .nav a.n-audit { order: -2; } .nav a.n-hervor { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 4px; margin: 0; } .nav a.n-hilfe { order: -1; } .nav a.n-mehr { order: 9; border-bottom: 0; }
     .nav a.aktiv::after { display: none; }
     .kopf-in > .knopf { display: none; }
+    .nav a.n-dl { display: block; order: -4; color: #fff; font-weight: 650; background: linear-gradient(180deg, var(--rot2, #ef4444), var(--rot, #dc2626)); border-radius: 10px; border-bottom: 0; padding: 11px 14px; margin: 4px 0 8px; }
     .held { grid-template-columns: 1fr; padding-top: 40px; }
     .schirm-rahmen { transform: none !important; }
     .bosse, .galerie { grid-template-columns: repeat(2, 1fr); }
@@ -483,6 +485,7 @@
     </a>
     <button class="menue-knopf" id="menueKnopf" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a class="n-dl" href="download.html">Download</a>
       <a class="n-hervor n-iphone" href="iphone.html">iPhone-App</a>
       <a href="audit.html" class="n-hervor n-audit">Audit</a>
       <!-- Video vorerst aus (alte Story): <a href="index.html#video" class="weg">Video</a> -->
@@ -499,7 +502,7 @@
       <a href="index.html#mithelfen" class="n-hilfe weg">Mithelfen</a>
       <a href="index.html#mithelfen" class="weg">Kontakt</a>
     </nav>
-    <a class="knopf klein" href="download.html">
+    <a class="knopf klein" aria-label="Download" href="download.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
     </a>
   </div>
