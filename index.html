@@ -480,10 +480,11 @@
      Ideen, Erfindungen, Story, Game-/Combat-/Webdesign und Texte sind von Max; die KI hat den Code geschrieben.
      Darum nur 6 KI-Agenten (Fullstone als Berater, Assembler-Spezialist Meludev, Auditor, Security Engineer SafuDok, Cryptography Engineer,
      Grafikdesigner) mit von KI erfundenen Gesichtern und Schild „KI-Agent“. Fullstone: kein Klarname des Vorbilds.
-     Numdog oben als breite Karte mit seinen Bereichen, darunter die übrigen 7 nebeneinander
-     (Flex statt Raster, damit eine übrige Karte mittig steht), am Handy 2 je Reihe. */
+     Numdog oben als breite Karte mit seinen Bereichen, darunter 4 + 3 Karten mittig (Max: „dann 4 Mitarbeiter, dann 3“):
+     250 px je Karte, damit in 1120 px genau 4 passen (5 bräuchten 1314 px). Flex statt Raster, damit die 3 mittig stehen.
+     Am Handy 2 je Reihe. */
   .crew { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1120px; margin: 30px auto 0; }
-  .crew-karte { flex: 0 1 204px; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+  .crew-karte { flex: 0 1 250px; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
     padding: 22px 14px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); }
   .crew-karte img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line2);
     box-shadow: 0 8px 24px rgba(0,0,0,.45); }
@@ -508,14 +509,16 @@
   /* Handy: Schild kleiner und Karten oben etwas höher, damit es das Foto nicht berührt */
   @media (max-width: 520px) { .crew-ki { top: 7px; right: 7px; font-size: .55rem; padding: 3px 6px; }
     .crew .crew-karte { padding-top: 30px; } }
-  /* Hatebuster (Max, 09.12.2026): KI-Agent für Aufklärung und Friedensstiftung, ganz unten als große Karte,
-     das ganze Comic-Bild im Kreis (nicht beschnitten). Ohne Schild „KI-Agent“ und ohne Rollenzeile – Max: „ist ja eh klar.
-     Das ist eine Zeichenfigur.“ Das Bild bringt seinen cyan Ring selbst mit, darum kein zweiter Rahmen.
-     „.crew .crew-karte.gross“ schlägt die Handy-Breiten unten. */
-  .crew .crew-karte.gross { flex-basis: 100%; border-color: rgba(79,195,247,.45); background: rgba(79,195,247,.05); }
-  .crew-karte.gross img { width: 240px; height: 240px; border: 0; }
-  .crew-karte.gross b { font-size: 1.35rem; }
-  @media (max-width: 520px) { .crew .crew-karte.gross img { width: 200px; height: 200px; } }
+  /* Hatebuster (Max, 09.12.2026): KI-Agent für Aufklärung und Friedensstiftung, ganz unten einzeln mittig unter den 3
+     (eigene volle Zeile .crew-mitte), als Quadrat mit dem ganzen Comic-Bild im Kreis (Max: „nicht so groß. So ein Quadrat
+     und innen drin ein Kreis“). Ohne Schild „KI-Agent“ und ohne Rollenzeile – Max: „ist ja eh klar. Das ist eine Zeichenfigur.“
+     Das Bild bringt seinen cyan Ring selbst mit, darum kein zweiter Rahmen.
+     „.crew .crew-karte.quadrat“ schlägt die Handy-Breiten unten. */
+  .crew-mitte { flex-basis: 100%; display: flex; justify-content: center; }
+  .crew .crew-karte.quadrat { flex: 0 0 250px; aspect-ratio: 1; justify-content: center;
+    border-color: rgba(79,195,247,.45); background: rgba(79,195,247,.05); }
+  .crew-karte.quadrat img { width: 170px; height: 170px; border: 0; }
+  @media (max-width: 520px) { .crew .crew-karte.quadrat { flex-basis: 230px; padding-top: 18px; } .crew .crew-karte.quadrat img { width: 160px; height: 160px; } }
   @media (max-width: 900px) { .crew-karte:not(.chef) { flex-basis: calc(50% - 8px); } }
   @media (max-width: 520px) { .crew { gap: 12px; } .crew-karte:not(.chef) { flex-basis: calc(50% - 6px); } .crew-karte { padding: 18px 10px 16px; } .crew-karte img { width: 92px; height: 92px; }
     .crew-karte.chef { flex-direction: column; text-align: center; gap: 12px; } .crew-karte.chef img { width: 120px; height: 120px; } }
@@ -902,7 +905,7 @@
     <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/safudok.webp" alt="SafuDok, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>SafuDok</b><span>Security Engineer – schützt App, Downloads und Website vor Angriffen</span></figcaption></figure>
     <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/glitulux.webp" alt="Cryptofy, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Cryptofy</b><span>Cryptography Engineer – SHA-256, Seed-Verschlüsselung &amp; Prüfsummen</span></figcaption></figure>
     <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/backtus.webp" alt="Backtus, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Backtus</b><span>Grafikdesigner – gestaltet Bilder und Grafiken</span></figcaption></figure>
-    <figure class="crew-karte gross"><img src="img/crew/hatebuster.webp" alt="Hatebuster, KI-Agent (von KI erzeugtes Bild)" width="480" height="480" loading="lazy"><figcaption><b>Hatebuster</b></figcaption></figure>
+    <div class="crew-mitte"><figure class="crew-karte quadrat"><img src="img/crew/hatebuster.webp" alt="Hatebuster, KI-Agent (von KI erzeugtes Bild)" width="480" height="480" loading="lazy"><figcaption><b>Hatebuster</b></figcaption></figure></div>
   </div>
   <p class="crew-hinweis">Numdog und Geminicus sind echte Menschen, ihre Porträts sind mit KI aus eigenen Selfies gestaltet. Die Karten mit „KI-Agent“ zeigen KI-Helfer: Ihre Gesichter hat eine KI erfunden, sie zeigen keine echten Personen.</p>
 </section>
