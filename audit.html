@@ -720,7 +720,7 @@
 
 <header class="av-kopf">
   <h1 class="av-titel">Audit</h1>
-  <p>Geprüft ist das <b>Release v1213</b> – Download und Prüfsummen gehören genau zu diesem Bau. Die Seite zeigt die letzten drei Audits: v1212 (06.12.2026), v1203 und v1185. Jeder Bericht prüft alle bisherigen Befunde gegen den jeweiligen Stand neu.</p>
+  <p>Geprüft ist das <b>Release v1245</b> – Download und Prüfsummen gehören genau zu diesem Bau. Die Seite zeigt die letzten drei Audits: v1245 (09.12.2026), v1212 und v1203. Jeder Bericht prüft alle bisherigen Befunde gegen den jeweiligen Stand neu.</p>
 </header>
 
 <section class="av-warum av-auf" aria-label="Warum ein Audit">
@@ -764,18 +764,18 @@
 
 
 <div class="av-versionen" id="av-versionen" role="group" aria-label="Version auswählen">
-  <button class="av-version" type="button" data-v="1212" aria-pressed="true">Version v1212</button>
+  <button class="av-version" type="button" data-v="1245" aria-pressed="true">Version v1245</button>
+  <button class="av-version" type="button" data-v="1212" aria-pressed="false">Version v1212</button>
   <button class="av-version" type="button" data-v="1203" aria-pressed="false">Version v1203</button>
-  <button class="av-version" type="button" data-v="1185" aria-pressed="false">Version v1185</button>
 </div>
 
 <dl class="av-meta av-auf" id="av-meta">
-  <div><dt>Version</dt><dd>v1212 (Entwicklungsbau) · Release v1213</dd></div>
-  <div><dt>Stand</dt><dd>06.12.2026</dd></div>
+  <div><dt>Version</dt><dd>Release v1245 (Basis v1244)</dd></div>
+  <div><dt>Stand</dt><dd>09.12.2026</dd></div>
   <div><dt>Grundlage</dt><dd>Secret of Evermore (dt.)</dd></div>
-  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1213 Beta</a></dd></div>
-  <div><dt>Befunde</dt><dd>38 · 7 behoben · 2 hinfällig · 4 gewollt · 4 teilweise · 21 offen</dd></div>
-  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">0dfa6bb3…40aa</a></dd></div>
+  <div><dt>Öffentlicher Patch</dt><dd><a href="#dateien">v1245 Beta</a></dd></div>
+  <div><dt>Befunde</dt><dd>48 · 7 behoben · 2 hinfällig · 4 gewollt · 5 teilweise · 30 offen</dd></div>
+  <div><dt>SHA-256</dt><dd><a class="av-mono" href="#pruefen">d09d8ce2…d040</a></dd></div>
 </dl>
 
 <div class="av-tabs" role="tablist" aria-label="Bereiche">
@@ -792,8 +792,8 @@
       <details class="av-toc-klapp" open>
         <summary><span class="av-toc-titel">Inhalt</span><span class="av-toc-jetzt" aria-hidden="true"></span></summary>
         <ol>
-          <li><a href="#r1212"><span class="nr">1</span>Audit v1212 · Release v1213</a></li>
-          <li><a href="#befunde-1212"><span class="nr">2</span>Befunde</a></li>
+          <li><a href="#r1245"><span class="nr">1</span>Audit · Release v1245</a></li>
+          <li><a href="#befunde-1245"><span class="nr">2</span>Befunde</a></li>
           <li><a href="#zeit"><span class="nr">3</span>Zeit &amp; Inflation</a></li>
           <li><a href="#trading"><span class="nr">4</span>Trading an der Börse</a></li>
           <li><a href="#seed"><span class="nr">5</span>Seed würfeln</a></li>
@@ -801,6 +801,95 @@
       </details>
     </nav>
     <div class="av-regeln">
+<section id="r1245" class="av-kapitel" data-v="1245">
+  <h2><span class="nr">1</span>Audit · Release v1245</h2>
+  <div class="av-karte a-karte">
+    <p class="av-klein">Release-Audit · 09.12.2026 · Release v1245 (Basis v1244) und Zwischen-Release v1222 · Nachbau, Byte-Vergleich, Code-Lesung, Stapel-Prüfung</p>
+    <p><b>Release-tauglich: ja.</b> Alle 38 bisherigen Befunde neu geprüft: P-02 ist teilweise erledigt, der Rest unverändert. 10 neue Befunde: einer mittel (Arena: der Junge stirbt echt statt zu Nina zu wechseln), zwei niedrig, sieben Hinweise. Keiner führt zu Absturz oder Hänger (siehe <a href="#befunde-1245">Befunde</a>). <b>Wichtig:</b> Schnellspeicher (Savestates) alter Versionen bitte nicht laden – normale Spielstände gehen weiter.</p>
+    <div class="av-btab-wrap"><table class="av-btab">
+      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
+      <tbody>
+        <tr><td>Nachbau</td><td><span class="av-status behoben">bestanden</span> – ein zweiter Release-Bau aus dem Quellordner ist Byte für Byte gleich mit dem Release v1245, der Entwicklungsbau ebenso mit v1244</td></tr>
+        <tr><td>Release-Inhalt</td><td><span class="av-status behoben">bestanden</span> – die Inhalts-Prüfungen des Projekts sind sauber (v1222 und v1245)</td></tr>
+        <tr><td>Nur fürs Entwickeln</td><td><span class="av-status behoben">bestanden</span> – kein Entwickler-Menü, kein „Level 999“ im Release</td></tr>
+        <tr><td>Speicherbereiche</td><td><span class="av-status behoben">bestanden</span> – über die ganze ROM ist kein belegter Bereich verloren (v1213 → v1245)</td></tr>
+        <tr><td>Haken</td><td><span class="av-status behoben">bestanden</span> – 634 Überschreibungen zwischen Programmteilen geprüft (26 mehr als bei v1212), alle gewollt; neue Einsprünge gleich lang, verdrängte Befehle werden nachgeholt</td></tr>
+        <tr><td>Stapel</td><td><span class="av-status behoben">bestanden</span> – alle neuen Routinen enden auf jedem Weg mit ausgeglichenem Stapel und richtiger Registerbreite; Deckel für Arena-Werte, Boss-Phase 2 und Preise geprüft</td></tr>
+        <tr><td>Patch → ROM</td><td>Der Patch v1245 auf die Original-ROM angewendet ergibt genau den geprüften Bau (ohne 512-Byte-Kopf: SHA-256 <code>a3d69678…e0e6</code>, CRC32 <code>F21BD73D</code>). Ebenso der Patch v1222 (<code>b27e70d2…16db</code>, CRC32 <code>9950FE82</code>).</td></tr>
+        <tr><td>Neu seit v1213</td><td>Boss-Phase 2 bei Cybermax, Drache und Fratzenwand, Boss-Umbauten überall; „Alles +1“ und alle 8 Würfel ab U1, Welt-Würfel für 10 000 BTC; Waffen-Stufen (+N) eigener Speicherplatz, getrennt von den Schnüffelstellen; Nina: Ladestufe nach Bogen-Stufe, KI lädt ab 1 Gegner, Ladeleiste auch für die KI; Arena-Staffel ×5/×2/×1, Arena-Faktor auch auf Ninas EP; Rammschaden auch auf Nina; Vigor: echter Tod des Jungen; keine Kundgebung mehr in der Cave; Gorvul ab dem Luftschiff</td></tr>
+      </tbody>
+    </table></div>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Das Release ist statisch geprüft (Byte-Vergleich, Prüflisten), der neue Code gelesen. In diesem Audit wurde nicht im Emulator gemessen. Spiel-Balance (Boss-Phase 2, Arena-Staffel, Alles +1) ist nicht bewertet.</p>
+  </div>
+</section>
+
+<section id="befunde-1245" class="av-kapitel" data-v="1245">
+  <h2><span class="nr">2</span>Befunde</h2>
+  <div class="av-karte">
+    <div class="av-zahlen">
+      <div><b>48</b><span>Befunde</span></div>
+      <div class="z-hoch"><b>2</b><span>hoch</span></div>
+      <div class="z-mittel"><b>6</b><span>mittel</span></div>
+      <div class="z-niedrig"><b>8</b><span>niedrig</span></div>
+      <div class="z-info"><b>32</b><span>Hinweise</span></div>
+    </div>
+    <p class="av-klein">Nachprüfung am <b>09.12.2026</b> gegen v1244 und das Release v1245. Von den 38 bisherigen Befunden sind 7 <span class="av-status behoben">behoben</span>, 2 <span class="av-status behoben">hinfällig</span>, 4 <span class="av-status gewollt">gewollt</span>, 5 teilweise behoben (neu: P-02) und 20 <span class="av-status offen">offen</span>; ihre Stellen sind gleich geblieben oder nur verschoben. Neu sind 10 Befunde (Q-01 bis Q-10): 1 mittel, 2 niedrig, 7 Hinweise. Kein Befund führt zu einem Absturz oder Hänger.</p>
+    <div class="av-btab-wrap"><table class="av-btab av-befunde">
+      <thead><tr><th>Nr.</th><th>Befund</th><th>Schwere</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>S-01</td><td>Inflation und Asket benutzen denselben Speicherbereich: Der Rückweg nach dem Asket-Kampf geht verloren. Nachgemessen: Die Asket-Stelle bleibt über 6 200 Bilder erhalten.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
+        <tr><td>S-02</td><td>Preisabfrage auf dem Nobilia-Markt und dem Gold-Markt bringt den Stapel durcheinander → Absturz. Nachgemessen auf 5 Karten: richtiger Preis, Stapel stimmt.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
+        <tr><td>S-03</td><td>Cave: Seelen- und Asket-Bosse wachsen mit der Stufe jetzt in KP, Angriff und Abwehr. Nur der Abzug vom Zauberschaden wächst noch nicht mit (siehe N-01).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">teilweise · v1087</span></td></tr>
+        <tr><td>S-04</td><td>Cave „Level-Kurve“: Abwehr der Seelen-Bosse doppelt hochgerechnet. Die Level-Kurve gibt es im Spiel nicht mehr, die Cave rechnet immer „Original“.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status behoben">hinfällig · v1087</span></td></tr>
+        <tr><td>S-05</td><td>Im Cave wirken NG+ und Schwierigkeit bewusst nicht auf die Gegnerwerte; NG+ erhöht dort nur die Belohnung.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>S-06</td><td>Bei hohen +N-Stufen werden Gegner gegen ungeladene Schläge und Zauber praktisch unverwundbar (Raptor +30: Abwehr 19 463, ab etwa +27).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>S-07</td><td>New Game+ zählte bei Raptoren, goldenem Vulgor und Rache-Raptoren doppelt. Bei der Belohnung behoben; bei den KP der Raptoren zählt NG+ weiter in Stufe und Faktor.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">teilweise · v1087</span></td></tr>
+        <tr><td>S-08</td><td>Cave-Geld wird bewusst aus max(Geld, EP/2) × 2 berechnet statt aus dem Originalwert.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>S-09</td><td>Die Inflation zählte auch Seelen- und Asket-Kämpfe in der Cave als besiegte Boss-Art (mit BTC-Belohnung). Jetzt bremsen nur Story-Bosse; nachgemessen: Ein Boss-Sieg in der Cave setzt kein Bit und zahlt kein BTC, draußen wie bisher. Auch die Bosse der Arena zählen als normaler Sieg.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status behoben">behoben · v1186</span></td></tr>
+        <tr><td>R-01</td><td>Die Cursor-Begrenzung im Warp-Ring fehlte – „Benutzen“ konnte einen alten Eintrag hinter dem Listenende nehmen. Steht wieder im Spiel.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status behoben">behoben · v1086</span></td></tr>
+        <tr><td>R-02</td><td>Die Gültigkeitskennung des Preisstands war nur 2 Bit lang. Für den laufenden Wert behoben; der im Spielstand-Platz gespeicherte Preisstand wird beim Laden noch mit 2 Bit geprüft – nur bei fremden oder beschädigten Speicherdateien ein Risiko.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise · 01.12.</span></td></tr>
+        <tr><td>H-01</td><td>Die Schwierigkeit wirkt nur auf KP und Angriff, nicht auf die Abwehr.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>H-02</td><td>„Leicht“ konnte sehr kleine Werte (2–3) auf 0 runden. Jetzt mindestens 1.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · v1087</span></td></tr>
+        <tr><td>H-03</td><td>Deckel und Überläufe: Einige Werte werden vor NG+ gedeckelt; Raptor-KP höchstens 4 Leisten; das Raptor-Endgeld liegt über dem beschriebenen Höchstwert; die Gold-Vulgor-Belohnung wird ohne Deckel auf den Kontostand addiert (gemessen: über 16,7 Mio. springt er um).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>H-04</td><td>Die Gegnerleiste zeigte einen alten Belohnungswert, wenn sich Stufe oder NG+ im selben Raum änderten.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · v1088</span></td></tr>
+        <tr><td>H-05</td><td>Rundung der Inflationsrate. Jetzt höchstens 0,4 % Abweichung (vorher bis −9 %).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · 01.12.</span></td></tr>
+        <tr><td>H-06</td><td>Die Inflations-Uhr läuft nur im Spielfeld; in Menüs steht sie.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>H-07</td><td>Speichern in der Cave sichert den Preisstand mit. Dass Laden den Preisstand auf den Wert des Speicherplatzes zurücksetzt, ist so gewollt.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
+        <tr><td>H-08</td><td>Teile der internen Dokumentation und Code-Kommentare beschreiben noch alte Fassungen (Cave-Formel, Inflation). Teilweise nachgezogen (Inflationstabelle jetzt richtig beschrieben).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise</span></td></tr>
+        <tr><td>H-09</td><td>Die Zwischenbauten v987 und v988 hatten denselben Speicherfehler wie S-01. Sie wurden nie veröffentlicht und sind gelöscht.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">hinfällig</span></td></tr>
+        <tr><td>N-01</td><td>Neu: In der Cave wird der Abzug vom Zauberschaden noch nach der alten Formel berechnet (Untergeschoss 99: rund ×30 statt ×9 wie die übrigen Werte). Der einstellbare Spielwert dafür wirkt dadurch nicht.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-02</td><td>Neu: Zwei Merker im Spielstand-Speicher überlappen, wenn der Rache-Kampf fünf Raptoren erzeugt. Heute ohne Folgen.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-03</td><td>Neu: Ein Preisstand über dem Höchstwert (nur aus fremden oder beschädigten Speicherdateien) wird nicht gedeckelt, der Preisfaktor springt dann um.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-04</td><td>Neu: Das Disassembler-Werkzeug des Projekts zeigt die erweiterten ROM-Bänke an der falschen Stelle an. Betrifft nur Prüfungen, nicht das Spiel.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-05</td><td>Neu: Die Vorab-Prüfung „kein Bereich verloren“ deckt nur die erweiterten Bänke ab. Eine Seiten-Prüfung über die ganze ROM (v1166 → v1185) fand nichts Verlorenes.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-06</td><td>Neu: Die internen Speichertabellen sind an einigen Stellen unvollständig oder veraltet.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-07</td><td>Neu: Ein Kommentar im Quellcode sieht aus wie der bekannte Kommentar-Fehler, betrifft aber nur toten Code.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-08</td><td>Neu: Ein Rücksprung-Trick in Ninas Trefferwurf ist nicht durch eine Bau-Prüfung abgesichert. Heute korrekt.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>N-09</td><td>Neu: Das Bau-Skript hängt davon ab, welches Python auf dem Rechner zuerst gefunden wird.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-01</td><td>Neu: Die Bau-Prüfung der Markt-Legende merkt sich ihr Ergebnis und sieht dabei nicht alle Eingaben (z. B. die Schrift). Ändert sich nur eine davon, würde die Prüfung übersprungen. Im Spiel heute ohne Folgen.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-02</td><td>Neu: Ein Code-Block der Börse ist bis auf 5 Byte voll. Eine Bau-Prüfung verhindert Überschreiben.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-03</td><td>Neu: Für die Platz-Tabelle der Markt-Legende fehlt eine Bau-Prüfung auf die Höchstzahl der Plätze (heute weit darunter).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-04</td><td>Neu: Zwei Code-Blöcke des New Game+ liegen ohne Lücke hintereinander; eine ausdrückliche Bau-Prüfung dafür fehlt.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-05</td><td>Neu: Die Kartenbilder werden beim Bau in freie Lücken gelegt, die auch andere Teile nutzen. Heute keine Überschneidung, aber anfällig für spätere Änderungen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-06</td><td>Neu: Einige neue Speicherbereiche fehlen noch in der internen Dokumentation.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>M-07</td><td>Neu: Toter Hilfscode im Quelltext der Markt-Legende erschwert das Lesen (die erzeugten Bytes stimmen).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>P-01</td><td>Neu: Die neuen ×4-Haken der Arena überschreiben ein Rechen-Register, bevor sie die bisherige Routine aufrufen – auch außerhalb der Arena. Heute ohne Folgen, weil alle fünf betroffenen Routinen ihre Werte selbst neu laden. Abgesichert ist das aber nicht (Vorschlag: Register vorher sichern). In v1244 neu nachverfolgt, auch die neuen Aufrufer: weiter ohne Folgen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>P-02</td><td>Die interne Dokumentation war seit v1203 nicht nachgezogen. Die neuen Bereiche (Boss-Phase 2, Rammschaden, Waffen-Plus im Spielstand, Alles +1, Welt-Würfel) sind jetzt beschrieben; die Arena-Haken fehlen noch.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise · v1244</span></td></tr>
+        <tr><td>Q-01</td><td>Neu: Im Arena-Training stirbt der Junge echt, statt dass das Spiel zu Nina wechselt – die Arena endet dann, obwohl Nina noch lebt. Ursache: Die Regel „im Vigor-Kampf echter Tod“ (v1229) greift auf derselben Karte auch in der Arena. Kein Absturz; nur im Code belegt, nicht gespielt.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-02</td><td>Neu: Gorvul in der Souls Cave zählt seit v1219 wie der goldene Kampf (Ausgang zu, Siegzähler, Waffe +1, Goldfarbe). Wie beim goldenen Vulgor, aber noch nicht gespielt – Entscheidung offen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-03</td><td>Neu: Rammschaden auf Nina – nach dem Schaden läuft die Kollisionsprüfung weiter, wo das Original aufhört. Die direkt aufgerufenen Teile sind sauber, tiefere Aufrufe nicht geprüft.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-04</td><td>Neu: Der Rammschaden fängt einen Kollisions-Radius 0 bei Nina nicht ab (das Original schon). Mit Ninas fester Vorlage ohne Folgen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-05</td><td>Neu: Im englischen Spiel fehlen die Meldungen der Boss-Phase 2 („Der Boss erhebt sich erneut!“, „Der Drache rast vor Wut!“) und der neue Hinweis auf den QR-Seiten – sie bleiben deutsch.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-06</td><td>Neu: Interne Dokumentation und Kommentare an einigen Stellen veraltet oder widersprüchlich (z. B. „Würfel erst ab U20“, ein fehlender Speicher-Eintrag). Die erzeugten Bytes stimmen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-07</td><td>Neu: Einige Module springen fest in Routinen anderer Module, ohne dass der Bau das Ziel prüft. Heute stimmen alle Ziele.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-08</td><td>Neu: Alte Spielstände übernehmen die Waffen-Stufen (+N) beim ersten Laden einmal in den neuen Speicherplatz, so wie die alte Version sie zeigte. Wird ein Platz danach mit einer alten Version überspeichert, lädt die neue wieder ihren älteren Stand.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-09</td><td>Neu: „Alles +1“ bei allem am Höchstwert zeigt womöglich zwei Meldungen. Nicht gespielt.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+        <tr><td>Q-10</td><td>Neu: Die Reparatur zu hoher Formel-Stufen beim Laden (v1214) setzt auch einen gerade erreichten Fortschritt von 100 auf 0 – praktisch kein Fall.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
 <section id="r1212" class="av-kapitel" data-v="1212">
   <h2><span class="nr">1</span>Audit v1212 · Release v1213</h2>
   <div class="av-karte a-karte">
@@ -898,7 +987,7 @@
         <tr><td>Neu seit v1185</td><td>Inflation 20 % pro Spieljahr, nur Story-Bosse bremsen; Marktstände zahlen in ihrer Herkunfts-Währung; Vulkan nur mit Nina; Nina behält im New Game+ ihr Level; Tausch nimmt nur ein Talisman-Plus; Markt-Legende auf der Karte (in v1203 nach Warenart gefärbt, noch nicht im Release)</td></tr>
       </tbody>
     </table></div>
-    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Das Release ist statisch geprüft (Byte-Vergleich, Prüflisten). Gemessen wurde in den Entwicklungsbauten. Die Regel-Kapitel Zeit &amp; Inflation, Börse und Seed stehen seit dem Audit v1212 als feste Kapitel unten (Stand v1212).</p>
+    <p class="av-klein"><b>Nicht im Spiel durchgespielt:</b> Das Release ist statisch geprüft (Byte-Vergleich, Prüflisten). Gemessen wurde in den Entwicklungsbauten. Die Regel-Kapitel Zeit &amp; Inflation, Börse und Seed stehen seit dem Audit v1212 als feste Kapitel unten (jeweils aktueller Stand).</p>
   </div>
 </section>
 
@@ -957,102 +1046,6 @@
   </div>
 </section>
 
-<section id="r1185" class="av-kapitel" data-v="1185">
-  <h2><span class="nr">1</span>Nachprüfung v1185 · Release v1183</h2>
-  <div class="av-karte a-karte">
-    <p class="av-klein">Nachprüfung aller Befunde · 04.12.2026 · Entwicklungsbau v1185 und Release v1183 · Byte-Vergleich, Nachbau, Code-Lesung, Messung im Emulator</p>
-    <p><b>Release-tauglich: ja.</b> Alle 20 bisherigen Befunde neu geprüft und belegt; 9 neue Befunde, keiner führt zu Absturz oder Hänger (siehe <a href="#befunde">Befunde</a>).</p>
-    <div class="av-btab-wrap"><table class="av-btab">
-      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
-      <tbody>
-        <tr><td>Nachbau</td><td><span class="av-status behoben">bestanden</span> – der Bau aus dem Quellordner ist Byte für Byte gleich mit v1185</td></tr>
-        <tr><td>Patch → ROM</td><td><span class="av-status behoben">bestanden</span> – der Patch v1183 auf die Original-ROM ergibt genau die geprüfte ROM, alle drei Prüfsummen stimmen</td></tr>
-        <tr><td>Speicherbereiche</td><td><span class="av-status behoben">bestanden</span> – keine Überschneidung, kein belegter Bereich verloren, auch außerhalb der erweiterten Bänke</td></tr>
-        <tr><td>Haken</td><td><span class="av-status behoben">bestanden</span> – 596 Überschreibungen zwischen Programmteilen geprüft, alle gewollt</td></tr>
-        <tr><td>Nur fürs Entwickeln</td><td><span class="av-status behoben">bestanden</span> – kein Entwickler-Eintrag im Release</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section id="befunde" class="av-kapitel" data-v="1185">
-  <h2><span class="nr">4</span>Befunde</h2>
-  <div class="av-karte">
-    <div class="av-zahlen">
-      <div><b>29</b><span>Befunde</span></div>
-      <div class="z-hoch"><b>2</b><span>hoch</span></div>
-      <div class="z-mittel"><b>5</b><span>mittel</span></div>
-      <div class="z-niedrig"><b>5</b><span>niedrig</span></div>
-      <div class="z-info"><b>17</b><span>Hinweise</span></div>
-    </div>
-    <p class="av-klein">Nachprüfung am <b>04.12.2026</b> gegen v1185, jeder Befund neu belegt (Code, ROM-Bytes, Messung im Emulator). Von den 20 alten Befunden sind 6 <span class="av-status behoben">behoben</span>, 2 <span class="av-status behoben">hinfällig</span> (der Code dazu ist umgebaut), 3 <span class="av-status gewollt">gewollt</span>, 5 teilweise behoben und 4 <span class="av-status offen">offen</span>. Neu sind 9 Befunde (N-01 bis N-09): 1 mittel, 1 niedrig, 7 Hinweise. Kein Befund führt zu einem Absturz oder Hänger.</p>
-    <div class="av-btab-wrap"><table class="av-btab av-befunde">
-      <thead><tr><th>Nr.</th><th>Befund</th><th>Schwere</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>S-01</td><td>Inflation und Asket benutzen denselben Speicherbereich: Der Rückweg nach dem Asket-Kampf geht verloren. Nachgemessen: Die Asket-Stelle bleibt über 6 200 Bilder erhalten.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
-        <tr><td>S-02</td><td>Preisabfrage auf dem Nobilia-Markt und dem Gold-Markt bringt den Stapel durcheinander → Absturz. Nachgemessen auf 5 Karten: richtiger Preis, Stapel stimmt.</td><td><span class="av-stufe hoch">Hoch</span></td><td><span class="av-status behoben">behoben · v992</span></td></tr>
-        <tr><td>S-03</td><td>Cave: Seelen- und Asket-Bosse wachsen mit der Stufe jetzt in KP, Angriff und Abwehr. Nur der Abzug vom Zauberschaden wächst noch nicht mit (siehe N-01).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">teilweise · v1087</span></td></tr>
-        <tr><td>S-04</td><td>Cave „Level-Kurve“: Abwehr der Seelen-Bosse doppelt hochgerechnet. Die Level-Kurve gibt es im Spiel nicht mehr, die Cave rechnet immer „Original“.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status behoben">hinfällig · v1087</span></td></tr>
-        <tr><td>S-05</td><td>Im Cave wirken NG+ und Schwierigkeit bewusst nicht auf die Gegnerwerte; NG+ erhöht dort nur die Belohnung.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
-        <tr><td>S-06</td><td>Bei hohen +N-Stufen werden Gegner gegen ungeladene Schläge und Zauber praktisch unverwundbar (Raptor +30: Abwehr 19 463, ab etwa +27).</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>S-07</td><td>New Game+ zählte bei Raptoren, goldenem Vulgor und Rache-Raptoren doppelt. Bei der Belohnung behoben; bei den KP der Raptoren zählt NG+ weiter in Stufe und Faktor.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">teilweise · v1087</span></td></tr>
-        <tr><td>S-08</td><td>Cave-Geld wird bewusst aus max(Geld, EP/2) × 2 berechnet statt aus dem Originalwert.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
-        <tr><td>S-09</td><td>Die Inflation zählt auch Seelen- und Asket-Kämpfe in der Cave als besiegte Boss-Art (mit BTC-Belohnung). Ein Schalter ist vorbereitet, die Entscheidung steht aus.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>R-01</td><td>Die Cursor-Begrenzung im Warp-Ring fehlte – „Benutzen“ konnte einen alten Eintrag hinter dem Listenende nehmen. Steht wieder im Spiel.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status behoben">behoben · v1086</span></td></tr>
-        <tr><td>R-02</td><td>Die Gültigkeitskennung des Preisstands war nur 2 Bit lang. Für den laufenden Wert behoben; der im Spielstand-Platz gespeicherte Preisstand wird beim Laden noch mit 2 Bit geprüft – nur bei fremden oder beschädigten Speicherdateien ein Risiko.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise · 01.12.</span></td></tr>
-        <tr><td>H-01</td><td>Die Schwierigkeit wirkt nur auf KP und Angriff, nicht auf die Abwehr.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status gewollt">gewollt</span></td></tr>
-        <tr><td>H-02</td><td>„Leicht“ konnte sehr kleine Werte (2–3) auf 0 runden. Jetzt mindestens 1.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · v1087</span></td></tr>
-        <tr><td>H-03</td><td>Deckel und Überläufe: Einige Werte werden vor NG+ gedeckelt; Raptor-KP höchstens 4 Leisten; das Raptor-Endgeld liegt über dem beschriebenen Höchstwert; die Gold-Vulgor-Belohnung wird ohne Deckel auf den Kontostand addiert (gemessen: über 16,7 Mio. springt er um).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-04</td><td>Die Gegnerleiste zeigte einen alten Belohnungswert, wenn sich Stufe oder NG+ im selben Raum änderten.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · v1088</span></td></tr>
-        <tr><td>H-05</td><td>Rundung der Inflationsrate. Jetzt höchstens 0,4 % Abweichung (vorher bis −9 %).</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">behoben · 01.12.</span></td></tr>
-        <tr><td>H-06</td><td>Die Inflations-Uhr läuft nur im Spielfeld; in Menüs steht sie.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>H-07</td><td>Speichern in der Cave sichert den Preisstand jetzt mit. Offen bleibt: Laden setzt den Preisstand auf den Wert des Speicherplatzes zurück.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise</span></td></tr>
-        <tr><td>H-08</td><td>Teile der internen Dokumentation und Code-Kommentare beschreiben noch alte Fassungen (Cave-Formel, Inflation). Teilweise nachgezogen.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">teilweise</span></td></tr>
-        <tr><td>H-09</td><td>Die Zwischenbauten v987 und v988 hatten denselben Speicherfehler wie S-01. Sie wurden nie veröffentlicht und sind gelöscht.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status behoben">hinfällig</span></td></tr>
-        <tr><td>N-01</td><td>Neu: In der Cave wird der Abzug vom Zauberschaden noch nach der alten Formel berechnet (Untergeschoss 99: rund ×30 statt ×9 wie die übrigen Werte). Der einstellbare Spielwert dafür wirkt dadurch nicht.</td><td><span class="av-stufe mittel">Mittel</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-02</td><td>Neu: Zwei Merker im Spielstand-Speicher überlappen, wenn der Rache-Kampf fünf Raptoren erzeugt. Heute ohne Folgen.</td><td><span class="av-stufe niedrig">Niedrig</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-03</td><td>Neu: Ein Preisstand über dem Höchstwert (nur aus fremden oder beschädigten Speicherdateien) wird nicht gedeckelt, der Preisfaktor springt dann um.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-04</td><td>Neu: Das Disassembler-Werkzeug des Projekts zeigt die erweiterten ROM-Bänke an der falschen Stelle an. Betrifft nur Prüfungen, nicht das Spiel.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-05</td><td>Neu: Die Vorab-Prüfung „kein Bereich verloren“ deckt nur die erweiterten Bänke ab. Eine Seiten-Prüfung über die ganze ROM (v1166 → v1185) fand nichts Verlorenes.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-06</td><td>Neu: Die internen Speichertabellen sind an einigen Stellen unvollständig oder veraltet.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-07</td><td>Neu: Ein Kommentar im Quellcode sieht aus wie der bekannte Kommentar-Fehler, betrifft aber nur toten Code.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-08</td><td>Neu: Ein Rücksprung-Trick in Ninas Trefferwurf ist nicht durch eine Bau-Prüfung abgesichert. Heute korrekt.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-        <tr><td>N-09</td><td>Neu: Das Bau-Skript hängt davon ab, welches Python auf dem Rechner zuerst gefunden wird.</td><td><span class="av-stufe info">Hinweis</span></td><td><span class="av-status offen">offen</span></td></tr>
-      </tbody>
-    </table></div>
-    <h3 class="av-zwischen">Die beiden hohen Befunde im Detail</h3>
-    <details class="av-befund">
-      <summary><span class="av-stufe hoch">Hoch</span> S-01 · Inflation und Asket im selben Speicher <span class="av-status behoben">behoben · v992</span></summary>
-      <p><b>Was passiert:</b> Die Inflation merkt sich die besiegten Boss-Arten an derselben Stelle im Speicher, an der der Asket die Rückkehr-Position nach dem Seelenkampf ablegt. Spätestens nach einer Spielminute ist die Rückkehr-Position überschrieben; umgekehrt können Koordinaten als „besiegte Bosse“ gelesen werden und die Inflation bremsen.</p>
-      <p><b>Gemessen:</b> Im Emulator wird die Stelle innerhalb der ersten 250 Bilder überschrieben. Den kompletten Asket-Kampf mit Rückweg hat die Prüfung nicht durchgespielt.</p>
-      <p><b>Behoben in v992:</b> Die Speicherbereiche von Inflation und Asket sind getrennt.</p>
-    </details>
-    <details class="av-befund">
-      <summary><span class="av-stufe hoch">Hoch</span> S-02 · Absturz bei Preisabfrage auf den Märkten <span class="av-status behoben">behoben · v992</span></summary>
-      <p><b>Was passiert:</b> Seit v970 fehlt in der Preisroutine ein Befehl, der einen Wert wieder vom Stapel holt. Auf dem Nobilia-Markt und dem Gold-Markt kehrt die Routine deshalb an eine falsche Adresse zurück. In normalen Läden passiert das nicht.</p>
-      <p><b>Gemessen:</b> Normaler Laden: richtiger Preis, Stapel stimmt. Nobilia-Markt: keine Rückkehr, 4 von 4 Läufen. Einen echten Kauf auf dem Markt hat die Prüfung nicht nachgespielt.</p>
-      <p><b>Behoben in v992:</b> Die Preisroutine auf den Märkten ist repariert.</p>
-    </details>
-
-    <h3 class="av-zwischen">Bestanden – nachgemessen</h3>
-    <div class="av-btab-wrap"><table class="av-btab">
-      <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th></tr></thead>
-      <tbody>
-        <tr><td>Cave „Original“: Werte = Original × 3 bis U10, danach × 0,3 × Untergeschoss</td><td>U1, U10, U11, U50, U99 exakt</td></tr>
-        <tr><td>NG+ draußen ×(2 + NG-Stufe)</td><td>KP, Angriff, Abwehr, EP, Geld exakt</td></tr>
-        <tr><td>Gebiete bis +8 ×(1 + S/2), danach ×5 · 1,125 je Stufe</td><td>Käfersteppe +0/+8/+9/+15 exakt</td></tr>
-        <tr><td>Raptoren bis +8 ×(1 + S), danach ×9 · 1,25 je Stufe</td><td>+0/+1/+8/+9/+15/+30 exakt</td></tr>
-        <tr><td>Abwehr = 1 + (KP-Faktor − 1)/2, Deckel 32 767</td><td>Gebiet und Raptoren; Deckel bei Raptor +40 erreicht</td></tr>
-        <tr><td>Magie-Abwehr, mindestens 1 Schaden, Deckel 9 999</td><td>draußen, Gebiet, Raptoren</td></tr>
-        <tr><td>Belohnung in der Gegnerleiste = echte Belohnung</td><td>gleiche Rechnung und Deckel</td></tr>
-        <tr><td>Inflation 10 %/Jahr × (20 − b)/20</td><td>b = 0, 10, 19, 20 gemessen; bei 20 Stillstand</td></tr>
-        <tr><td>Inflation sinkt nie; NG+ und Neues Spiel setzen die Bremse zurück, der Preisstand bleibt</td><td>im Code bestätigt</td></tr>
-        <tr><td>Kein Modul fehlt im Bau</td><td>Vergleichsbau und Vorgänger ohne Verlust</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
 <!-- 2. Trading -->
 <!-- 3. Geld -->
 <!-- 4. Souls Cave -->
@@ -1062,7 +1055,7 @@
 <!-- ============ Feste Kapitel (jede Version) ============ -->
 <section id="zeit" class="av-kapitel" data-v="alle">
   <h2><span class="nr">3</span>Zeit &amp; Inflation</h2>
-  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1212 / Release v1213</p>
+  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1244 / Release v1245</p>
   <div class="av-karte a-karte">
     <h3>Die Spieluhr</h3>
     <table class="atab">
@@ -1098,13 +1091,13 @@
         <tr><td>60 Stunden</td><td>≈ 10 Jahre</td><td>+200 %</td><td>3 000 $</td></tr>
       </tbody>
     </table>
-    <p class="a-notiz">Mit Bremse wird es weniger: Hast du z. B. 10 der 20 Boss-Arten besiegt, steigen die Preise nur noch halb so schnell – um 10 % vom Startpreis pro Spieljahr. Mit 19 sind es noch 1 %, mit allen 20 steht der Anstieg still. Nachgeprüft: Die Tabelle im Release v1213 steht auf 20 % pro Jahr.</p>
+    <p class="a-notiz">Mit Bremse wird es weniger: Hast du z. B. 10 der 20 Boss-Arten besiegt, steigen die Preise nur noch halb so schnell – um 10 % vom Startpreis pro Spieljahr. Mit 19 sind es noch 1 %, mit allen 20 steht der Anstieg still. Nachgeprüft: Die Tabelle im Release v1245 steht auf 20 % pro Jahr.</p>
   </div>
 </section>
 
 <section id="trading" class="av-kapitel" data-v="alle">
   <h2><span class="nr">4</span>Trading an der Börse</h2>
-  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1212 / Release v1213</p>
+  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1244 / Release v1245</p>
   <div class="av-karte a-karte">
     <h3>Die Kurse</h3>
     <table class="atab">
@@ -1153,7 +1146,7 @@
         <tr><th>Boss-Belohnung</th><td>Jede der <b>20 Boss-Arten</b>, die du im Durchgang <b>zum ersten Mal</b> besiegst, zahlt Bitcoin – mit Halving nach der Reihenfolge deiner Siege (Tabelle unten). Im Spiel steht dann „Du erhältst 25 BTC“ in der Meldungszeile.</td></tr>
         <tr><th>Kein Bitcoin</th><td>Wiederholte Kämpfe zahlen keine Bitcoin: weder Cave-, Arena- und Marathon-Bosse noch der goldene Vulgor oder Bosse, die der Asket wiederbelebt.</td></tr>
         <tr><th>Gegner</th><td>Normale Gegner zahlen in Dollar, nicht in Bitcoin.</td></tr>
-        <tr><th>Ausgeben</th><td>Besondere Gegenstände gibt es gegen Bitcoin – ab Untergeschoss 20 beim Rüstungshändler unter „Besonderes“. Waffen und seltene Rüstungen kosten Dollar und werden mit der Inflation teurer. Marktstände nehmen die Währung ihrer Herkunft.</td></tr>
+        <tr><th>Ausgeben</th><td>Besondere Gegenstände gibt es gegen Bitcoin beim Rüstungshändler unter „Besonderes“, seit v1236 schon ab Untergeschoss 1: „Alles +1“ und sieben Würfel für je 1 000 BTC, der Welt-Würfel für 10 000 BTC (siehe <a href="#seed">Seed würfeln</a>). Waffen und seltene Rüstungen kosten Dollar und werden mit der Inflation teurer. Marktstände nehmen die Währung ihrer Herkunft.</td></tr>
       </tbody>
     </table>
     <h4>Halving: Belohnung je erstem Sieg</h4>
@@ -1186,7 +1179,7 @@
 
 <section id="seed" class="av-kapitel" data-v="alle">
   <h2><span class="nr">5</span>Seed würfeln</h2>
-  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1212 / Release v1213 · die Würfel-Routinen im Release v1213 sind Byte für Byte gleich mit v1167</p>
+  <p class="av-klein">Feste Regel-Seite · gilt für jede Version oben · Stand v1244 / Release v1245 · die Routinen für die Tasten-Entropie sind seit v1167 unverändert</p>
   <div class="av-karte a-karte">
     <p>Deine Randomia-Welt kann aus einer Welt-Seed entstehen, die du selbst würfelst – mit echtem Zufall aus dem Timing deiner Tastendrücke. Im Spiel steht dabei groß: <b>„NIE ECHTE WALLET-SEED NUTZEN!“</b> So entsteht die Seed, Schritt für Schritt:</p>
     <ol class="av-fluss">
@@ -1200,6 +1193,14 @@
       <li><b>12 Wörter</b><span>132 Bit = 12 × 11 Bit → 12 Wörter der englischen BIP39-Liste (2048 Wörter).</span></li>
       <li><b>Aufräumen</b><span>Pool, Zähler und SHA-Speicher werden genullt.</span></li>
     </ol>
+
+    <h4>Die 8 Würfel – ab Untergeschoss 1</h4>
+    <p>Beim Rüstungshändler unter „Besonderes“ gibt es alle 8 Würfel schon ab U1 (seit v1236, vorher ab U20). Sie mischen Teile deiner Welt neu:</p>
+    <ul class="punkte">
+      <li><b>Sieben Einzelwürfel</b> (je 1 000 BTC): Monster, Kisten, Händler, Rüstungen, Zutaten, Objekte und Waffen. Jeder ändert nur seinen eigenen Mischwert – alles andere bleibt, wie es ist. Der Kisten-Würfel füllt außerdem geöffnete Kisten und Schnüffelstellen wieder auf.</li>
+      <li><b>Welt-Würfel</b> (10 000 BTC): würfelt die ganze Welt neu, setzt Kisten und Schnüffelstellen zurück und stellt die Mischwerte der sieben Einzelwürfel zurück. Deine Ausrüstung und die Waffen-Stufen (+N) bleiben.</li>
+    </ul>
+
 
     <h4>Zum Nachrechnen – Python-Referenz</h4>
     <p class="a-notiz">Genau diese Rechnung läuft im Spiel. <code>pool</code> = 64-Byte-Pool, <code>zev</code> = Anzahl aller Ereignisse, <code>zlf</code> = Bildzähler des letzten Ereignisses, <code>gpool</code> = 6 Byte aus dem Spiel-Zufallspool, <code>W</code> = englische BIP39-Wortliste (2048 Wörter).</p>
@@ -1410,11 +1411,12 @@ nullen: LDX #0
     <h3>Was die nächste Version angehen soll</h3>
     <p>Diese Befunde aus den Berichten sind noch offen. Die nächste geprüfte Version bekommt wieder einen eigenen Bericht, der zeigt, was davon behoben ist.</p>
     <ul class="av-liste">
+      <li><b>Q-01</b> · Arena: Der Junge stirbt echt, statt zu Nina zu wechseln (mittel)</li>
       <li><b>N-01 / S-03</b> · Cave: Abzug vom Zauberschaden noch nach alter Formel, ohne Seelen-Stufe (mittel)</li>
       <li><b>S-06</b> · Hohe +N-Stufen praktisch unverwundbar (mittel)</li>
       <li><b>S-07</b> · NG+ zählt bei den KP der Raptoren noch doppelt (niedrig)</li>
-      <li><b>N-02, M-01</b> · Speicher-Merker beim Rache-Kampf, Bau-Prüfung der Markt-Legende (niedrig)</li>
-      <li><b>R-02, H-03, H-06, H-08, N-03 bis N-09, M-02 bis M-07, P-01, P-02</b> · Hinweise</li>
+      <li><b>N-02, M-01, Q-03, Q-05</b> · Speicher-Merker beim Rache-Kampf, Bau-Prüfung der Markt-Legende, Rammschaden auf Nina, fehlende englische Texte (niedrig)</li>
+      <li><b>R-02, H-03, H-06, H-08, N-03 bis N-09, M-02 bis M-07, P-01, P-02, Q-02, Q-04, Q-06 bis Q-10</b> · Hinweise</li>
     </ul>
   </div>
   <h3 class="av-zwischen">Roadmap</h3>
@@ -1468,23 +1470,23 @@ nullen: LDX #0
   <div class="av-karten">
     <div class="av-karte">
       <span class="av-label">Download</span>
-      <h3>Patch · v1213 Beta</h3>
-      <p>Souls-of-Evermore-v1213-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
+      <h3>Patch · v1245 Beta</h3>
+      <p>Souls-of-Evermore-v1245-beta.bps – ein BPS-Patch für deine eigene deutsche ROM. Es wird keine ROM verteilt.</p>
       <a class="av-knopf" href="download.html">Aktuelle Version herunterladen</a>
-      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">0dfa6bb31bf7b2b14998c6f502095bac7a245ce8aa2c9d74ee8483b9f35d40aa</div></div>
-      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">31957be6dd7a01ad89e41f83372f883e</div></div>
+      <div class="av-hash" data-art="SHA-256 · Patch"><div class="av-mono">d09d8ce28b087fe563f0702f72ec9a780eef49dda9a877f2824d8a0a9735d040</div></div>
+      <div class="av-hash" data-art="MD5 · Patch"><div class="av-mono">0fca2903cfad6fdad40dc56f5bd52464</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Zum Vergleich</span>
-      <h3>Gepatchte ROM · v1213</h3>
+      <h3>Gepatchte ROM · v1245</h3>
       <p>Nach dem Patchen kannst du auch die fertige ROM prüfen. Es ist genau der Bau, den das Audit geprüft hat. Hat deine ROM einen 512-Byte-Kopierkopf, lass ihn vor dem Prüfen weg.</p>
-      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">0f67b244366c4cfe72b88791dcd3ca660ca1516fef8141cf22ba9ab830a83dab</div></div>
+      <div class="av-hash" data-art="SHA-256 · gepatchte ROM (ohne Kopf)"><div class="av-mono">a3d696782c86dd28713b84fb4e96e726a5a7451d3892609bd3a31b6ed80ce0e6</div></div>
     </div>
     <div class="av-karte">
       <span class="av-label">Bericht</span>
-      <h3>Audit v1212 · Release v1213</h3>
+      <h3>Audit · Release v1245</h3>
       <p>Der Prüfbericht zum Release, dazu alle Befunde mit Schwere und Status.</p>
-      <a class="av-knopf" href="#r1212">Zum Bericht</a>
+      <a class="av-knopf" href="#r1245">Zum Bericht</a>
     </div>
     <div class="av-karte">
       <span class="av-label">Aktuell</span>
@@ -1508,15 +1510,15 @@ nullen: LDX #0
     <span class="av-label">Selbst prüfen</span>
     <h3>Patch per SHA-256 prüfen</h3>
     <p>Ein SHA-256 ist der <b>Fingerabdruck</b> einer Datei: Ändert sich auch nur ein Byte, ändert sich der ganze Fingerabdruck. Stimmt er bei deiner heruntergeladenen Datei mit diesem Wert überein, hast du genau den veröffentlichten Patch.</p>
-    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1213</span><code class="av-mono">0dfa6bb31bf7b2b14998c6f502095bac7a245ce8aa2c9d74ee8483b9f35d40aa</code></div>
+    <div class="av-sha-zeile"><span class="av-sha-os">SHA-256 · v1245</span><code class="av-mono">d09d8ce28b087fe563f0702f72ec9a780eef49dda9a877f2824d8a0a9735d040</code></div>
     <h4>So prüfst du selbst</h4>
     <ol class="av-schritte">
       <li>Patch herunterladen – er liegt meist im Ordner „Downloads“.</li>
       <li>Terminal (macOS/Linux) oder PowerShell (Windows) öffnen und eintippen:
         <span class="av-befehl-os">macOS / Linux</span>
-        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1213-beta.bps</code>
+        <code class="av-befehl">shasum -a 256 ~/Downloads/Souls-of-Evermore-v1245-beta.bps</code>
         <span class="av-befehl-os">Windows PowerShell</span>
-        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1213-beta.bps -Algorithm SHA256</code>
+        <code class="av-befehl">Get-FileHash $HOME\Downloads\Souls-of-Evermore-v1245-beta.bps -Algorithm SHA256</code>
       </li>
       <li>Das Ergebnis mit dem Wert oben vergleichen. Stimmen beide Zeichen für Zeichen überein, ist die Datei echt und unverändert.</li>
     </ol>
@@ -1569,17 +1571,17 @@ nullen: LDX #0
   }));
   /* Versionen wie bei NameWallet: ein Klick zeigt nur den Bericht dieser Version */
   const VERS = {
+    '1245': [['Version', 'Release v1245 (Basis v1244)'], ['Stand', '09.12.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
+             ['Öffentlicher Patch', '<a href="#dateien">v1245 Beta</a>'], ['Befunde', '48 · 7 behoben · 2 hinfällig · 4 gewollt · 5 teilweise · 30 offen'],
+             ['SHA-256', '<a class="av-mono" href="#pruefen">d09d8ce2…d040</a>']],
     '1212': [['Version', 'v1212 (Entwicklungsbau) · Release v1213'], ['Stand', '06.12.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', '<a href="#dateien">v1213 Beta</a>'], ['Befunde', '38 · 7 behoben · 2 hinfällig · 4 gewollt · 4 teilweise · 21 offen'],
-             ['SHA-256', '<a class="av-mono" href="#pruefen">0dfa6bb3…40aa</a>']],
+             ['Öffentlicher Patch', 'v1213 Beta, ersetzt durch <a href="#dateien">v1245</a>'], ['Befunde', '38 · 7 behoben · 2 hinfällig · 4 gewollt · 4 teilweise · 21 offen'],
+             ['SHA-256', '0dfa6bb3…40aa']],
     '1203': [['Version', 'v1203 (Entwicklungsbau) · Release v1202'], ['Stand', '05.12.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'v1202 Beta, ersetzt durch <a href="#dateien">v1213</a>'], ['Befunde', '36 · 7 behoben · 2 hinfällig · 4 gewollt · 4 teilweise · 19 offen'],
-             ['SHA-256', 'fef0e318…2278']],
-    '1185': [['Version', 'v1185 (Entwicklungsbau) · Release v1183'], ['Stand', '04.12.2026'], ['Grundlage', 'Secret of Evermore (dt.)'],
-             ['Öffentlicher Patch', 'v1183 Beta, ersetzt durch <a href="#dateien">v1213</a>'], ['Befunde', '29 · 6 behoben · 2 hinfällig · 3 gewollt · 5 teilweise · 13 offen'],
-             ['SHA-256', 'b9304ac9…0af8']]
+             ['Öffentlicher Patch', 'v1202 Beta, ersetzt durch <a href="#dateien">v1245</a>'], ['Befunde', '36 · 7 behoben · 2 hinfällig · 4 gewollt · 4 teilweise · 19 offen'],
+             ['SHA-256', 'fef0e318…2278']]
   };
-  let VERSION = '1212';
+  let VERSION = '1245';
   const vKnoepfe = [...document.querySelectorAll('#av-versionen .av-version')];
   const kapitel = [...document.querySelectorAll('#av-panel-bericht .av-kapitel[data-v]')];
   const tocOl = document.querySelector('#av-panel-bericht .av-toc ol');
