@@ -467,14 +467,15 @@
   html[data-design="hell"] .mac-sha { background: #1d1913; } html[data-design="hell"] .mac-sha code { color: #e8dcc4; }
   .mackarte .leise { color: var(--mut); margin: 0 0 8px; font-size: .95rem; }
   .mackarte .leise.klein { color: var(--dim); font-size: .82rem; margin: 0; }
-  .storyneu { margin-top: 16px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 230px; gap: 22px; align-items: center; }
+  .storyneu { margin-top: 16px; padding: 22px 24px; display: grid; grid-template-columns: 1fr; gap: 22px; }
   .klickbild { margin: 0; cursor: zoom-in; }
-  .storybilder { display: grid; gap: 18px; }
+  /* Drei Bilder nebeneinander unter dem Text; Spalten im Seitenverhaeltnis der Bilder (768x672, 876x662, 900x787), damit alle gleich hoch sind */
+  .storybilder { display: grid; gap: 18px; grid-template-columns: 1.143fr 1.323fr 1.144fr; align-items: start; }
   .storyvideo { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 14px; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; background: #000; }
   .klickbild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; transition: transform .2s var(--ease), border-color .2s; }
   .klickbild:hover img, .klickbild:focus-visible img { transform: translateY(-2px); border-color: var(--gold); }
   .klickbild figcaption { font-size: .8rem; color: var(--dim); margin-top: 8px; text-align: center; }
-  @media (max-width: 700px) { .storyneu { grid-template-columns: 1fr; } .klickbild { max-width: 300px; margin: 0 auto; } }
+  @media (max-width: 700px) { .storyneu { grid-template-columns: 1fr; } .storybilder { grid-template-columns: 1fr; } .klickbild { max-width: 300px; margin: 0 auto; } }
   .storyneu h4 { font: 650 1.06rem/1.3 var(--display); margin: 0 0 8px; color: #fff; }
   .storyneu p { margin: 0; color: var(--mut); }
   html[data-design="hell"] .storyneu h4 { color: var(--ink); }
@@ -894,8 +895,6 @@
     <div>
       <h4>Was ist neu an der Story?</h4>
       <p>Die Geschichte beginnt 2007 in <b>Coalinga, Kalifornien</b>, kurz bevor Bitcoin erfunden wurde. Von dort stammen der Junge, sein Hund und die ganze Familie Nakamoto. Der Professor heißt im Spiel <b>Zweistein</b> – sein echter Name ist Nakamoto. Sein Sohn <b>Harald</b> hat in Evermore Bitcoin erfunden – und ist danach spurlos verschwunden. Haralds Tochter <b>Nina</b> sucht ihn, mit Pfeil und Bogen und mit ihrer Tante <b>Feuerauge</b> (Zora Nakamoto). Gegen sie: die Bänker um Edgar und ihre Roboter-Doppelgänger, die Bitcoin zerstören wollen. Ganz unten wartet Satoshis Versteck – mit seinem Tagebuch. Rund 150 neue Texte, ein Vulkan, der immer heißer wird, und ein neuer Abspann.</p>
-      <video class="storyvideo" controls preload="none" playsinline poster="img/story_poster.jpg" width="866" height="680"><source src="img/story.mp4" type="video/mp4">Dein Browser kann das Video nicht abspielen. <a href="img/story.mp4">Video laden</a></video>
-      <p class="leise klein">Szene aus dem Spiel: Nina trifft in Gothica ihre Mutter wieder.</p>
     </div>
     <div class="storybilder">
     <figure class="klickbild" tabindex="0" role="button" aria-label="Bild groß ansehen: Satoshis Spur">
