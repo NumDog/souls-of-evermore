@@ -476,6 +476,24 @@
   .rm-fertig { --rm: #3ddc84; } .rm-arbeit { --rm: #f2b233; } .rm-geplant { --rm: #4fc3f7; } .rm-vision { --rm: #ff5cb4; }
   html[data-design="hell"] .rm-fertig { --rm: #1c8a0a; } html[data-design="hell"] .rm-arbeit { --rm: #a66a00; }
   html[data-design="hell"] .rm-geplant { --rm: #00788f; } html[data-design="hell"] .rm-vision { --rm: #b8166e; }
+  /* Die Crew (Max, 09.12.2026): echte Mitstreiter, Porträts von ihnen selbst aus eigenen Selfies per KI gestaltet.
+     Numdog (Max) oben als breite Karte, darunter die übrigen 8 in 4 Spalten, am Handy 2. */
+  .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1120px; margin: 30px auto 0; }
+  .crew-karte { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+    padding: 22px 14px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); }
+  .crew-karte img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line2);
+    box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .crew-karte figcaption { display: flex; flex-direction: column; gap: 4px; }
+  .crew-karte b { font-size: 1.05rem; color: var(--ink); }
+  .crew-karte figcaption span { font-size: .85rem; color: var(--mut); line-height: 1.4; }
+  .crew-karte.chef { grid-column: 1 / -1; flex-direction: row; justify-content: center; text-align: left; gap: 24px;
+    border-color: var(--gold); background: rgba(242,178,51,.06); }
+  .crew-karte.chef img { width: 144px; height: 144px; border-color: var(--gold); }
+  .crew-karte.chef b { font-size: 1.35rem; }
+  .crew-hinweis { text-align: center; color: var(--dim); font-size: .8rem; max-width: 760px; margin: 18px auto 0; }
+  @media (max-width: 900px) { .crew { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .crew { gap: 12px; } .crew-karte { padding: 18px 10px 16px; } .crew-karte img { width: 92px; height: 92px; }
+    .crew-karte.chef { flex-direction: column; text-align: center; gap: 12px; } .crew-karte.chef img { width: 120px; height: 120px; } }
 </style>
 <noscript><style>.rein { opacity: 1 !important; transform: none !important; }</style></noscript>
 <link rel="stylesheet" href="design.css">
@@ -841,6 +859,26 @@
       <figcaption>Satoshis Spur – ein hitzebeständiger Speicherstick</figcaption>
     </figure>
   </div>
+</section>
+
+<section id="crew">
+  <div class="kopfzeile rein">
+    <p class="oben">Die Crew</p>
+    <h2><span class="g">Die Evermore Crew.</span> <span class="r">Wer mitbaut.</span></h2>
+    <p>Souls of Evermore ist ein Fan-Projekt von Spielern für Spieler. Diese Leute bauen, testen und schreiben mit.</p>
+  </div>
+  <div class="crew rein">
+    <figure class="crew-karte chef"><img src="img/crew/numdog.webp" alt="Numdog" width="320" height="320" loading="lazy"><figcaption><b>Numdog</b><span>Schöpfer, Storyautor, Projektleitung &amp; Koordination</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/geminicus.webp" alt="Geminicus" width="320" height="320" loading="lazy"><figcaption><b>Geminicus</b><span>Bughunter &amp; Testing</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/backtus.webp" alt="Backtus" width="320" height="320" loading="lazy"><figcaption><b>Backtus</b><span>3D-Grafik &amp; visuelles Design</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/glitulux.webp" alt="Glitulux" width="320" height="320" loading="lazy"><figcaption><b>Glitulux</b><span>Emulator- &amp; Plattformtests</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/hexidex.webp" alt="Hexidex" width="320" height="320" loading="lazy"><figcaption><b>Hexidex</b><span>Gameplay &amp; Balancing</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/meludev.webp" alt="Meludev" width="320" height="320" loading="lazy"><figcaption><b>Meludev</b><span>ROM-Programmierung &amp; BPS-Patch</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/piksel.webp" alt="Piksel" width="320" height="320" loading="lazy"><figcaption><b>Piksel</b><span>Webdesign &amp; Frontend</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/larelay.webp" alt="LaRelay" width="320" height="320" loading="lazy"><figcaption><b>LaRelay</b><span>Release-Management &amp; Downloads</span></figcaption></figure>
+    <figure class="crew-karte"><img src="img/crew/rooki19.webp" alt="Rooki19" width="320" height="320" loading="lazy"><figcaption><b>Rooki19</b><span>Redaktion, Patch-Anleitungen &amp; Changelogs</span></figcaption></figure>
+  </div>
+  <p class="crew-hinweis">Die Porträts hat sich jedes Crew-Mitglied aus einem eigenen Selfie mit KI gestalten lassen.</p>
 </section>
 
 <section id="mithelfen">
