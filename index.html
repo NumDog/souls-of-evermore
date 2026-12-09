@@ -204,6 +204,11 @@
   .video-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--rot); box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 10px 30px rgba(0, 0, 0, .6), 0 0 40px var(--rot-glow); transition: transform .25s var(--ease); }
   .video-play::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
   .video-start:hover .video-play, .video-start:focus-visible .video-play { transform: scale(1.08); }
+  .video-start.familie, video.familie { position: relative; inset: auto; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; }
+  a.video-start.familie img { filter: none; }
+  video.familie { display: block; height: auto; background: #000; image-rendering: pixelated; }
+  .video-play.glas { background: rgba(255, 255, 255, .16); border: 2px solid rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
+  .video-play.glas::after { left: 29px; top: 22px; }
   .video-titel { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-size: .82rem; color: #e4e4e7; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
   .video-start.hoch.poster { aspect-ratio: 4 / 5; }
   a.video-start.poster img { image-rendering: auto; }
@@ -655,7 +660,7 @@
 <section id="nina">
   <div class="gross">
     <article class="karte leucht rein">
-      <div class="bildfeld links" style="max-width:600px;justify-self:center"><img src="img/familienfoto_story2.webp" alt="Familienfoto: Nina mit Bogen, der Junge und Professor Zweistein mit Familie vor einer Ruinenlandschaft" width="1200" height="800" loading="lazy"></div>
+      <div class="bildfeld links" style="max-width:600px;width:100%;justify-self:center"><a class="video-start poster familie" href="img/story_gothica.mp4" data-mp4="img/story_gothica.mp4" aria-label="Video abspielen: Nina findet ihre Mutter"><img src="img/familienfoto_story2.webp" alt="Familienfoto: Nina mit Bogen, der Junge und Professor Zweistein mit Familie vor einer Ruinenlandschaft" width="1200" height="800" loading="lazy"><span class="video-play glas" aria-hidden="true"></span><span class="video-titel">Nina findet ihre Mutter</span></a></div>
       <div><p class="marke-klein">Neue Story</p><h3>Spiele mit Nina, der Tochter von Satoshi</h3>
         <p>Nina ist deine dritte Figur: Sie kämpft mit dem <b>Bogen</b> und hat eigene KP und ein eigenes Level. Unten zeigt das neue <b>HUD</b> alle drei – Junge, Hund und Nina – mit Namen, KP und Level. Oben rechts laufen <b>Datum und Kurse</b> für Bitcoin, Gold und Silber mit, oben in der Mitte die Lebensleiste des Gegners.</p></div>
     </article>
@@ -1308,6 +1313,7 @@
   // Galerie groß ansehen
   document.querySelectorAll('a.video-start').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
+    if (a.dataset.mp4) { const v = document.createElement('video'); v.src = a.dataset.mp4; v.controls = true; v.autoplay = true; v.playsInline = true; v.className = 'familie'; a.replaceWith(v); v.play().catch(() => {}); return; }
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
     f.title = a.querySelector('.video-titel').textContent;
