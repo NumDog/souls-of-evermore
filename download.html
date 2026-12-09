@@ -437,6 +437,14 @@
   .dl-ikon.win { background: linear-gradient(145deg, #0f2a4a, #0a1a2e); }
   .dl-svg { width: 60%; height: 60%; fill: #5fb4ff; }
   .dl-symbol.dl-ikon { width: 64px; height: 64px; }
+  /* Kacheln zeigen das System, das App-Symbol kommt erst im Feld darunter (Max, 09.12.2026).
+     Bilder: Max' eigene Download-Badges (iOS, macOS, Android, Windows), 480 px breit als WebP.
+     Kasten 72 px hoch wie die BPS-Kachel, damit die Beschriftungen auf einer Linie bleiben. */
+  .dl-kachel img.dl-badge { width: 100%; max-width: 230px; height: 72px; object-fit: contain; border-radius: 0; }
+  /* Apples offizielles Abzeichen (toolbox.marketingtools.apple.com, schwarz, deutsch) – unverändert,
+     mind. 40 px hoch, Abstand ringsum ein Viertel der Höhe (Apple-Richtlinien). */
+  .appstore-abzeichen { display: inline-block; line-height: 0; border-radius: 10px; }
+  .appstore-abzeichen img { display: block; height: 48px; width: auto; }
   .dl-panel { scroll-margin-top: calc(var(--kopf-h, 70px) + 16px); }
   .dl-js .dl-panel:not(.offen) { display: none; }
   .dl-js .dl-panel.offen { animation: dlauf .35s ease both; }
@@ -531,11 +539,11 @@
   </div>
 
   <nav class="dl-wahl" aria-label="Gerät wählen">
-    <a class="dl-kachel" href="#iphone" data-ziel="iphone"><img src="img/emudox_symbol.webp" alt="" width="72" height="72"><b>iPhone</b><span>EmuDox · App Store</span></a>
-    <a class="dl-kachel" href="#android" data-ziel="android"><img src="img/emudox_symbol.webp" alt="" width="72" height="72"><b>Android</b><span>EmuDox · APK</span></a>
-    <a class="dl-kachel" href="#mac" data-ziel="mac"><img src="img/emubox_symbol.webp" alt="" width="72" height="72"><b>Mac</b><span>EmuBox · Apple Silicon &amp; Intel</span></a>
-    <a class="dl-kachel" href="#windows" data-ziel="windows"><span class="dl-ikon win"><svg class="dl-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="7" width="15.5" height="15.5" rx="2"/><rect x="7" y="25.5" width="15.5" height="15.5" rx="2"/><rect x="25.5" y="25.5" width="15.5" height="15.5" rx="2"/></svg></span><b>Windows</b><span>EmuDox · Test</span></a>
-    <a class="dl-kachel" href="#patch" data-ziel="patch"><span class="dl-ikon bps">BPS</span><b>Nur Patch</b><span>Linux · RetroArch · andere</span></a>
+    <a class="dl-kachel" href="#iphone" data-ziel="iphone"><img class="dl-badge" src="img/badge_ios.webp" alt="" width="480" height="152"><b>iPhone</b><span>EmuDox · App Store</span></a>
+    <a class="dl-kachel" href="#android" data-ziel="android"><img class="dl-badge" src="img/badge_android.webp" alt="" width="480" height="153"><b>Android</b><span>EmuDox · APK</span></a>
+    <a class="dl-kachel" href="#mac" data-ziel="mac"><img class="dl-badge" src="img/badge_macos.webp" alt="" width="480" height="152"><b>Mac</b><span>EmuBox · Apple Silicon &amp; Intel</span></a>
+    <a class="dl-kachel" href="#windows" data-ziel="windows"><img class="dl-badge" src="img/badge_windows.webp" alt="" width="480" height="153"><b>Windows</b><span>EmuDox · Test</span></a>
+    <a class="dl-kachel" href="#patch" data-ziel="patch"><img class="dl-badge" src="img/badge_bps.webp" alt="" width="480" height="154"><b>Nur Patch</b><span>Linux · RetroArch · andere</span></a>
   </nav>
 
   <div class="dl-panel" id="patch">
@@ -664,7 +672,7 @@
         <li>Spielstände gleichen sich über iCloud mit <b>EmuBox</b> am Mac ab.</li>
         <li><b>Keine ROM enthalten.</b></li>
       </ul>
-      <div class="knoepfe"><a class="knopf" href="https://apps.apple.com/de/app/emudox/id6841359181" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Im App Store laden</a> <a class="knopf geist" href="iphone.html">Mehr zur iPhone-App</a></div>
+      <div class="knoepfe"><a class="appstore-abzeichen" href="https://apps.apple.com/de/app/emudox/id6841359181" target="_blank" rel="noopener"><img src="img/laden-im-app-store_de.svg" alt="Laden im App Store" width="144" height="48"></a> <a class="knopf geist" href="iphone.html">Mehr zur iPhone-App</a></div>
       <p class="leise klein"><a href="https://numdog.github.io/emudox/">Datenschutz &amp; Support</a></p>
     </article>
     <article class="karte leucht dl-karte dl-bildkarte">
@@ -702,6 +710,7 @@
   <p><i>Secret of Evermore</i> © 1995 Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt ohne Verbindung zu Square Enix oder Nintendo.<br>
   Es wird keine ROM verteilt – nur ein Patch für deine eigene Kopie.</p>
   <p style="margin-top:10px">Story, Figuren-Erweiterungen und Mod © 2026 NumDog. Secret of Evermore ist eine Marke von Square Enix; dies ist ein inoffizielles Fan-Projekt.</p>
+  <p style="margin-top:10px"><small>Apple, iPhone und Mac sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc. Android ist eine Marke von Google LLC. Der Android-Roboter wurde aus einem von Google erstellten und geteilten Werk reproduziert oder modifiziert und wird gemäß den in der Creative Commons 3.0 Attribution License beschriebenen Bedingungen verwendet. Windows ist eine Marke der Microsoft-Unternehmensgruppe.</small></p>
   <p style="margin-top:14px"><img src="https://hits.sh/numdog.github.io/souls-of-evermore.svg?label=Besucher&amp;color=b8962e&amp;labelColor=2a2a2a" alt="Besucherzähler" height="20" loading="lazy" referrerpolicy="no-referrer"><br>
   <small>Der Zähler wird von hits.sh geladen; dabei sieht der Dienst wie jede Webseite deine IP-Adresse. Es werden keine Cookies gesetzt.</small></p>
 </footer>
