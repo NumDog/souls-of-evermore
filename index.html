@@ -477,20 +477,29 @@
   html[data-design="hell"] .rm-fertig { --rm: #1c8a0a; } html[data-design="hell"] .rm-arbeit { --rm: #a66a00; }
   html[data-design="hell"] .rm-geplant { --rm: #00788f; } html[data-design="hell"] .rm-vision { --rm: #b8166e; }
   /* Die Crew (Max, 09.12.2026): Menschen sind nur Numdog (Max) und Geminicus, ihre Porträts per KI aus eigenen Selfies.
-     Die übrigen 7 sind KI-Agenten mit von KI erfundenen Gesichtern – darum das Schild „KI-Agent“ an ihren Karten.
-     Numdog oben als breite Karte, darunter die übrigen 8 in 4 Spalten, am Handy 2. */
-  .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1120px; margin: 30px auto 0; }
-  .crew-karte { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+     Ideen, Erfindungen, Story, Game-/Combat-/Webdesign und Texte sind von Max; die KI hat den Code geschrieben.
+     Darum nur 6 KI-Agenten (Fullstone als Berater, Assembler-Spezialist Meludev, Auditor, Security Engineer SafuDok, Cryptography Engineer,
+     Grafikdesigner) mit von KI erfundenen Gesichtern und Schild „KI-Agent“. Fullstone: kein Klarname des Vorbilds.
+     Numdog oben als breite Karte mit seinen Bereichen, darunter die übrigen 7 nebeneinander
+     (Flex statt Raster, damit eine übrige Karte mittig steht), am Handy 2 je Reihe. */
+  .crew { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1120px; margin: 30px auto 0; }
+  .crew-karte { flex: 0 1 204px; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
     padding: 22px 14px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); }
   .crew-karte img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line2);
     box-shadow: 0 8px 24px rgba(0,0,0,.45); }
   .crew-karte figcaption { display: flex; flex-direction: column; gap: 4px; }
   .crew-karte b { font-size: 1.05rem; color: var(--ink); }
   .crew-karte figcaption span { font-size: .85rem; color: var(--mut); line-height: 1.4; }
-  .crew-karte.chef { grid-column: 1 / -1; flex-direction: row; justify-content: center; text-align: left; gap: 24px;
+  .crew-karte.chef { flex-basis: 100%; flex-direction: row; justify-content: center; text-align: left; gap: 24px;
     border-color: var(--gold); background: rgba(242,178,51,.06); }
   .crew-karte.chef img { width: 144px; height: 144px; border-color: var(--gold); }
   .crew-karte.chef b { font-size: 1.35rem; }
+  .crew-karte.chef figcaption { max-width: 780px; gap: 6px; }
+  .crew-karte.chef .crew-rolle { color: var(--gold); font-weight: 600; font-size: .95rem; }
+  .crew-bereiche { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .crew-bereiche li { font-size: .75rem; font-weight: 600; color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 999px; padding: 4px 10px; line-height: 1.2; }
+  @media (max-width: 520px) { .crew-bereiche { justify-content: center; } }
   .crew-hinweis { text-align: center; color: var(--dim); font-size: .8rem; max-width: 760px; margin: 18px auto 0; }
   .crew-karte.ki { position: relative; }
   .crew-ki { position: absolute; top: 10px; right: 10px; font: 700 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
@@ -499,8 +508,8 @@
   /* Handy: Schild kleiner und Karten oben etwas höher, damit es das Foto nicht berührt */
   @media (max-width: 520px) { .crew-ki { top: 7px; right: 7px; font-size: .55rem; padding: 3px 6px; }
     .crew .crew-karte { padding-top: 30px; } }
-  @media (max-width: 900px) { .crew { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .crew { gap: 12px; } .crew-karte { padding: 18px 10px 16px; } .crew-karte img { width: 92px; height: 92px; }
+  @media (max-width: 900px) { .crew-karte:not(.chef) { flex-basis: calc(50% - 8px); } }
+  @media (max-width: 520px) { .crew { gap: 12px; } .crew-karte:not(.chef) { flex-basis: calc(50% - 6px); } .crew-karte { padding: 18px 10px 16px; } .crew-karte img { width: 92px; height: 92px; }
     .crew-karte.chef { flex-direction: column; text-align: center; gap: 12px; } .crew-karte.chef img { width: 120px; height: 120px; } }
 </style>
 <noscript><style>.rein { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -874,18 +883,17 @@
   <div class="kopfzeile rein">
     <p class="oben">Die Crew</p>
     <h2><span class="g">Die Evermore Crew.</span> <span class="r">Menschen und KI.</span></h2>
-    <p>Souls of Evermore ist ein Fan-Projekt von Numdog. Mit im Team: Geminicus als Tester und sieben KI-Agenten, die beim Programmieren, Testen und Schreiben helfen.</p>
+    <p>Souls of Evermore ist ein Fan-Projekt von Numdog. Mit im Team: Geminicus als Tester und sechs KI-Agenten für Beratung, Code, Prüfung, Sicherheit, Kryptografie und Grafik.</p>
   </div>
   <div class="crew rein">
-    <figure class="crew-karte chef"><img src="img/crew/numdog.webp" alt="Numdog" width="320" height="320" loading="lazy"><figcaption><b>Numdog</b><span>Schöpfer, Storyautor, Projektleitung &amp; Koordination</span></figcaption></figure>
+    <figure class="crew-karte chef"><img src="img/crew/numdog.webp" alt="Numdog" width="320" height="320" loading="lazy"><figcaption><b>Numdog</b><span class="crew-rolle">Schöpfer &amp; Projektleitung</span><ul class="crew-bereiche" aria-label="Bereiche von Numdog"><li>Game Design</li><li>Story Design</li><li>Combat Design</li><li>Webdesign</li><li>App Design</li><li>Architektur</li><li>Texte</li></ul></figcaption></figure>
     <figure class="crew-karte"><img src="img/crew/geminicus.webp" alt="Geminicus" width="320" height="320" loading="lazy"><figcaption><b>Geminicus</b><span>Bughunter &amp; Testing</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/backtus.webp" alt="Backtus, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Backtus</b><span>3D-Grafik &amp; visuelles Design</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/glitulux.webp" alt="Glitulux, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Glitulux</b><span>Emulator- &amp; Plattformtests</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/hexidex.webp" alt="Hexidex, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Hexidex</b><span>Gameplay &amp; Balancing</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/meludev.webp" alt="Meludev, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Meludev</b><span>ROM-Programmierung &amp; BPS-Patch</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/piksel.webp" alt="Piksel, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Piksel</b><span>Webdesign &amp; Frontend</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/larelay.webp" alt="LaRelay, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>LaRelay</b><span>Release-Management &amp; Downloads</span></figcaption></figure>
-    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/rooki19.webp" alt="Rooki19, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Rooki19</b><span>Redaktion, Patch-Anleitungen &amp; Changelogs</span></figcaption></figure>
+    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/fullstone.webp" alt="Fullstone, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Fullstone</b><span>Inspirator, Lehrer &amp; Berater</span></figcaption></figure>
+    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/meludev.webp" alt="Meludev, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Meludev</b><span>Assembler-Spezialist &amp; Programmer</span></figcaption></figure>
+    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/hexidex.webp" alt="Hexidex, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Hexidex</b><span>Auditor – prüft den Code auf Fehler und Schwachstellen</span></figcaption></figure>
+    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/safudok.webp" alt="SafuDok, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>SafuDok</b><span>Security Engineer – schützt App, Downloads und Website vor Angriffen</span></figcaption></figure>
+    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/glitulux.webp" alt="Glitulux, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Glitulux</b><span>Cryptography Engineer – SHA-256, Seed-Verschlüsselung &amp; Prüfsummen</span></figcaption></figure>
+    <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/backtus.webp" alt="Backtus, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Backtus</b><span>Grafikdesigner – gestaltet Bilder und Grafiken</span></figcaption></figure>
   </div>
   <p class="crew-hinweis">Numdog und Geminicus sind echte Menschen, ihre Porträts sind mit KI aus eigenen Selfies gestaltet. Die Karten mit „KI-Agent“ zeigen KI-Helfer: Ihre Gesichter hat eine KI erfunden, sie zeigen keine echten Personen.</p>
 </section>
