@@ -515,10 +515,13 @@
      Das Bild bringt seinen cyan Ring selbst mit, darum kein zweiter Rahmen.
      „.crew .crew-karte.quadrat“ schlägt die Handy-Breiten unten. */
   .crew-mitte { flex-basis: 100%; display: flex; justify-content: center; }
-  .crew .crew-karte.quadrat { flex: 0 0 250px; aspect-ratio: 1; justify-content: center;
+  /* Größe verdoppelt (Max: „verdoppeln“): 500 statt 250 px, Bild 340 statt 170 px; darf schrumpfen, damit nichts überläuft.
+     Am Handy volle Breite, Bild 250 px (größer drückt das Quadrat über den Rand, weil aspect-ratio die Höhe in die Breite überträgt). */
+  .crew .crew-karte.quadrat { flex: 0 1 500px; aspect-ratio: 1; justify-content: center;
     border-color: rgba(79,195,247,.45); background: rgba(79,195,247,.05); }
-  .crew-karte.quadrat img { width: 170px; height: 170px; border: 0; }
-  @media (max-width: 520px) { .crew .crew-karte.quadrat { flex-basis: 230px; padding-top: 18px; } .crew .crew-karte.quadrat img { width: 160px; height: 160px; } }
+  .crew-karte.quadrat img { width: 340px; height: 340px; border: 0; }
+  .crew-karte.quadrat b { font-size: 1.35rem; }
+  @media (max-width: 520px) { .crew .crew-karte.quadrat { flex-basis: 100%; box-sizing: border-box; min-width: 0; padding-top: 18px; } .crew .crew-karte.quadrat img { width: 250px; height: 250px; } }
   @media (max-width: 900px) { .crew-karte:not(.chef) { flex-basis: calc(50% - 8px); } }
   @media (max-width: 520px) { .crew { gap: 12px; } .crew-karte:not(.chef) { flex-basis: calc(50% - 6px); } .crew-karte { padding: 18px 10px 16px; } .crew-karte img { width: 92px; height: 92px; }
     .crew-karte.chef { flex-direction: column; text-align: center; gap: 12px; } .crew-karte.chef img { width: 120px; height: 120px; } }
@@ -905,7 +908,7 @@
     <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/safudok.webp" alt="SafuDok, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>SafuDok</b><span>Security Engineer – schützt App, Downloads und Website vor Angriffen</span></figcaption></figure>
     <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/glitulux.webp" alt="Cryptofy, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Cryptofy</b><span>Cryptography Engineer – SHA-256, Seed-Verschlüsselung &amp; Prüfsummen</span></figcaption></figure>
     <figure class="crew-karte ki"><span class="crew-ki">KI-Agent</span><img src="img/crew/backtus.webp" alt="Backtus, KI-Agent (von KI erzeugtes Gesicht)" width="320" height="320" loading="lazy"><figcaption><b>Backtus</b><span>Grafikdesigner – gestaltet Bilder und Grafiken</span></figcaption></figure>
-    <div class="crew-mitte"><figure class="crew-karte quadrat"><img src="img/crew/hatebuster.webp" alt="Hatebuster, KI-Agent (von KI erzeugtes Bild)" width="480" height="480" loading="lazy"><figcaption><b>Hatebuster</b></figcaption></figure></div>
+    <div class="crew-mitte"><figure class="crew-karte quadrat"><img src="img/crew/hatebuster.webp" alt="Hatebuster, KI-Agent (von KI erzeugtes Bild)" width="720" height="720" loading="lazy"><figcaption><b>Hatebuster</b></figcaption></figure></div>
   </div>
   <p class="crew-hinweis">Numdog und Geminicus sind echte Menschen, ihre Porträts sind mit KI aus eigenen Selfies gestaltet. Die Karten mit „KI-Agent“ zeigen KI-Helfer: Ihre Gesichter hat eine KI erfunden, sie zeigen keine echten Personen.</p>
 </section>
