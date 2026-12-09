@@ -209,6 +209,8 @@
   video.familie { display: block; height: auto; background: #000; image-rendering: pixelated; }
   .video-play.glas { background: rgba(255, 255, 255, .16); border: 2px solid rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
   .video-play.glas::after { left: 29px; top: 22px; }
+  @media (hover: hover) { .familie .video-play.glas { opacity: 0; transition: opacity .25s, transform .25s var(--ease); } .familie:hover .video-play.glas, .familie:focus-visible .video-play.glas { opacity: 1; } }
+  @media (hover: none) { .familie .video-play.glas { left: auto; top: auto; right: 12px; bottom: 12px; margin: 0; transform: scale(.7); transform-origin: bottom right; } }
   .video-titel { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-size: .82rem; color: #e4e4e7; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
   .video-start.hoch.poster { aspect-ratio: 4 / 5; }
   a.video-start.poster img { image-rendering: auto; }
