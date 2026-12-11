@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1245)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1262)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1245-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1262-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,18 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1262: Boss-Seele draussen benutzen: Sumpfmonster und Lavarex kommen staerker an ihrem Ort zurueck -
+  ohne Umweg ueber die Cave, ohne Story-Szenen; Bosse mit Helfern: Solange ein Helfer lebt, heilt er den Boss
+  voll. Erst die Helfer besiegen!; Cybermax: In Phase 2 kommen zwei starke Raptoren, er repariert sich einmal
+  selbst und belegt dich mit Gift und Verwirrung; Ureus, Doppelgaenger und Minitaurus sind jetzt im
+  Gegner-Zufall dabei; Story und Cave zaehlen Boss-Staerke (+N) getrennt: Cave-Siege machen Story-Bosse nicht
+  mehr staerker und umgekehrt; Ein toter Junge bleibt auch nach Tuer und Raumwechsel liegen, bis er belebt
+  wird; Ringmenue ging nicht mehr auf, wenn man waehrend der Hitzewelle den Raum wechselte; Junge blieb
+  unverwundbar, wenn Nina waehrend seines Ausweichschritts starb; haengende Unverwundbarkeit nach dem
+  Wiederbeleben heilt sich von selbst; Nina kam durch gesperrte Durchgaenge; Cave-Sumpfmonster kaempfte nach
+  dem Story-Sieg nicht (taucht wieder ab, schiesst, ruft Helfer); U5 nennt den richtigen Boss (Gorvul); Kein
+  Feuer mehr in den Brunnen nach dem Fluggeraet, die Brunnen sind wieder begehbar; Arena-Training: Stirbt der
+  Junge, liegt er wieder und Nina uebernimmt. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1245: Besonderes-Ring: "Alles +1" fuer 1000 BTC, ab U1 zu haben (Heil-Items bekommen +N); Alle 8
   Wuerfel gibt es ab U1. Der Welt-Wuerfel (10 000 BTC) wuerfelt die ganze Welt neu und setzt Kisten und
   Schnueffelstellen zurueck; Bosse: zweite Phase bei Cybermax, Drache und Fratzenwand; Boss-Umbauten jetzt

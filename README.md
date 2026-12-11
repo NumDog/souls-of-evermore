@@ -3,7 +3,7 @@
 Eine Fan-Mod für die **deutsche SNES-Version von Secret of Evermore**.
 Im Spiel heißt sie noch „Souls of Evermore“. Mehr Herausforderung, mehr Zufall, ein New Game+ – und ein Tod wie in Dark Souls.
 
-> **Beta (Stand v1245):** Noch nicht komplett durchgespielt. Fehler gern melden (am besten mit Screenshot und Spielstand).
+> **Beta (Stand v1262):** Noch nicht komplett durchgespielt. Fehler gern melden (am besten mit Screenshot und Spielstand).
 
 [Release-Audit v1085 mit Prüfsummen](https://numdog.github.io/souls-of-evermore/audit.html#r1085)
 
@@ -42,7 +42,7 @@ Die ausführliche Liste steht in [`release/LIESMICH.txt`](release/LIESMICH.txt).
 
 1. ROM: *Secret of Evermore (Deutschland)*, ohne 512-Byte-Header, **CRC32 `27F60E77`**.
 2. Einen BPS-Patcher öffnen, z. B. [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) (im Browser, entfernt einen Header automatisch) oder Floating IPS (Flips).
-3. ROM und [`Souls-of-Evermore-v1245-beta.bps`](https://github.com/NumDog/souls-of-evermore/releases/download/v1245-beta/Souls-of-Evermore-v1245-beta.bps) (Releases-Seite) auswählen und anwenden.
+3. ROM und [`Souls-of-Evermore-v1262-beta.bps`](https://github.com/NumDog/souls-of-evermore/releases/download/v1262-beta/Souls-of-Evermore-v1262-beta.bps) (Releases-Seite) auswählen und anwenden.
 4. Die fertige 8-MB-ROM läuft z. B. in OpenEmu, snes9x, bsnes oder Mesen.
 
 ## Kontakt
