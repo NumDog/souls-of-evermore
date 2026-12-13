@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1262)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1327)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1262-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1327-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,22 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1327: Boss-Seelen: Rueckkampf gegen Dinotaurus, Bastet, Monsterqualle, Sumpfmonster und Lavarex
+  direkt an ihrem Ort. Jeder Sieg gibt einen zufaelligen Talisman (+1, bis +15); Seelen-Bosse werden mit jeder
+  Stufe deutlich staerker: viel mehr KP ohne Obergrenze und je Stufe +1000 Magie-Abwehr gegen jeden Zauber;
+  Monsterqualle: Phase 2 mit heilendem Raptor, auch in der Story; Sumpfmonster im Rueckkampf wirft Hitzeblitze
+  auf dein Team; seine Brut kommt bei jedem Schuss als 3 verschiedene Flieger; Effekt-Symbole ueber den Leisten
+  (Gift, Verwirrung, Zauberspiegel, Schild …) - auch beim Gegner; Tausch-Haendler zeigen bei der Frage, wie
+  viel Ware und Tauschgut du schon hast; Ruestungs-Effekte stehen direkt in der Ausruest-Leiste; Karte:
+  nummerierte Teleporter-Paare; Feste Gebiets-Warps Dschungeldorf, Nobilia-Markt und Chaosturm-Markt,
+  freigeschaltet beim ersten Betreten; Ohne Fluggeraet gehen Gebiets-Warps, Cave-Warp und Boss-Seelen nur vom
+  Dschungeldorf, Nobilia-Markt oder Chaosturm-Markt aus; Talismane steigen nur noch ueber Boss-Seelen und
+  "Alles +1"; Rubinherz: −10 %, je +1 weitere −1 %; Cave-Gegner lassen nur Zutaten fallen, Cave-Bosse geben
+  Zauber, starke Ruestungen gibt es nur in der Arena; Gegner-Zauber treffen Nina, wenn Junge oder Hund tot
+  sind; Boss-Phase 2 kam nach Tod und Neuversuch nicht mehr; Seelen-Talisman kam beim Sumpfmonster schon beim
+  ersten Treffer; Sumpfmonster-Rueckkampf: Durch das Haus verschwand der Boss ohne Kampf; Heilung setzte
+  gestaerkte Bosse auf ihre Grund-KP zurueck; Junge fror nach dem Aufstehen an der Treppe im Feuerdrachen-Kampf
+  ein. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1262: Boss-Seele draussen benutzen: Sumpfmonster und Lavarex kommen staerker an ihrem Ort zurueck -
   ohne Umweg ueber die Cave, ohne Story-Szenen; Bosse mit Helfern: Solange ein Helfer lebt, heilt er den Boss
   voll. Erst die Helfer besiegen!; Cybermax: In Phase 2 kommen zwei starke Raptoren, er repariert sich einmal
