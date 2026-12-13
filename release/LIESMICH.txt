@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1327)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1335)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1327-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1335-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,16 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1335: Kein "Miss" mehr: Verfehlt der Junge, der Hund oder Nina, gibt es einen Streifschlag mit 1-10 %
+  Schaden, und der Gegner zuckt; Leichte Ruestungen mit Effekt: Die drei schwaechsten Teile je Platz geben
+  Geld, Treffen (+10, je Stufe +1) oder EP; Schwere Ruestung bremst nach Gesamt-Abwehr: ab 100 langsamer, ab
+  300 kein Rennen mehr; Ruestungs-Effekte stehen jetzt auch im Laden neben dem Namen; Nach einem Cave-Stockwerk
+  gibt es keine neuen Boss-Warps mehr - Gebiets-Warps und Boss-Seelen uebernehmen das; Goldener Vulgor und
+  Gorvul geben in der Cave keinen Waffen-Orb mehr; Boss-Seelen sind einmalig: Nach dem Benutzen muss man sie
+  neu verdienen; Lavarex-Rueckkampf ueber die Boss-Seele loeste die Vulkan-Szene aus, der Hund verschwand;
+  Boss-Seelen-Warp: Hund und Kamera kommen jetzt mit (Monsterqualle: Junge war unsichtbar); Monsterqualle-Seele
+  meldete manchmal faelschlich "lebt noch" und kostete ein Verbrauchsgut; Junge fror nach dem Aufstehen an der
+  Treppe im Feuerdrachen-Kampf ein. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1327: Boss-Seelen: Rueckkampf gegen Dinotaurus, Bastet, Monsterqualle, Sumpfmonster und Lavarex
   direkt an ihrem Ort. Jeder Sieg gibt einen zufaelligen Talisman (+1, bis +15); Seelen-Bosse werden mit jeder
   Stufe deutlich staerker: viel mehr KP ohne Obergrenze und je Stufe +1000 Magie-Abwehr gegen jeden Zauber;
