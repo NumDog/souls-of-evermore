@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rüstungen &amp; Sets – Souls of Evermore</title>
+<meta name="description" content="Alle 12 Rüstungs-Sets von Souls of Evermore: Effekte je Teil, Set-Bonus, Deckel, Tempo-Bremse, Jaguarring und Läden – auf Deutsch und Englisch.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* ================================================================
+     Design nach name-wallet.com: fast schwarz, Outfit-Überschriften
+     zweifarbig, Inter als Text, JetBrains Mono für Kleinkram,
+     Glas-Kopfleiste, glühende Knöpfe, Pillen-Chips, große Karten.
+     Statt NameWallet-Grün hier Seelen-Gold, Rot bleibt.
+     ================================================================ */
+  :root {
+    --bg: #0a0a0a; --bg2: #0f0f10; --panel: #161617; --panel2: #1d1d1f; --panel-in: #232326;
+    --line: #2e2e2e; --line2: #3a3a3d;
+    --ink: #f0f0f0; --mut: #a3a3a8; --dim: #6e6e75;
+    --rot: #e50914; --rot2: #ff1a26; --rot-glow: rgba(229, 9, 20, .45);
+    --gold: #f2b233; --gold2: #ffd479; --gold-glow: rgba(242, 178, 51, .35);
+    --display: "Outfit", -apple-system, sans-serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --fantasy: "Cinzel", "Outfit", Georgia, serif;
+    --r: 18px; --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kopf-h, 68px) + 16px); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 var(--sans); overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+  a { color: var(--rot2); text-underline-offset: 3px; }
+  a:hover { color: #ff4d57; }
+  b, strong { color: #fff; font-weight: 650; }
+  .pix { image-rendering: pixelated; image-rendering: crisp-edges; }
+  ::selection { background: var(--rot); color: #fff; }
+
+  /* ---------- Hintergrund: Glut-Schein + Funken ---------- */
+  .bg-glow { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(60vw 50vh at 85% -5%, rgba(229, 9, 20, .13), transparent 70%),
+      radial-gradient(50vw 45vh at 5% 15%, rgba(242, 178, 51, .08), transparent 70%),
+      radial-gradient(70vw 60vh at 50% 110%, rgba(229, 9, 20, .07), transparent 70%);
+  }
+  #glut { position: fixed; inset: 0; z-index: -1; pointer-events: none; width: 100%; height: 100%; }
+
+  /* ---------- Hinweisleiste ---------- */
+  .leiste {
+    text-align: center; font-size: .82rem; color: var(--mut); padding: 8px 16px;
+    background: linear-gradient(90deg, transparent, rgba(242, 178, 51, .08), transparent), #0c0c0d;
+    border-bottom: 1px solid var(--line);
+  }
+  .leiste a { color: var(--ink); text-decoration-color: var(--rot2); }
+  .leiste a:hover { color: var(--rot2); }
+  .leiste b { color: var(--gold); letter-spacing: .14em; font-weight: 700; font-size: .78rem; }
+
+  /* ---------- Kopfleiste (Glas) ---------- */
+  .kopf {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6, 6, 8, .78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .kopf-in { max-width: 1720px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
+  .marke:hover { color: var(--ink); }
+  .marke-zeichen { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 70%, #ff7a1a, #b30610 60%, #3a0205); box-shadow: 0 0 18px var(--rot-glow), inset 0 1px 0 rgba(255, 255, 255, .25);
+    font-size: 18px; }
+  .marke-text { font-family: var(--fantasy); font-weight: 700; letter-spacing: .06em; line-height: 1.05; font-size: 1.02rem; }
+  .marke-text small { display: block; font-family: var(--mono); font-size: .6rem; letter-spacing: .22em; color: var(--gold); font-weight: 500; margin-top: 3px; }
+  .nav { display: flex; gap: 2px 2px; flex: 1 1 auto; margin-left: 28px; align-items: center; flex-wrap: wrap; justify-content: flex-start; min-width: 0; }
+  .nav a { color: var(--mut); text-decoration: none; font-size: .9rem; padding: 5px 6px; white-space: nowrap; border-radius: 8px; position: relative; transition: color .2s; }
+  .nav a:hover { color: var(--ink); }
+  .nav a.n-hervor { color: var(--gold2); font-weight: 600; border: 1px solid rgba(242, 178, 51, .45); background: rgba(242, 178, 51, .08); padding: 4px 11px; margin-right: 4px; }
+  .nav a.n-hervor:hover { color: #fff; background: rgba(242, 178, 51, .18); border-color: var(--gold); }
+  .nav a.n-hervor.aktiv::after { display: none; }
+  .nav a.aktiv { color: var(--rot2); }
+  .nav a.aktiv::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--rot); border-radius: 2px; box-shadow: 0 0 8px var(--rot-glow); }
+  .kopf .knopf { flex: none; }
+  .nav a.n-dl { display: none; }
+  .menue-knopf { display: none; margin-left: auto; background: none; border: 1px solid var(--line2); color: var(--ink); border-radius: 10px; width: 42px; height: 40px; cursor: pointer; }
+  .menue-knopf span, .menue-knopf span::before, .menue-knopf span::after { display: block; width: 18px; height: 2px; background: currentColor; margin: 0 auto; position: relative; transition: transform .3s var(--ease), background .2s; }
+  .menue-knopf span::before, .menue-knopf span::after { content: ""; position: absolute; left: 0; }
+  .menue-knopf span::before { top: -6px; } .menue-knopf span::after { top: 6px; }
+  .kopf.offen .menue-knopf span { background: transparent; }
+  .kopf.offen .menue-knopf span::before { transform: translateY(6px) rotate(45deg); }
+  .kopf.offen .menue-knopf span::after { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ---------- Knöpfe ---------- */
+  .knopf {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer;
+    font: 600 .98rem/1.2 var(--sans); padding: 15px 26px; border-radius: 999px; border: 0;
+    background: linear-gradient(#ff1a26, #e50914); color: #fff;
+    box-shadow: 0 0 0 1px rgba(255, 80, 90, .35) inset, 0 8px 28px -6px var(--rot-glow), 0 0 22px -4px var(--rot-glow);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .2s, background .2s;
+  }
+  .knopf:hover { color: #fff; transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 0 0 1px rgba(255, 80, 90, .5) inset, 0 14px 36px -6px var(--rot-glow), 0 0 34px -2px var(--rot-glow); }
+  .knopf:active { transform: translateY(0) scale(.98); }
+  .knopf.klein { padding: 10px 18px; font-size: .88rem; }
+  .knopf.geist { background: transparent; color: var(--ink); box-shadow: 0 0 0 1px var(--line2) inset; }
+  .knopf.geist:hover { box-shadow: 0 0 0 1px #6a6a70 inset; background: rgba(255, 255, 255, .04); }
+  .knopf svg { width: 17px; height: 17px; flex: none; }
+
+  /* ---------- Held ---------- */
+  .held { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 9vh, 110px) 16px 72px;
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .held > * { min-width: 0; }
+  .oben { font: 650 .78rem/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--rot2); display: inline-flex; align-items: center; gap: 14px; margin: 0 0 22px; }
+  .oben::before, .oben::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; flex: none; }
+  .held .oben::after { display: none; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; letter-spacing: -.03em; }
+  .g { color: var(--gold); text-shadow: 0 0 34px rgba(242, 178, 51, .28); }
+  .r { color: var(--rot2); text-shadow: 0 0 34px rgba(229, 9, 20, .45); }
+  .held p.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--mut); margin: 26px 0 34px; max-width: 34em; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--mut); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, .02); }
+  .chip i { font-style: normal; color: var(--rot2); font-size: .9em; }
+  .hinweis { font-size: .86rem; color: var(--dim); margin: 16px 0 0; }
+
+  /* Bildschirm mit Titelbild */
+  .snes-band { max-width: 1240px; margin: 0 auto; padding: 26px 16px 0; }
+  .snes-logo { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .55)); }
+  html[data-design="hell"] .snes-logo { background: #141210; border-radius: 16px; padding: 12px 18px; box-sizing: border-box; }
+  .schirm { position: relative; perspective: 1200px; }
+  .schirm-rahmen {
+    position: relative; border-radius: 22px; padding: 14px; background: linear-gradient(160deg, #222225, #111113);
+    border: 1px solid var(--line2);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 90px -20px var(--rot-glow), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+    transform: rotateY(-7deg) rotateX(3deg); transition: transform .6s var(--ease);
+  }
+  .schirm-bild { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 5 / 4; }
+  .schirm-bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .schirm-bild::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55)); }
+  .schirm-bild::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .09) 45%, transparent 60%); background-size: 250% 100%; animation: glanz 7s ease-in-out infinite; }
+  @keyframes glanz { 0%, 60% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+  .schirm-led { position: absolute; right: 26px; bottom: -1px; width: 46px; height: 3px; border-radius: 3px; background: var(--rot2); box-shadow: 0 0 12px var(--rot2); animation: pulsen 2.4s ease-in-out infinite; }
+  @keyframes pulsen { 50% { opacity: .35; } }
+  .protokoll { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(12, 12, 13, .8); padding: 14px 18px; font: 400 .8rem/2 var(--mono); color: #8d8d94; height: 152px; overflow: hidden; position: relative;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .protokoll-spur { animation: rollen 26s linear infinite; }
+  .protokoll div div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .protokoll em { font-style: normal; color: var(--rot2); }
+  .protokoll u { text-decoration: none; color: var(--gold); }
+  @keyframes rollen { to { transform: translateY(-50%); } }
+  .unterschrift { font: 500 .7rem/1.3 var(--mono); letter-spacing: .2em; color: var(--dim); text-transform: uppercase; text-align: right; margin: 14px 0 0; }
+
+  /* ---------- Zahlen-Streifen ---------- */
+  .zahlen { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .015); }
+  .zahlen-in { max-width: 1240px; margin: 0 auto; padding: 34px 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .zahl b { display: block; font: 700 clamp(2rem, 4vw, 2.9rem)/1 var(--display); color: var(--gold); letter-spacing: -.02em; }
+  .zahl:nth-child(even) b { color: var(--rot2); }
+  .zahl span { display: block; margin-top: 8px; font-size: .86rem; color: var(--mut); }
+
+  /* ---------- Abschnitte ---------- */
+  main { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; }
+  section { padding: clamp(72px, 10vw, 120px) 0 0; }
+  .kopfzeile { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+  .kopfzeile h2 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; }
+  .kopfzeile p { color: var(--mut); margin: 18px auto 0; font-size: 1.06rem; }
+  h3 { font-size: 1.3rem; line-height: 1.2; }
+
+  /* Einblenden beim Scrollen */
+  .rein { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--v, 0s); }
+  .rein.da { opacity: 1; transform: none; }
+  .ohne-js .rein { opacity: 1; transform: none; }
+
+  /* ---------- Karten ---------- */
+  .karte {
+    position: relative; background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+    transition: border-color .3s, transform .4s var(--ease), box-shadow .4s var(--ease), opacity .9s var(--ease);
+  }
+  .karte:hover { border-color: var(--line2); }
+  .karte.leucht::before { /* Lichtkegel folgt der Maus */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 9, 20, .12), transparent 60%);
+  }
+  .karte.leucht:hover::before { opacity: 1; }
+  .karte > * { position: relative; }
+
+  /* Video */
+  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-gross { border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 40px 90px -40px var(--rot-glow), 0 30px 60px -30px #000; }
+  .leise { color: var(--dim); font-size: .88rem; }
+  .mitte { text-align: center; }
+
+  /* Bosse */
+  .bosse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .bosse .karte.da:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px var(--rot-glow); }
+  .bosse .video { border-bottom: 1px solid var(--line); }
+  .bosse .inhalt { padding: 22px 24px 26px; }
+  .ort { font: 500 .72rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+  .bosse h3 { color: var(--rot2); font-size: 1.5rem; margin-bottom: 12px; }
+
+  /* Listen mit Glut-Punkt */
+  ul.punkte { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.punkte li { position: relative; padding-left: 22px; color: #cfcfd4; }
+  ul.punkte li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--rot2); box-shadow: 0 0 10px var(--rot2); }
+  ul.punkte.gold li::before { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+  /* Große Funktionskarten (wie NameWallet) */
+  .gross { display: grid; gap: 28px; }
+  .gross .karte { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(20px, 3vw, 32px); }
+  .gross .karte:nth-child(even) .bildfeld { order: 2; }
+  .gross .karte .bildfeld.links { order: 0; }
+  .gross .karte .bildfeld.rechts { order: 2; }
+  .bildfeld { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line2); background: #000; box-shadow: 0 30px 60px -30px #000; }
+  .bildfeld.doppel { display: grid; gap: 2px; background: var(--line2); }
+  .bildfeld img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+  .karte:hover .bildfeld img { transform: scale(1.035); }
+  .marke-klein, .gross .marke-klein { font: 500 .74rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+  .gross h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--rot2); text-shadow: 0 0 30px rgba(229, 9, 20, .35); margin-bottom: 16px; }
+  .gross p { color: var(--mut); margin: 0; font-size: 1.04rem; }
+  .gross .karte:nth-child(even) h3 { color: var(--gold); text-shadow: 0 0 30px rgba(242, 178, 51, .25); }
+  .gross .karte:nth-child(even) .marke-klein { color: var(--rot2); }
+  .gross .karte:nth-child(odd) .marke-klein { color: var(--gold); }
+
+  /* Cave */
+  .cave { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+  .cave > * { min-width: 0; }
+  .cave > .karte { padding: clamp(22px, 3vw, 34px); }
+  .cave figure { margin: 0; }
+  .cave figcaption { font: 500 .72rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-top: 14px; }
+  .cave .bald { grid-column: 1 / -1; padding: clamp(22px, 3vw, 34px); }
+  .cave .bald ul.punkte { display: block; columns: 2; column-gap: 44px; }
+  .cave .bald ul.punkte li { break-inside: avoid; margin-bottom: 14px; }
+  .stempel { display: inline-block; font: 600 .68rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(242, 178, 51, .4); color: var(--gold); margin-bottom: 16px; }
+
+  /* Und noch mehr */
+  .mehr-titel { text-align: center; margin: 72px 0 28px; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .mehr-raster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .mehr-raster .karte { padding: 22px 24px; }
+  .mehr-raster h4 { font: 650 1.06rem/1.3 var(--display); margin: 0 0 8px; color: #fff; letter-spacing: -.01em; }
+  .mehr-raster p { margin: 0; color: var(--mut); font-size: .97rem; }
+
+  /* Anleitung */
+  ol.schritte { list-style: none; counter-reset: s; padding: 0; margin: 0 auto; max-width: 880px; display: grid; gap: 14px; }
+  ol.schritte li { counter-increment: s; position: relative; padding: 22px 24px 22px 84px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: var(--r); color: #d4d4d8; }
+  ol.schritte li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 24px; top: 21px; font: 700 1.5rem/1 var(--mono); color: var(--rot2); text-shadow: 0 0 16px var(--rot-glow); }
+  code { font: 500 .88em var(--mono); background: #000; border: 1px solid var(--line2); padding: 2px 7px; border-radius: 6px; color: var(--gold2); overflow-wrap: anywhere; }
+
+  /* Tabelle */
+  .tabelle { max-width: 880px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  th { font: 600 .72rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); background: #121213; }
+  td:first-child { font-weight: 650; color: #fff; white-space: nowrap; }
+  td:not(:first-child) { font-family: var(--mono); color: var(--mut); font-size: .95rem; }
+  tbody tr { transition: background .2s; }
+  tbody tr:hover { background: rgba(255, 255, 255, .025); }
+  .stufe { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
+
+  /* Galerie */
+  .galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .galerie figure { margin: 0; cursor: zoom-in; }
+  .galerie.galerie-eins { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
+  .galerie.galerie-eins figure { grid-column: auto !important; }
+  @media (min-width: 901px) { .galerie figure:last-child:nth-child(3n+1) { grid-column: 2; } }
+  .galerie .bildfeld { aspect-ratio: 4 / 3; }
+  .galerie img { width: 100%; height: 100%; object-fit: cover; }
+  .galerie figure:hover img { transform: scale(1.05); }
+  .galerie figcaption { color: var(--mut); font-size: .9rem; padding: 12px 4px 0; }
+  .leinwand { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .leinwand.auf { opacity: 1; pointer-events: auto; cursor: zoom-out; }
+  .leinwand img { display: block; margin: 0 auto; max-width: min(1000px, 100%); max-height: 80vh; border-radius: 14px; border: 1px solid var(--line2); transform: scale(.94); transition: transform .4s var(--ease); }
+  .leinwand.auf img { transform: none; }
+  .leinwand p { color: var(--mut); text-align: center; margin: 14px 0 0; }
+
+  /* Forum + Kontakt */
+  .zwei-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .forum { padding: clamp(26px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px; }
+  .forum p { margin: 0; color: var(--mut); }
+  .forum h3 { font-size: 1.7rem; }
+  .forum .oben { margin: 0; }
+
+  /* FAQ */
+  .faq { max-width: 880px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq details { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; transition: border-color .3s, opacity .9s var(--ease), transform .9s var(--ease); }
+  .faq details[open] { border-color: var(--line2); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 24px; font: 600 1.05rem/1.4 var(--display); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font: 300 1.6rem/1 var(--sans); color: var(--rot2); transition: transform .3s var(--ease); }
+  .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq details p { margin: 0; padding: 0 24px 22px; color: var(--mut); }
+
+  /* Versionen: Zeitleiste */
+  .zeitleiste { max-width: 880px; margin: 0 auto; position: relative; padding-left: 34px; }
+  .zeitleiste::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--rot), var(--line) 30%, var(--line)); }
+  .version { position: relative; padding-bottom: 30px; }
+  .version::before { content: ""; position: absolute; left: -34px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line2); }
+  .version.neu::before { border-color: var(--rot2); background: var(--rot); box-shadow: 0 0 0 5px rgba(229, 9, 20, .18), 0 0 18px var(--rot2); }
+  .version h3 { font-size: 1.15rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .version.neu h3 { font-size: 1.45rem; }
+  .marker { font: 600 .66rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: rgba(229, 9, 20, .14); color: var(--rot2); border: 1px solid rgba(229, 9, 20, .4); }
+  .version ul { margin: 0; padding-left: 18px; color: #c4c4ca; }
+  .version li { margin: 4px 0; }
+  .version li::marker { color: var(--dim); }
+  .aeltere > summary { list-style: none; cursor: pointer; display: inline-flex; margin: 4px 0 30px; }
+  .aeltere > summary::-webkit-details-marker { display: none; }
+  .aeltere[open] > summary { display: none; }
+
+
+  /* Tester-Aufruf */
+  .aufruf { position: relative; overflow: hidden; border-radius: 24px; padding: clamp(28px, 5vw, 56px);
+    border: 1px solid rgba(229, 9, 20, .45);
+    background: radial-gradient(120% 140% at 0% 0%, rgba(229, 9, 20, .22), transparent 55%), radial-gradient(100% 120% at 100% 100%, rgba(242, 178, 51, .14), transparent 55%), linear-gradient(180deg, var(--panel2), var(--panel));
+    box-shadow: 0 40px 90px -40px var(--rot-glow); }
+  .aufruf h2 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; margin-bottom: 16px; }
+  .aufruf > p { color: var(--mut); max-width: 46em; margin: 0 0 30px; font-size: 1.06rem; }
+  .aufruf-schritte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .aufruf-schritte div { background: rgba(0, 0, 0, .35); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 22px; }
+  .aufruf-schritte b { display: block; font: 700 1.1rem/1.3 var(--display); margin-bottom: 6px; }
+  .aufruf-schritte span { color: var(--mut); font-size: .95rem; }
+  .aufruf-schritte i { font: 700 .8rem/1 var(--mono); font-style: normal; color: var(--rot2); display: block; margin-bottom: 10px; letter-spacing: .14em; }
+  .puls { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--rot2); box-shadow: 0 0 0 0 var(--rot-glow); animation: puls 1.8s ease-out infinite; vertical-align: 1px; }
+  @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(255, 26, 38, .6); } 100% { box-shadow: 0 0 0 12px rgba(255, 26, 38, 0); } }
+  .bildfeld.sprites { background: radial-gradient(ellipse at center, #1b1b1f, #0a0a0b); padding: 18px; }
+  .bildfeld.sprites img { image-rendering: pixelated; }
+  /* Karte: Überschrift oben, Bilder nebeneinander, Text darunter */
+  .gross .karte.gestapelt { display: block; }
+  .gestapelt h3 { margin-bottom: 22px; }
+  .bildpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
+  .gestapelt > p:last-child { margin: 0; }
+  @media (max-width: 600px) { .bildpaar { grid-template-columns: 1fr; } }
+  /* Anzeige im Spiel: HUD in echter Groesse */
+  .hudpaar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .hudkarte { padding: 24px 26px; }
+  .hudpix { display: inline-block; background: #000; border: 1px solid var(--line2); border-radius: 8px; padding: 10px; margin-bottom: 16px; }
+  .hudpix img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .hudkarte h4 { font: 650 1.1rem/1.3 var(--display); margin: 0 0 10px; color: #fff; }
+  .hudliste { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+  .hudliste dt { font: 700 .85rem/1.5 var(--mono); color: var(--gold); }
+  .hudliste dd { margin: 0; color: var(--mut); font-size: .95rem; }
+  @media (max-width: 900px) { .hudpaar { grid-template-columns: 1fr; } }
+  /* Inflations-Rechnung */
+  .inflrechnung { margin-top: 16px; padding: clamp(22px,3vw,32px); }
+  .inflrechnung h3 { margin-bottom: 16px; }
+  .rechentab { width: 100%; border-collapse: collapse; background: none; }
+  .rechentab th { width: 9.5em; text-align: left; vertical-align: top; font: 700 .8rem/1.6 var(--mono); letter-spacing: .06em; text-transform: none; color: var(--gold); background: none; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+  .rechentab td { color: var(--mut); padding: 10px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: .97rem; }
+  .rechentab tr:last-child th, .rechentab tr:last-child td { border-bottom: 0; }
+  @media (max-width: 600px) { .rechentab th { display: block; width: auto; border: 0; padding: 10px 0 0; } .rechentab td { display: block; padding-top: 2px; } }
+  /* HP-Leiste mit Legende */
+  .gross .karte.hpkarte { display: block; }
+  .hpkarte > p { color: var(--mut); margin: 0 0 18px; }
+  .hpkarte h3 { margin-bottom: 12px; }
+  .hpbild { position: relative; margin: 34px auto 22px; max-width: 440px; border-radius: 12px; overflow: visible; background: #000; border: 1px solid var(--line2); padding: 10px; }
+  .hpbild img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .hpbild .nr { position: absolute; top: -14px; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    font: 700 .78rem/1 var(--mono); color: #fff; background: var(--rot); box-shadow: 0 0 0 2px var(--bg), 0 0 12px var(--rot-glow); }
+  .hplegende { list-style: none; counter-reset: h; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; }
+  .hplegende li { counter-increment: h; position: relative; padding-left: 38px; color: var(--mut); font-size: .97rem; }
+  .hplegende li::before { content: counter(h); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    font: 700 .78rem/1 var(--mono); color: #fff; background: var(--rot); }
+  @media (max-width: 600px) { .hplegende { grid-template-columns: 1fr; } .hpbild .nr { width: 20px; height: 20px; font-size: .66rem; top: -11px; } .hpbild { padding: 6px; } }
+  footer { margin-top: 90px; border-top: 1px solid var(--line); color: var(--dim); text-align: center; padding: 34px 16px 44px; font-size: .86rem; }
+  footer p { max-width: 760px; margin: 0 auto; }
+
+  /* ---------- Handy & Tablet ---------- */
+  /* Alle Reiter bleiben sichtbar: notfalls bricht die Leiste in zwei Zeilen um (ab Tablet-Breite Menue-Symbol) */
+  @media (max-width: 900px) {
+    .menue-knopf { display: grid; place-items: center; }
+    .kopf .nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+      background: #0b0b0d; border-bottom: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, .7);
+      padding: 8px 16px 16px; display: none; }
+    .kopf.offen .nav { display: flex; }
+    .nav a, .nav a.weg { display: block; padding: 9px 4px; font-size: .9rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .nav a.n-iphone { order: -3; } .nav a.n-audit { order: -2; } .nav a.n-hervor { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 9px 4px; margin: 0; } .nav a.n-hilfe { order: -1; } .nav a.n-mehr { order: 9; border-bottom: 0; }
+    .nav a.aktiv::after { display: none; }
+    .kopf-in > .knopf { display: none; }
+    .nav a.n-dl { display: block; order: -4; color: #fff; font-weight: 650; background: linear-gradient(180deg, var(--rot2, #ef4444), var(--rot, #dc2626)); border-radius: 10px; border-bottom: 0; padding: 11px 14px; margin: 4px 0 8px; }
+    .held { grid-template-columns: 1fr; padding-top: 40px; }
+    .schirm-rahmen { transform: none !important; }
+    .bosse, .galerie { grid-template-columns: repeat(2, 1fr); }
+    .gross .karte, .cave, .zwei-spalten { grid-template-columns: 1fr; }
+    .cave .bald ul.punkte { columns: 1; }
+    .gross .karte:nth-child(even) .bildfeld, .gross .karte .bildfeld.rechts { order: 0; }
+    .zahlen-in { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .bosse, .galerie, .mehr-raster { grid-template-columns: 1fr; }
+    .aufruf-schritte { grid-template-columns: 1fr; }
+    .knoepfe .knopf { flex: 1 1 100%; justify-content: center; text-align: center; }
+    ol.schritte li { padding: 56px 20px 20px; }
+    ol.schritte li::before { left: 20px; top: 20px; }
+    th, td { padding: 12px 12px; }
+    .leiste { font-size: .76rem; }
+    .marke-text small { display: none; }
+    .oben { letter-spacing: .16em; gap: 10px; }
+    .oben::before, .oben::after { width: 18px; }
+    .zeitleiste { padding-left: 28px; }
+    .version::before { left: -28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .rein { opacity: 1; transform: none; }
+  }
+  .dl-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .dl-karte { padding: 26px 28px; display: flex; flex-direction: column; }
+  .dl-karte ul.punkte { margin: 0 0 18px; flex: 1 0 auto; align-content: start; }
+  .dl-karte .knoepfe { margin: 0 0 14px; }
+  .dl-karte .leise { color: var(--mut); margin: 0; font-size: .82rem; }
+  .dl-karte .leise.klein { color: var(--dim); }
+  .dl-kopf { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .dl-kopf h3 { margin: 2px 0 0; }
+  .dl-symbol { width: 64px; height: auto; border-radius: 14px; flex: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
+  .dl-symbol.pix { border: 1px solid var(--line2); }
+  @media (max-width: 900px) { .dl-raster { grid-template-columns: 1fr; } }
+  .mackarte { max-width: 880px; margin: 0 auto; padding: 26px 28px; }
+  .mackarte ul.punkte { margin: 0 0 18px; }
+  .mackarte .knoepfe { margin: 0 0 14px; }
+  .mac-sha { margin: 0 0 14px; padding: 10px 14px; background: #050506; border: 1px solid var(--line2); border-radius: 10px; }
+  .mac-sha span { display: block; font: 600 .66rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+  .mac-sha code { background: none; border: 0; padding: 0; color: var(--mut); font-size: .8rem; overflow-wrap: anywhere; }
+  html[data-design="hell"] .mac-sha { background: #1d1913; } html[data-design="hell"] .mac-sha code { color: #e8dcc4; }
+  .mackarte .leise { color: var(--mut); margin: 0 0 8px; font-size: .95rem; }
+  .mackarte .leise.klein { color: var(--dim); font-size: .82rem; margin: 0; }
+  .storyneu { margin-top: 16px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 230px; gap: 22px; align-items: center; }
+  .klickbild { margin: 0; cursor: zoom-in; }
+  .klickbild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line2); image-rendering: pixelated; transition: transform .2s var(--ease), border-color .2s; }
+  .klickbild:hover img, .klickbild:focus-visible img { transform: translateY(-2px); border-color: var(--gold); }
+  .klickbild figcaption { font-size: .8rem; color: var(--dim); margin-top: 8px; text-align: center; }
+  @media (max-width: 700px) { .storyneu { grid-template-columns: 1fr; } .klickbild { max-width: 300px; margin: 0 auto; } }
+  .storyneu h4 { font: 650 1.06rem/1.3 var(--display); margin: 0 0 8px; color: #fff; }
+  .storyneu p { margin: 0; color: var(--mut); }
+  html[data-design="hell"] .storyneu h4 { color: var(--ink); }
+  /* Roadmap */
+  .roadmap .karte { border-top: 3px solid var(--rm); }
+  .rm-chip { display: inline-block; font: 700 .68rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--rm);
+    border: 1px solid var(--rm); border-radius: 999px; padding: 5px 10px; margin-bottom: 12px; }
+  .rm-fertig { --rm: #3ddc84; } .rm-arbeit { --rm: #f2b233; } .rm-geplant { --rm: #4fc3f7; } .rm-vision { --rm: #ff5cb4; }
+  html[data-design="hell"] .rm-fertig { --rm: #1c8a0a; } html[data-design="hell"] .rm-arbeit { --rm: #a66a00; }
+  html[data-design="hell"] .rm-geplant { --rm: #00788f; } html[data-design="hell"] .rm-vision { --rm: #b8166e; }
+  .dl-haupt { min-height: 60vh; }
+  .dl-seite { padding-top: clamp(40px, 7vw, 80px); }
+  .dl-titel { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; }
+  .ruckel-karte { padding: 26px 28px; margin: 0 0 18px; }
+  .ruckel-karte h3 { margin: 0 0 10px; }
+  .ruckel-karte p { color: var(--mut); }
+  .ruckel-wege { margin-bottom: 18px; }
+  .ruckel-kopf { margin-top: 60px; }
+  .ruckel-liste { margin: 0 0 14px; }
+  .oe-leiste { margin: 0 0 18px; }
+  .oe-leiste img { border-radius: 8px; }
+  .oe-leiste figcaption { text-align: left; }
+  .ra-symbol { width: 64px; height: 64px; display: grid; place-items: center; background: #1c1c1f; border: 1px solid var(--line2); font: 700 1.2rem var(--mono); color: var(--gold); }
+  .ra-kurz { margin: 0 0 22px; }
+  .ra-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+  .ra-schritt h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 1.15rem; }
+  .ra-nr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--rot); color: #fff; font: 700 .9rem var(--mono); flex: none; }
+  .ra-schritt p { margin: 0 0 12px; }
+  .ra-bild { max-width: 620px; }
+  .ra-hinweis { font-feature-settings: "calt" 0; border-left: 3px solid var(--rot2); padding: 8px 12px; background: rgba(239, 35, 35, .08); border-radius: 0 8px 8px 0; }
+  .ra-bild img { image-rendering: auto; }
+  .ra-gut { margin: 30px 0 10px; }
+  kbd { font: 600 .85em var(--mono); padding: 1px 6px; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 6px; background: var(--panel-in, #232326); color: var(--ink); white-space: nowrap; }
+
+  /* ---------- Ruestung (ruestung.html) ---------- */
+  .sprachwahl { display: inline-flex; gap: 6px; margin-top: 22px; }
+  .sprachwahl button { font: 600 .8rem/1 var(--mono); letter-spacing: .12em; color: var(--mut); background: none; border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .sprachwahl button[aria-pressed="true"] { color: var(--gold2); border-color: var(--gold); background: rgba(242, 178, 51, .1); }
+  .set-tab { max-width: 1240px; margin: 0 auto 18px; border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; background: var(--panel); -webkit-overflow-scrolling: touch; }
+  .set-tab table { min-width: 1080px; }
+  .set-tab th, .set-tab td { padding: 12px 14px; vertical-align: top; }
+  .set-tab td:nth-child(2) { font-family: var(--sans); color: var(--ink); }
+  .set-tab td:nth-child(3), .set-tab td:nth-child(4), .set-tab td:nth-child(5) { font-family: var(--sans); color: var(--ink); font-size: .92rem; }
+  .set-tab td:nth-child(n+6) { white-space: nowrap; text-align: right; }
+  .set-tab th:nth-child(n+6) { text-align: right; }
+  .set-tab td:nth-child(8) { color: var(--gold2); }
+  .set-tab .abw { color: var(--dim); font-family: var(--mono); font-size: .85em; }
+  .ruestung .ruckel-karte, .ruestung .kopfzeile { max-width: 1240px; margin-left: auto; margin-right: auto; }
+  .ruestung .kopfzeile { max-width: 760px; }
+  [data-sp][hidden] { display: none !important; }
+</style>
+<noscript><style>.rein { opacity: 1 !important; transform: none !important; }</style></noscript>
+<link rel="stylesheet" href="design.css">
+<script src="themes.js"></script>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<div class="leiste"><b>BETA</b> — Download v1335 · <a href="audit.html#r1245">Release-Audit v1245</a> · <a href="index.html#mithelfen">Tester gesucht: Fehler melden &amp; mithelfen</a></div>
+
+<header class="kopf" id="kopf">
+  <div class="kopf-in">
+    <a class="marke" href="index.html" aria-label="Souls of Evermore – Startseite">
+      <span class="marke-zeichen" aria-hidden="true">🔥</span>
+      <span class="marke-text">Souls of Evermore<small>SNES · FAN-MOD</small></span>
+    </a>
+    <button class="menue-knopf" id="menueKnopf" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a class="n-dl" href="download.html">Download</a>
+      <a class="n-hervor n-iphone" href="iphone.html">iPhone-App</a>
+      <a href="audit.html" class="n-hervor n-audit">Audit</a>
+      <!-- Video vorerst aus (alte Story): <a href="index.html#video" class="weg">Video</a> -->
+      <a href="index.html#bosse">Bosse</a>
+      <a href="index.html#boerse">Börse</a>
+      <a href="index.html#warps">Warps</a>
+      <a href="index.html#mehr" class="n-mehr weg">Mehr</a>
+      <a href="index.html#story" class="weg">Story</a>
+      <a href="index.html#soulscave" class="weg">Souls Cave</a>
+      <a href="index.html#anleitung">So spielst du</a>
+      <a href="index.html#roadmap" class="weg">Roadmap</a>
+      <a href="index.html#versionen" class="weg">Versionen</a>
+      <a href="ruestung.html" class="aktiv">Rüstung</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#crew" class="weg">Crew</a>
+      <a href="index.html#mithelfen" class="n-hilfe weg">Mithelfen</a>
+      <a href="index.html#mithelfen" class="weg">Kontakt</a>
+    </nav>
+    <a class="knopf klein" aria-label="Download" href="download.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download
+    </a>
+  </div>
+</header>
+
+<main class="dl-haupt">
+<section class="dl-seite ruestung">
+  <div class="kopfzeile" style="margin-bottom:0">
+    <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-wahl="de" aria-pressed="true">Deutsch</button><button type="button" data-wahl="en" aria-pressed="false">English</button></div>
+  </div>
+  <div data-sp="de" lang="de">
+  <div class="kopfzeile">
+    <p class="oben">Ausrüstung</p>
+    <h1 class="dl-titel"><span class="g">Rüstungen &amp; Sets.</span> <span class="r">Was jedes Teil bringt.</span></h1>
+    <p>Jede Rüstung gehört zu einem von 12 Sets. Jedes Teil gibt den Effekt seines Sets, ein volles Set gibt noch mehr. Die Werte gelten für den Jungen.</p>
+  </div>
+
+  <div class="karte leucht ruckel-karte">
+    <h3>So rechnet das Spiel</h3>
+    <ul class="punkte ruckel-liste">
+      <li><b>Je Teil:</b> Grundwert × (10 + N) / 10, abgerundet – N ist die Plus-Stufe des Teils (wirksam bis +99). Jedes Teil hat einen eigenen Deckel.</li>
+      <li><b>Volles Set:</b> Trägst du Körper, Helm und Armband desselben Sets, zählt die Summe der drei Teile <b>× 1,5</b>.</li>
+      <li><b>Gesamt-Deckel:</b> Danach wird auf den Gesamt-Deckel des Sets begrenzt.</li>
+      <li><b>Beispiel Panzer-Set</b> (Treffen +10 je Teil): Panzerhelm +0 = +10, +5 = +15, +10 = +20, ab +23 = +33 (Deckel). Volles Set mit +0: (10 × 3) × 1,5 = +45.</li>
+    </ul>
+    <p class="hinweis">In Klammern hinter dem Namen steht die Grund-Abwehr des Teils.</p>
+  </div>
+
+  <div class="set-tab"><table>
+<thead><tr><th>Set</th><th>Effekt</th><th>Körper</th><th>Helm</th><th>Armband</th><th>Je Teil +0</th><th>Deckel je Teil</th><th>Volles Set +0</th><th>Gesamt-Deckel</th></tr></thead><tbody>
+<tr><td>Natur</td><td>KP-Regeneration</td><td>Moosweste <span class="abw">(3)</span></td><td>Hippiemütze <span class="abw">(2)</span></td><td>Gemüsearmband <span class="abw">(1)</span></td><td>+1&nbsp;KP</td><td>+11&nbsp;KP</td><td>+4&nbsp;KP</td><td>+20&nbsp;KP</td></tr>
+<tr><td>Panzer</td><td>Treffen</td><td>Panzerrüstung <span class="abw">(4)</span></td><td>Panzerhelm <span class="abw">(3)</span></td><td>Bleiarmband <span class="abw">(2)</span></td><td>+10</td><td>+33</td><td>+45</td><td>+75</td></tr>
+<tr><td>Raptor</td><td>EP</td><td>Raptorleder <span class="abw">(7)</span></td><td>Schädelhelm <span class="abw">(6)</span></td><td>Klauenreif <span class="abw">(5)</span></td><td>+4&nbsp;%</td><td>+25&nbsp;%</td><td>+18&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Bronze</td><td>Angriff</td><td>Bronzerüstung <span class="abw">(12)</span></td><td>Bronzehelm <span class="abw">(11)</span></td><td>Bronzeklaue <span class="abw">(17)</span></td><td>+4&nbsp;%</td><td>+25&nbsp;%</td><td>+18&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Römer</td><td>Ausweichen</td><td>Römertoga <span class="abw">(28)</span></td><td>Römerhelm <span class="abw">(27)</span></td><td>Schlangenarmband <span class="abw">(10)</span></td><td>+2</td><td>+10</td><td>+9</td><td>+25</td></tr>
+<tr><td>Stahl</td><td>Erlittener Schaden</td><td>Stahlpanzer <span class="abw">(94)</span></td><td>Blecheimer <span class="abw">(18)</span></td><td>Feuerfetisch <span class="abw">(26)</span></td><td>−3&nbsp;%</td><td>−15&nbsp;%</td><td>−13&nbsp;%</td><td>−50&nbsp;%</td></tr>
+<tr><td>Gold</td><td>Geld</td><td>Goldrüstung <span class="abw">(55)</span></td><td>Titanenkrone <span class="abw">(39)</span></td><td>Roys Ring <span class="abw">(50)</span></td><td>+10&nbsp;%</td><td>+50&nbsp;%</td><td>+45&nbsp;%</td><td>+150&nbsp;%</td></tr>
+<tr><td>Ritter</td><td>Magie-Abwehr</td><td>Silberrüstung <span class="abw">(40)</span></td><td>Ritterhelm <span class="abw">(72)</span></td><td>Eisenarmband <span class="abw">(37)</span></td><td>+6</td><td>+40</td><td>+27</td><td>+120</td></tr>
+<tr><td>Drachen</td><td>Feuerschaden</td><td>Granitpanzer <span class="abw">(19)</span></td><td>Drachenhelm <span class="abw">(54)</span></td><td>Drachenklaue <span class="abw">(65)</span></td><td>−10&nbsp;%</td><td>−30&nbsp;%</td><td>−45&nbsp;%</td><td>−75&nbsp;%</td></tr>
+<tr><td>Neon</td><td>Zauberschaden</td><td>Neonweste <span class="abw">(73)</span></td><td>Blitzableiter <span class="abw">(93)</span></td><td>Elektroarmband <span class="abw">(122)</span></td><td>+5&nbsp;%</td><td>+25&nbsp;%</td><td>+22&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Arena</td><td>Aufladen</td><td>Titaniumweste <span class="abw">(124)</span></td><td>Lampenschirm <span class="abw">(117)</span></td><td>Karmaring <span class="abw">(101)</span></td><td>+5&nbsp;%</td><td>+25&nbsp;%</td><td>+22&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Cyber</td><td>Status-Schutz</td><td>Cyberweste <span class="abw">(169)</span></td><td>Elektrohelm <span class="abw">(144)</span></td><td>Cyberhandschuh <span class="abw">(82)</span></td><td>15&nbsp;%</td><td>33&nbsp;%</td><td>67&nbsp;%</td><td>75&nbsp;%</td></tr>
+</tbody></table></div>
+
+  <div class="karte leucht ruckel-karte set-erkl">
+    <h3>Was die Effekte genau tun</h3>
+    <ul class="punkte ruckel-liste">
+      <li><b>KP-Regeneration (Natur):</b> alle 240 Bilder (gut 4 bis 5 Sekunden) bekommt der Junge so viele KP zurück – nur solange er lebt und nicht schon volle KP hat.</li>
+      <li><b>Treffen, Ausweichen, Magie-Abwehr (Panzer, Römer, Ritter):</b> feste Punkte auf den Wert im Status-Menü. Die Grenzen des Spiels für diese Werte gelten weiter.</li>
+      <li><b>EP, Geld (Raptor, Gold):</b> mehr Erfahrung bzw. mehr Geld von besiegten Gegnern.</li>
+      <li><b>Angriff (Bronze):</b> Prozent auf den Angriff mit Waffe.</li>
+      <li><b>Erlittener Schaden (Stahl):</b> jeder Treffer auf den Jungen macht weniger Schaden, mindestens 1.</li>
+      <li><b>Feuerschaden (Drachen):</b> weniger Schaden durch die Feuerzauber der Gegner (Hitzeblitz, Höllenfaust, Explosion, Nitro, Feuerball, Fegefeuer, Hitzewelle).</li>
+      <li><b>Zauberschaden (Neon):</b> Zauber des Jungen auf Gegner machen mehr Schaden (höchstens 9999).</li>
+      <li><b>Aufladen (Arena):</b> der Ladebalken der Waffe füllt sich schneller.</li>
+      <li><b>Status-Schutz (Cyber):</b> mit dieser Chance trifft ein schlechter Zustand (z. B. Gift) den Jungen gar nicht.</li>
+    </ul>
+    <p class="hinweis">Im Ausrüstungs-Ring stehen Set-Name, Tempo und Effekt direkt in der Kopfzeile, im Laden Set-Name und Effekt der Stufe, die du kaufst. Halsbänder des Hundes haben keinen Effekt.</p>
+  </div>
+
+  <div class="kopfzeile ruckel-kopf">
+    <p class="oben">Tempo</p>
+    <h2><span class="g">Schwere Rüstung</span> <span class="r">bremst.</span></h2>
+  </div>
+  <div class="karte leucht ruckel-karte">
+    <ul class="punkte ruckel-liste">
+      <li><b>Bremse:</b> Zähl die Abwehr von Körper, Helm und Armband zusammen (mit Plus). Ab 100 bremst jeder Punkt: Tempo −(Abwehr − 100) / 20&nbsp;%, höchstens <b>−25&nbsp;%</b> (ab 600 Abwehr). Beispiel: 300 Abwehr = −10&nbsp;%.</li>
+      <li>Die Bremse gilt beim <b>Gehen und beim Rennen</b>. Rennen ist nie gesperrt.</li>
+      <li><b>Jaguarring:</b> +1&nbsp;% Tempo je Stufe bis +10, darüber +2&nbsp;% je Stufe – +15 = <b>+20&nbsp;%</b>.</li>
+      <li><b>Netto:</b> Jaguarring minus Bremse, höchstens <b>+20&nbsp;%</b>. Beispiel: Jaguarring +15 und 300 Abwehr = +10&nbsp;%.</li>
+    </ul>
+  </div>
+
+  <div class="kopfzeile ruckel-kopf">
+    <p class="oben">Läden</p>
+    <h2><span class="g">Kaufen</span> <span class="r">und aufwerten.</span></h2>
+  </div>
+  <div class="karte leucht ruckel-karte">
+    <ul class="punkte ruckel-liste">
+      <li>Alles, was es im Original in Läden gab, kannst du wieder dort kaufen.</li>
+      <li><b>Titaniumweste, Lampenschirm und Karmaring</b> gibt es nicht im Laden, nur in der Arena.</li>
+      <li><b>Hast du ein Teil schon</b>, kaufst du im Laden die nächste Plus-Stufe: Preis = Grundpreis × 10 × neue Stufe. Beispiel Grundpreis 1&nbsp;000: +1 kostet 10&nbsp;000, +2 kostet 20&nbsp;000, +5 kostet 50&nbsp;000.</li>
+    </ul>
+  </div>
+</div>
+  <div data-sp="en" lang="en" hidden>
+  <div class="kopfzeile">
+    <p class="oben">Equipment</p>
+    <h1 class="dl-titel"><span class="g">Armor &amp; sets.</span> <span class="r">What every piece does.</span></h1>
+    <p>Every armor piece belongs to one of 12 sets. Each piece gives its set's effect, a full set gives more. The values apply to the boy.</p>
+  </div>
+
+  <div class="karte leucht ruckel-karte">
+    <h3>How the game calculates</h3>
+    <ul class="punkte ruckel-liste">
+      <li><b>Per piece:</b> base value × (10 + N) / 10, rounded down – N is the piece's plus level (counts up to +99). Each piece has its own cap.</li>
+      <li><b>Full set:</b> wearing body, helmet and armband of the same set multiplies the sum of the three pieces by <b>1.5</b>.</li>
+      <li><b>Total cap:</b> after that the set's total cap applies.</li>
+      <li><b>Example Shell set</b> (Hit +10 per piece): Shell Hat +0 = +10, +5 = +15, +10 = +20, from +23 = +33 (cap). Full set at +0: (10 × 3) × 1.5 = +45.</li>
+    </ul>
+    <p class="hinweis">The number in brackets after the name is the piece's base defense. Names as in the English version.</p>
+  </div>
+
+  <div class="set-tab"><table>
+<thead><tr><th>Set</th><th>Effect</th><th>Body</th><th>Helmet</th><th>Armband</th><th>Per piece +0</th><th>Cap per piece</th><th>Full set +0</th><th>Total cap</th></tr></thead><tbody>
+<tr><td>Nature</td><td>HP regeneration</td><td>Grass Vest <span class="abw">(3)</span></td><td>Grass Hat <span class="abw">(2)</span></td><td>Vine Bracelet <span class="abw">(1)</span></td><td>+1&nbsp;HP</td><td>+11&nbsp;HP</td><td>+4&nbsp;HP</td><td>+20&nbsp;HP</td></tr>
+<tr><td>Shell</td><td>Hit</td><td>Shell Plate <span class="abw">(4)</span></td><td>Shell Hat <span class="abw">(3)</span></td><td>Mammoth Guard <span class="abw">(2)</span></td><td>+10</td><td>+33</td><td>+45</td><td>+75</td></tr>
+<tr><td>Dino</td><td>XP</td><td>Dino Skin <span class="abw">(7)</span></td><td>Dino Helm <span class="abw">(6)</span></td><td>Claw Guard <span class="abw">(5)</span></td><td>+4&nbsp;%</td><td>+25&nbsp;%</td><td>+18&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Bronze</td><td>Attack</td><td>Bronze Armor <span class="abw">(12)</span></td><td>Bronze Helmet <span class="abw">(11)</span></td><td>Bronze Gauntlet <span class="abw">(17)</span></td><td>+4&nbsp;%</td><td>+25&nbsp;%</td><td>+18&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Roman</td><td>Evade</td><td>Centurion Cape <span class="abw">(28)</span></td><td>Centurion Helm <span class="abw">(27)</span></td><td>Serpent Bracer <span class="abw">(10)</span></td><td>+2</td><td>+10</td><td>+9</td><td>+25</td></tr>
+<tr><td>Steel</td><td>Damage taken</td><td>Magna Mail <span class="abw">(94)</span></td><td>Obsidian Helm <span class="abw">(18)</span></td><td>Gloves Of Ra <span class="abw">(26)</span></td><td>−3&nbsp;%</td><td>−15&nbsp;%</td><td>−13&nbsp;%</td><td>−50&nbsp;%</td></tr>
+<tr><td>Gold</td><td>Money</td><td>Gold-Plated Vest <span class="abw">(55)</span></td><td>Titan&#x27;s Crown <span class="abw">(39)</span></td><td>Magician&#x27;s Ring <span class="abw">(50)</span></td><td>+10&nbsp;%</td><td>+50&nbsp;%</td><td>+45&nbsp;%</td><td>+150&nbsp;%</td></tr>
+<tr><td>Knight</td><td>Magic defense</td><td>Silver Mail <span class="abw">(40)</span></td><td>Knight&#x27;s Helm <span class="abw">(72)</span></td><td>Iron Bracer <span class="abw">(37)</span></td><td>+6</td><td>+40</td><td>+27</td><td>+120</td></tr>
+<tr><td>Dragon</td><td>Fire damage</td><td>Stone Vest <span class="abw">(19)</span></td><td>Dragon Helm <span class="abw">(54)</span></td><td>Dragon&#x27;s Claw <span class="abw">(65)</span></td><td>−10&nbsp;%</td><td>−30&nbsp;%</td><td>−45&nbsp;%</td><td>−75&nbsp;%</td></tr>
+<tr><td>Neon</td><td>Spell damage</td><td>Shining Armor <span class="abw">(73)</span></td><td>Lightning Helm <span class="abw">(93)</span></td><td>Virtual Glove <span class="abw">(122)</span></td><td>+5&nbsp;%</td><td>+25&nbsp;%</td><td>+22&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Arena</td><td>Charge speed</td><td>Titanium Vest <span class="abw">(124)</span></td><td>Old Reliable <span class="abw">(117)</span></td><td>Protector Ring <span class="abw">(101)</span></td><td>+5&nbsp;%</td><td>+25&nbsp;%</td><td>+22&nbsp;%</td><td>+75&nbsp;%</td></tr>
+<tr><td>Cyber</td><td>Status protection</td><td>Virtual Vest <span class="abw">(169)</span></td><td>Brainstorm <span class="abw">(144)</span></td><td>Cyberglove <span class="abw">(82)</span></td><td>15&nbsp;%</td><td>33&nbsp;%</td><td>67&nbsp;%</td><td>75&nbsp;%</td></tr>
+</tbody></table></div>
+
+  <div class="karte leucht ruckel-karte set-erkl">
+    <h3>What the effects do</h3>
+    <ul class="punkte ruckel-liste">
+      <li><b>HP regeneration (Nature):</b> every 240 frames (about 4 to 5 seconds) the boy regains this many HP – only while he is alive and not at full HP.</li>
+      <li><b>Hit, Evade, Magic defense (Shell, Roman, Knight):</b> flat points on the value in the status menu. The game's limits for these values still apply.</li>
+      <li><b>XP, Money (Dino, Gold):</b> more experience or more money from defeated enemies.</li>
+      <li><b>Attack (Bronze):</b> percent on the attack including the weapon.</li>
+      <li><b>Damage taken (Steel):</b> every hit on the boy does less damage, at least 1.</li>
+      <li><b>Fire damage (Dragon):</b> less damage from the enemies' seven fire spells.</li>
+      <li><b>Spell damage (Neon):</b> the boy's spells do more damage to enemies (at most 9999).</li>
+      <li><b>Charge speed (Arena):</b> the weapon's charge bar fills faster.</li>
+      <li><b>Status protection (Cyber):</b> with this chance a bad status (e.g. poison) does not hit the boy at all.</li>
+    </ul>
+    <p class="hinweis">The equipment ring shows set name, speed and effect in its header line; the shop shows set name and the effect of the level you buy. The dog's collars have no effect.</p>
+  </div>
+
+  <div class="kopfzeile ruckel-kopf">
+    <p class="oben">Speed</p>
+    <h2><span class="g">Heavy armor</span> <span class="r">slows you down.</span></h2>
+  </div>
+  <div class="karte leucht ruckel-karte">
+    <ul class="punkte ruckel-liste">
+      <li><b>Brake:</b> add up the defense of body, helmet and armband (with plus). From 100 on every point slows you: speed −(defense − 100) / 20&nbsp;%, at most <b>−25&nbsp;%</b> (from 600 defense). Example: 300 defense = −10&nbsp;%.</li>
+      <li>The brake applies when <b>walking and running</b>. Running is never blocked.</li>
+      <li><b>Jaguar Ring:</b> +1&nbsp;% speed per level up to +10, then +2&nbsp;% per level – +15 = <b>+20&nbsp;%</b>.</li>
+      <li><b>Net:</b> Jaguar Ring minus brake, at most <b>+20&nbsp;%</b>. Example: Jaguar Ring +15 and 300 defense = +10&nbsp;%.</li>
+    </ul>
+  </div>
+
+  <div class="kopfzeile ruckel-kopf">
+    <p class="oben">Shops</p>
+    <h2><span class="g">Buy</span> <span class="r">and upgrade.</span></h2>
+  </div>
+  <div class="karte leucht ruckel-karte">
+    <ul class="punkte ruckel-liste">
+      <li>Everything that was sold in shops in the original can be bought there again.</li>
+      <li><b>Titanium Vest, Old Reliable and Protector Ring</b> are not sold in shops, only in the arena.</li>
+      <li><b>If you already own a piece</b>, the shop sells you the next plus level: price = base price × 10 × new level. Example base price 1,000: +1 costs 10,000, +2 costs 20,000, +5 costs 50,000.</li>
+    </ul>
+  </div>
+</div>
+</section>
+</main>
+
+<div class="leinwand" id="leinwand" role="dialog" aria-modal="true" aria-label="Bild groß"><div><img alt=""><p></p></div></div>
+
+<footer>
+  <p><i>Secret of Evermore</i> © 1995 Square / Square Enix. Dies ist ein nicht-kommerzielles Fan-Projekt ohne Verbindung zu Square Enix oder Nintendo.<br>
+  Es wird keine ROM verteilt – nur ein Patch für deine eigene Kopie.</p>
+  <p style="margin-top:10px">Story, Figuren-Erweiterungen und Mod © 2026 NumDog. Secret of Evermore ist eine Marke von Square Enix; dies ist ein inoffizielles Fan-Projekt.</p>
+  <p style="margin-top:14px"><img src="https://hits.sh/numdog.github.io/souls-of-evermore.svg?label=Besucher&amp;color=b8962e&amp;labelColor=2a2a2a" alt="Besucherzähler" height="20" loading="lazy" referrerpolicy="no-referrer"><br>
+  <small>Der Zähler wird von hits.sh geladen; dabei sieht der Dienst wie jede Webseite deine IP-Adresse. Es werden keine Cookies gesetzt.</small></p>
+</footer>
+
+<script>
+(() => {
+  const kopf = document.getElementById('kopf'), mk = document.getElementById('menueKnopf');
+  mk.addEventListener('click', () => { const auf = kopf.classList.toggle('offen'); mk.setAttribute('aria-expanded', auf); });
+  document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => { kopf.classList.remove('offen'); mk.setAttribute('aria-expanded', 'false'); }));
+  const kopfH = () => document.documentElement.style.setProperty('--kopf-h', kopf.offsetHeight + 'px');
+  kopfH(); addEventListener('resize', kopfH);
+  const lw = document.getElementById('leinwand'), lwImg = lw.querySelector('img'), lwTxt = lw.querySelector('p');
+  const gross = f => { lwImg.src = f.querySelector('img').src; lwTxt.textContent = f.querySelector('figcaption').textContent; lw.classList.add('auf'); };
+  document.querySelectorAll('figure.klickbild').forEach(f => { f.addEventListener('click', () => gross(f)); f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gross(f); } }); });
+  const zu = () => lw.classList.remove('auf');
+  lw.addEventListener('click', zu); addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
+})();
+</script>
+<script>
+(() => {
+  const setze = s => {
+    document.querySelectorAll('[data-sp]').forEach(e => { e.hidden = e.dataset.sp !== s; });
+    document.querySelectorAll('[data-wahl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wahl === s));
+    document.documentElement.lang = s;
+    document.title = s === 'en' ? 'Armor & sets – Souls of Evermore' : 'Rüstungen & Sets – Souls of Evermore';
+  };
+  document.querySelectorAll('[data-wahl]').forEach(b => b.addEventListener('click', () => { setze(b.dataset.wahl); history.replaceState(null, '', b.dataset.wahl === 'en' ? '#en' : location.pathname); }));
+  if (location.hash === '#en') setze('en');
+})();
+</script>
+</body>
+</html>
