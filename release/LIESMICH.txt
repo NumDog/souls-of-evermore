@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1335)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1372)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1335-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1372-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,19 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1372: Ruestungs-Sets: 12 Sets aus Koerper, Helm und Armband, alle drei Teile zusammen geben x1,5; Der
+  Hund kann jetzt wie der Junge sprinten, springen, gleiten, rutschen und ausweichen, mit eigener
+  Ausdauerleiste; Goldener Vulgor und Gorvul zaubern staerker mit jedem Sieg und geben in der Story einen
+  Zufalls-Talisman; Sumpfmonster und Lavarex zaubern stufenweise, mit Vorwarnung und Zauberspiegel; Gigakraft
+  heilt jetzt auch Nina; Tempo neu: Schwere Ruestung bremst nach Gesamt-Abwehr (hoechstens −25 %), Laeden wie
+  im Original; Jaguarring: +1 % je Stufe bis +10, danach +2 % je Stufe (hoechstens +20 %); Bosse ohne
+  KP-Deckel; Laserinferno ist gesperrt (im Original unfertig); Nina fliegt am Vulgor-/Gorvul-Herz mit zurueck;
+  Waffen bekamen beim Wiederbetreten mancher Raeume faelschlich +1; New Game+: Wer das Intro ganz spielt,
+  behaelt jetzt alle Waffen; Nina blieb nach dem Oeffnen mancher Kisten haengen, der Ring ging nicht mehr auf;
+  Nina kam ueber die Heizgitter der Raumstation und zog den Jungen mit; Nina sprang mit, wenn der Hund durch
+  die Schleuse gesteuert wurde; Junge blieb nach einer Belebung manchmal unbeweglich; Marathon: Tod zaehlte als
+  Sieg, Eingang blieb versiegelt; Lavarex hing nach der Boss-Seele; Axt-Stein liess Nina und die Anzeige
+  verschwinden. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1335: Kein "Miss" mehr: Verfehlt der Junge, der Hund oder Nina, gibt es einen Streifschlag mit 1-10 %
   Schaden, und der Gegner zuckt; Leichte Ruestungen mit Effekt: Die drei schwaechsten Teile je Platz geben
   Geld, Treffen (+10, je Stufe +1) oder EP; Schwere Ruestung bremst nach Gesamt-Abwehr: ab 100 langsamer, ab
