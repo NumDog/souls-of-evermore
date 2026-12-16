@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1372)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1388)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1372-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1388-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,18 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1388: Doppelgaenger-Kampf: Schappschapp ist von Anfang an dabei. Die Steine oeffnen sich erst, wenn
+  alle besiegt sind; Boss-Seele Doppelgaenger: Jeder Doppelgaenger ist eine Kopie des Jungen, mit jeder Seele
+  staerker. Schappschapp beginnt bei 5000 KP; Mit Boss-Seelen werden jetzt auch die Gegner auf dem Weg zu
+  Doppelgaenger und Fratzenwand staerker; Warp Rakete: neuer Warp in den Raum vor der Rakete, frei ab der
+  ersten Ankunft mit der Rakete; Tod im Bosskampf (Story): Bei Doppelgaenger, Lavarex, Dinotaurus,
+  Monsterqualle, Bastet und Endboss wacht man vor der Bosstuer auf statt im Bossraum; Boss-Seelen gehen im Cave
+  nicht mehr. Es kommt ein Hinweis, die Seele bleibt; Boss-Seelen-Rueckkampf: direkt in den Bossraum,
+  Story-Belohnungen gibt es nicht doppelt; Goldener Vulgor und Gorvul geben nur noch einen Talisman, keinen
+  Zauber; New Game+: Gebiets-Warps werden zurueckgesetzt, Cave-Fortschritt und Boss-Seelen bleiben; Boss-Seelen
+  Dinotaurus, Bastet, Doppelgaenger und Fratzenwand funktionierten nicht; Katzenszene am Brunnen und erste
+  Feuerauge-Geschichte galten fuer alle Spielstaende zusammen; Endboss: Nach einem Tod liess sich der
+  Teleporter nicht mehr benutzen. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1372: Ruestungs-Sets: 12 Sets aus Koerper, Helm und Armband, alle drei Teile zusammen geben x1,5; Der
   Hund kann jetzt wie der Junge sprinten, springen, gleiten, rutschen und ausweichen, mit eigener
   Ausdauerleiste; Goldener Vulgor und Gorvul zaubern staerker mit jedem Sieg und geben in der Story einen
