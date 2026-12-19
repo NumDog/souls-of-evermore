@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1388)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1437)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1388-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1437-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,20 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1437: Speedrun-Uhr im Warp-Ring: aus / Cave / Bosse / Gesamt. Zaehlt ab Neues Spiel, Zeiten mit
+  Sekunden (h:mm:ss), oben mittig, verschwindet, solange eine Gegnerleiste zu sehen ist; Speedrun-Uhr Bosse:
+  alle 20 Story-Bosse als feste Route mit +N, Toden und Zeit, Vergleich gegen die eigene Bestzeit oder eigene
+  Ziele (gruen schneller, rot langsamer, gold neue Bestzeit); Ziel-Editor: R auf "Vergleich" - fuer jeden Boss
+  eine eigene Zielzeit eintragen; Speedrun-Uhr Gesamt: alle Bosse auf 2 Seiten, Wechsel alle 5 Sekunden; Arena:
+  In jeder Welle kommt ein Extra-Gegner oder Boss, ab Welle 26 Lavarex als Endgegner (rammt und zaubert), Vigor
+  als Zusatz-Gegner, Ureus und Sachmet als neue Wellen-Arten; Bastet kaempft in Phase 2 mit Bastets Augen statt
+  mit dem Raptor; Zauberperlen +N: staerker und laenger mit jeder Stufe; Regeneration und Gigakraft heilen
+  anteilig nach Abklingzeit; Formel-Auswahlfenster per R im Formel-Menue; Cave-Laden: Mondstein, Trockeneis und
+  Arnitamin; Elfenstaub und Aura: 5 Minuten Abklingzeit (Restzeit im Ring), Elfenstaub +N verkuerzt sie;
+  Raptoren-Los aus vollem Pool; Doppelgaenger und Schappschapp wachsen auch im Cave mit; Rueckkehr ins
+  Feuerauge-Dorf landet unter dem Raumschiff; Formel-Stufen wurden manchmal zerstoert; Doppelgaenger im Cave:
+  nach dem dritten kam kein Sieg; Puppentheater im Cave liess sich nicht starten; Ring-Kopffenster war manchmal
+  zerhackt; Zauberperlen-Farm-Fehler beim Verkaufen. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1388: Doppelgaenger-Kampf: Schappschapp ist von Anfang an dabei. Die Steine oeffnen sich erst, wenn
   alle besiegt sind; Boss-Seele Doppelgaenger: Jeder Doppelgaenger ist eine Kopie des Jungen, mit jeder Seele
   staerker. Schappschapp beginnt bei 5000 KP; Mit Boss-Seelen werden jetzt auch die Gegner auf dem Weg zu
