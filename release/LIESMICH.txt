@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1437)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1448)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1437-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1448-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,14 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1448: Ruestungs-Ring mit zweiter Zeile: Wirkung des Teils bei der aktuellen Stufe, Tempo-Abzug dieses
+  Teils (T-x%) und Gesamttempo beim Rennen (GT=y%); Jaguarring im Menue Gegenstaende (Beutel, R) zeigt live,
+  was der Ring bringt und wie schnell man rennt (Ring +75 / Rennen 250%); Speedrun-Uhr hat ein eigenes
+  Stoppuhr-Symbol im Ring; Tempo neu: Gehen ist nie betroffen. Rennen mit A ohne Ring 175 %, mit Jaguarring 250
+  %, jede Ring-Stufe +5 Punkte (bis zur Laufgrenze von etwa 270 %); Schwere Ruestung bremst jedes Rennen:
+  volles Cyber-Set +0 drueckt es fast auf Gehtempo, mindestens 1 % bleibt; Rennen mit Jaguarring nutzt beim
+  Jungen jetzt immer das eigene Rennen statt des Original-Sprints; Mit Jaguarring rannte man trotz schwerer
+  Ruestung ungebremst. Schnellspeicher alter Versionen nicht laden.
 - Neu in v1437: Speedrun-Uhr im Warp-Ring: aus / Cave / Bosse / Gesamt. Zaehlt ab Neues Spiel, Zeiten mit
   Sekunden (h:mm:ss), oben mittig, verschwindet, solange eine Gegnerleiste zu sehen ist; Speedrun-Uhr Bosse:
   alle 20 Story-Bosse als feste Route mit +N, Toden und Zeit, Vergleich gegen die eigene Bestzeit oder eigene
