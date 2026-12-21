@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1448)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1458)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1448-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1458-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,15 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1458: Arena kostet 30 000 USDT Eintritt. Feuerauge nennt den Preis in der Frage und bucht ihn ab, mit
+  zu wenig Geld geht es nicht los; Arena-Wellen sind gemischt: In jeder Welle kommen zufaellige Gegnerarten aus
+  dem ganzen Topf; Ruestungsladen zeigt im Wechsel Abwehr alt->neu und Bonus alt->neu; Arena-Staerke haengt
+  jetzt von der Gegnerart ab, damit alle Arten etwa gleich stark sind; dazu werden die normalen Gegner je Welle
+  15 % staerker (Welle 26 x4,75). Bosse, U-Stufe und Belohnungen am Wellenende wie bisher; In die Arena kommt
+  man nur noch ueber Feuerauge, der Eintrag im Warp-Ring ist weg; Schappschapp als Wellen-Gegner zaeher (1000
+  KP in Welle 1), Vigor in den Vigor-Wellen so stark wie frueher; Ruestungs-Upgrades kosten Grundpreis x
+  (Zielstufe + 1); Starker Raptor tauchte als normaler Wellen-Gegner auf. Schnellspeicher alter Versionen nicht
+  laden.
 - Neu in v1448: Ruestungs-Ring mit zweiter Zeile: Wirkung des Teils bei der aktuellen Stufe, Tempo-Abzug dieses
   Teils (T-x%) und Gesamttempo beim Rennen (GT=y%); Jaguarring im Menue Gegenstaende (Beutel, R) zeigt live,
   was der Ring bringt und wie schnell man rennt (Ring +75 / Rennen 250%); Speedrun-Uhr hat ein eigenes
