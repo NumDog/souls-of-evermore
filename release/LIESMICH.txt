@@ -1,4 +1,4 @@
-Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1458)
+Souls of Evermore – Mod für Secret of Evermore (deutsch)  (Beta, Stand v1466)
 =====================================================================
 
 Ein Patch für die DEUTSCHE Version von Secret of Evermore (SNES).
@@ -24,7 +24,7 @@ du brauchst diese Patch-Datei dann nicht.
 
 Windows / Linux / andere Emulatoren:
 1. ROM Patcher JS im Browser öffnen (oder Floating IPS / "Flips").
-2. Deine ROM und die Datei Souls-of-Evermore-v1458-beta.bps auswählen.
+2. Deine ROM und die Datei Souls-of-Evermore-v1466-beta.bps auswählen.
 3. "Apply patch" – fertig. Ergebnis: 8 MB ROM, läuft z. B. in OpenEmu, snes9x, bsnes, Mesen.
 
 Was ist neu?
@@ -59,6 +59,12 @@ Souls Cave (Eingang am Brunnen, neu in v146):
 - Verwandelnde Städte: Dschungeldorf, Nobilia, Chaosturm, eigene Stadt - alle Menschen werden Monster, Häuser betretbar
 - Goldener Vulgor immer da, +100 % je Sieg, Gift/Heilung nach Säureregen, Verwirrung nach Wegschubsen
 - Gegner-Info (Name, KP, EP, Geld, Anzahl) bei jedem Treffer; Speichern in der Cave gesperrt
+- Neu in v1466: Arena: normale Gegner werden je Welle nur noch 5 % staerker statt 15 % (Welle 10 x1,45, Welle
+  26 x2,25); Gotteshand kostet im Cave-Laden 10 000 statt 100 000; Goldener Vulgor verlor ab +3 beim
+  Zauberspiegel fast alle KP auf einmal; Speedrun-Uhr im Cave: ein verlorener Raptoren-Kampf zaehlt jetzt als
+  erledigt, die Tode landen nicht mehr alle in der Raptor-Zeile; Spiel hing nach dem Haendler mit leerem
+  Textfenster, wenn vorher Talismane mit +N angesehen wurden; auch alte Spielstaende werden repariert.
+  Schnellspeicher alter Versionen nicht laden.
 - Neu in v1458: Arena kostet 30 000 USDT Eintritt. Feuerauge nennt den Preis in der Frage und bucht ihn ab, mit
   zu wenig Geld geht es nicht los; Arena-Wellen sind gemischt: In jeder Welle kommen zufaellige Gegnerarten aus
   dem ganzen Topf; Ruestungsladen zeigt im Wechsel Abwehr alt->neu und Bonus alt->neu; Arena-Staerke haengt
